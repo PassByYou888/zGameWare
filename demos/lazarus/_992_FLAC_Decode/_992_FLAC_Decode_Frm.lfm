@@ -1,0 +1,102 @@
+object _992_FLAC_Decode_Form: T_992_FLAC_Decode_Form
+  Left = 220
+  Top = 100
+  Caption = 'GW.FLAC Decode'
+  ClientHeight = 720
+  ClientWidth = 940
+  Color = clBtnFace
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 820
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  object lblTitle: TLabel
+    Left = 24
+    Top = 14
+    Width = 600
+    Height = 34
+    Caption = 'GW.FLAC Decode Workbench'
+    Font.Height = -24
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblAbout: TLabel
+    Left = 24
+    Top = 56
+    Width = 892
+    Height = 128
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = 'about'
+    WordWrap = True
+  end
+  object lblInput: TLabel
+    Left = 24
+    Top = 198
+    Width = 124
+    Height = 24
+    Caption = 'Input FLAC'
+  end
+  object edtInput: TEdit
+    Left = 152
+    Top = 194
+    Width = 764
+    Height = 30
+    Anchors = [akLeft, akTop, akRight]
+    TabOrder = 0
+  end
+  object lblOutput: TLabel
+    Left = 24
+    Top = 246
+    Width = 124
+    Height = 24
+    Caption = 'Output WAV'
+  end
+  object edtOutput: TEdit
+    Left = 152
+    Top = 242
+    Width = 764
+    Height = 30
+    Anchors = [akLeft, akTop, akRight]
+    TabOrder = 1
+  end
+  object btnAnalyse: TButton
+    Left = 24
+    Top = 296
+    Width = 250
+    Height = 38
+    Caption = '1. Analyse FLAC header'
+    TabOrder = 2
+    OnClick = btnAnalyseClick
+  end
+  object btnDecode: TButton
+    Left = 290
+    Top = 296
+    Width = 300
+    Height = 38
+    Caption = '2. Decode WAV and verify'
+    TabOrder = 3
+    OnClick = btnDecodeClick
+  end
+  object memoLog: TMemo
+    Left = 24
+    Top = 350
+    Width = 892
+    Height = 344
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 4
+  end
+end
