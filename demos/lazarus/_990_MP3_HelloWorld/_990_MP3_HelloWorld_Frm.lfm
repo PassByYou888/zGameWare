@@ -1,0 +1,73 @@
+object _990_MP3_HelloWorld_Form: T_990_MP3_HelloWorld_Form
+  Left = 260
+  Top = 160
+  Caption = 'GW.MP3 Hello World'
+  ClientHeight = 620
+  ClientWidth = 880
+  Color = clBtnFace
+  Constraints.MinHeight = 480
+  Constraints.MinWidth = 700
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  object lblTitle: TLabel
+    Left = 24
+    Top = 18
+    Width = 520
+    Height = 32
+    Caption = 'GW.MP3 Hello World'
+    Font.Height = -24
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblAbout: TLabel
+    Left = 24
+    Top = 58
+    Width = 832
+    Height = 84
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = 'about'
+    WordWrap = True
+  end
+  object btnSelfTest: TButton
+    Left = 24
+    Top = 152
+    Width = 240
+    Height = 36
+    Caption = 'Run self test'
+    TabOrder = 0
+    OnClick = btnSelfTestClick
+  end
+  object chkSimd: TCheckBox
+    Left = 300
+    Top = 160
+    Width = 556
+    Height = 24
+    Anchors = [akLeft, akTop, akRight]
+    Caption = 'Use SSE assembler'
+    TabOrder = 1
+    OnClick = chkSimdClick
+  end
+  object memoLog: TMemo
+    Left = 24
+    Top = 204
+    Width = 832
+    Height = 392
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 2
+  end
+end
