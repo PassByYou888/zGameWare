@@ -1,0 +1,455 @@
+object _002_H265_EncoderLabForm: T_002_H265_EncoderLabForm
+  Left = 70
+  Top = 40
+  Caption = 'H.265 Encoder Lab  (GW.h265.Writer / HEVC parameter playground)'
+  ClientHeight = 820
+  ClientWidth = 1360
+  Constraints.MinHeight = 720
+  Constraints.MinWidth = 1160
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object PanelTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1360
+    Height = 54
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object btnEncode: TButton
+      Left = 0
+      Top = 0
+      Width = 145
+      Height = 54
+      Align = alLeft
+      Caption = 'Encode clip'
+      TabOrder = 0
+      OnClick = btnEncodeClick
+    end
+    object btnVerify: TButton
+      Left = 145
+      Top = 0
+      Width = 170
+      Height = 54
+      Align = alLeft
+      Caption = 'Decode + verify'
+      TabOrder = 1
+      OnClick = btnVerifyClick
+    end
+    object btnDefaults: TButton
+      Left = 315
+      Top = 0
+      Width = 120
+      Height = 54
+      Align = alLeft
+      Caption = 'Defaults'
+      TabOrder = 2
+      OnClick = btnDefaultsClick
+    end
+    object btnSelfTest: TButton
+      Left = 435
+      Top = 0
+      Width = 120
+      Height = 54
+      Align = alLeft
+      Caption = 'Self test'
+      TabOrder = 3
+      OnClick = btnSelfTestClick
+    end
+    object lblTopInfo: TLabel
+      Left = 555
+      Top = 0
+      Width = 805
+      Height = 54
+      Align = alClient
+      Alignment = taRightJustify
+      AutoSize = False
+      BorderSpacing.Right = 12
+      Caption = 'output: -'
+      Layout = tlCenter
+    end
+  end
+  object PanelBottom: TPanel
+    Left = 0
+    Top = 630
+    Width = 1360
+    Height = 190
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object PanelStatus: TPanel
+      Left = 0
+      Top = 160
+      Width = 1360
+      Height = 30
+      Align = alBottom
+      BevelOuter = bvNone
+      TabOrder = 0
+      object lblPerf: TLabel
+        Left = 940
+        Top = 0
+        Width = 420
+        Height = 30
+        Align = alRight
+        Alignment = taRightJustify
+        AutoSize = False
+        BorderSpacing.Right = 10
+        Caption = '-'
+        Layout = tlCenter
+      end
+      object lblStatus: TLabel
+        Left = 0
+        Top = 0
+        Width = 940
+        Height = 30
+        Align = alClient
+        AutoSize = False
+        BorderSpacing.Left = 10
+        Caption = 'ready'
+        Layout = tlCenter
+      end
+    end
+    object MemoLog: TMemo
+      Left = 0
+      Top = 0
+      Width = 1360
+      Height = 160
+      Align = alClient
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+      WordWrap = True
+    end
+  end
+  object PanelParams: TPanel
+    Left = 0
+    Top = 54
+    Width = 440
+    Height = 576
+    Align = alLeft
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 2
+    object lblWidth: TLabel
+      Left = 8
+      Top = 4
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Width (x16, 16..1920)'
+      Layout = tlCenter
+    end
+    object edWidth: TEdit
+      Left = 224
+      Top = 4
+      Width = 92
+      Height = 28
+      TabOrder = 0
+      Text = '320'
+    end
+    object lblHeight: TLabel
+      Left = 8
+      Top = 34
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Height (x16, 16..1080)'
+      Layout = tlCenter
+    end
+    object edHeight: TEdit
+      Left = 224
+      Top = 34
+      Width = 92
+      Height = 28
+      TabOrder = 1
+      Text = '240'
+    end
+    object lblFPS: TLabel
+      Left = 8
+      Top = 64
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'FPS / VUI timing (1..240)'
+      Layout = tlCenter
+    end
+    object edFPS: TEdit
+      Left = 224
+      Top = 64
+      Width = 92
+      Height = 28
+      TabOrder = 2
+      Text = '30'
+    end
+    object lblFrames: TLabel
+      Left = 8
+      Top = 94
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Frames to encode (1..600)'
+      Layout = tlCenter
+    end
+    object edFrames: TEdit
+      Left = 224
+      Top = 94
+      Width = 92
+      Height = 28
+      TabOrder = 3
+      Text = '30'
+    end
+    object lblQP: TLabel
+      Left = 8
+      Top = 124
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Slice QP (0..51)'
+      Layout = tlCenter
+    end
+    object edQP: TEdit
+      Left = 224
+      Top = 124
+      Width = 92
+      Height = 28
+      TabOrder = 4
+      Text = '26'
+    end
+    object lblInitQp: TLabel
+      Left = 8
+      Top = 154
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'PPS init_qp_minus26 (-26..25)'
+      Layout = tlCenter
+    end
+    object edInitQp: TEdit
+      Left = 224
+      Top = 154
+      Width = 92
+      Height = 28
+      TabOrder = 5
+      Text = '-6'
+    end
+    object lblCbQp: TLabel
+      Left = 8
+      Top = 184
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Cb QP offset PPS (-12..12)'
+      Layout = tlCenter
+    end
+    object edCbQp: TEdit
+      Left = 224
+      Top = 184
+      Width = 92
+      Height = 28
+      TabOrder = 6
+      Text = '4'
+    end
+    object lblCrQp: TLabel
+      Left = 8
+      Top = 214
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Cr QP offset PPS (-12..12)'
+      Layout = tlCenter
+    end
+    object edCrQp: TEdit
+      Left = 224
+      Top = 214
+      Width = 92
+      Height = 28
+      TabOrder = 7
+      Text = '-3'
+    end
+    object lblBeta: TLabel
+      Left = 8
+      Top = 244
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Deblock beta div2 (-6..6)'
+      Layout = tlCenter
+    end
+    object edBeta: TEdit
+      Left = 224
+      Top = 244
+      Width = 92
+      Height = 28
+      TabOrder = 8
+      Text = '2'
+    end
+    object lblTc: TLabel
+      Left = 8
+      Top = 274
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Deblock tc div2 (-6..6)'
+      Layout = tlCenter
+    end
+    object edTc: TEdit
+      Left = 224
+      Top = 274
+      Width = 92
+      Height = 28
+      TabOrder = 9
+      Text = '-2'
+    end
+    object lblKeyNal: TLabel
+      Left = 8
+      Top = 304
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Key NAL type (19/20/21)'
+      Layout = tlCenter
+    end
+    object edKeyNal: TEdit
+      Left = 224
+      Top = 304
+      Width = 92
+      Height = 28
+      TabOrder = 10
+      Text = '20'
+    end
+    object chkLoopFilter: TCheckBox
+      Left = 10
+      Top = 342
+      Width = 414
+      Height = 26
+      Caption = 'Loop filter (HEVC in-loop deblocking)'
+      Checked = True
+      State = cbChecked
+      TabOrder = 11
+    end
+    object lblThreads: TLabel
+      Left = 8
+      Top = 372
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Threads (0..64, slice parallel)'
+      Layout = tlCenter
+    end
+    object edThreads: TEdit
+      Left = 224
+      Top = 372
+      Width = 92
+      Height = 28
+      TabOrder = 12
+      Text = '1'
+    end
+    object chkMultithread: TCheckBox
+      Left = 10
+      Top = 402
+      Width = 414
+      Height = 26
+      Caption = 'Multithread encode (slice parallel)'
+      TabOrder = 13
+    end
+    object chkAutoThreads: TCheckBox
+      Left = 10
+      Top = 430
+      Width = 414
+      Height = 26
+      Caption = 'Auto threads (adaptive slice pool)'
+      TabOrder = 14
+    end
+    object lblParamNote: TLabel
+      Left = 8
+      Top = 460
+      Width = 424
+      Height = 112
+      AutoSize = False
+      Caption = 
+        'HEVC notes: 19=IDR_W_RADL, 20=IDR_N_LP, 21=CRA_NUT. FPS goes to ' +
+        'SPS VUI; Cb/Cr are separate PPS offsets; deblock uses beta/tc div2 ' +
+        'and the PPS flag; geometry must be a multiple of 16. Threads = ' +
+        'slice-parallel worker slices (see reference panel).'
+      WordWrap = True
+    end
+  end
+  object PanelDocs: TPanel
+    Left = 910
+    Top = 54
+    Width = 450
+    Height = 576
+    Align = alRight
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 3
+    object lblDocsTitle: TLabel
+      Left = 0
+      Top = 4
+      Width = 450
+      Height = 32
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 8
+      BorderSpacing.Right = 8
+      Caption = 'HEVC encoder parameter reference'
+      Font.Height = -17
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblHowTo: TLabel
+      Left = 0
+      Top = 36
+      Width = 450
+      Height = 150
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 8
+      BorderSpacing.Right = 8
+      Caption = 
+        'Purpose: experiment with GW.h265.Writer (TH265_Writer) encoder ' +
+        'parameters and compare with H.264. Click path: 1) edit values on ' +
+        'the left or click Defaults; 2) click Encode clip to write ' +
+        '<exe>_encoded.h265; 3) click Decode + verify to re-read the stream ' +
+        'with GW.h265.Reader, inspect parsed SPS/PPS/NAL type and check PSNR; ' +
+        '4) click Self test for automated checks. Details for every ' +
+        'parameter are listed below.'
+      WordWrap = True
+    end
+    object MemoDocs: TMemo
+      Left = 0
+      Top = 186
+      Width = 450
+      Height = 390
+      Align = alClient
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+  end
+  object PaintBox: TPaintBox
+    Left = 440
+    Top = 54
+    Width = 470
+    Height = 576
+    Align = alClient
+    OnPaint = pbPaint
+    OnResize = pbResize
+  end
+  object TimerAuto: TTimer
+    Enabled = False
+    Interval = 600
+    OnTimer = TimerAutoTimer
+    Left = 32
+    Top = 630
+  end
+end
