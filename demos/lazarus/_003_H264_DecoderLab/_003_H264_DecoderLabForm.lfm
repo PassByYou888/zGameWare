@@ -1,0 +1,425 @@
+object _003_H264_DecoderLabForm: T_003_H264_DecoderLabForm
+  Left = 90
+  Top = 50
+  Caption = 'H.264 Decoder Lab  (GW.h264.Reader parameter playground)'
+  ClientHeight = 820
+  ClientWidth = 1360
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1100
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object PanelTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1360
+    Height = 54
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object btnDecode: TButton
+      Left = 0
+      Top = 0
+      Width = 150
+      Height = 54
+      Align = alLeft
+      Caption = 'Decode frame'
+      TabOrder = 0
+      OnClick = btnDecodeClick
+    end
+    object btnNext: TButton
+      Left = 150
+      Top = 0
+      Width = 115
+      Height = 54
+      Align = alLeft
+      Caption = 'Next frame'
+      TabOrder = 1
+      OnClick = btnNextClick
+    end
+    object btnPrev: TButton
+      Left = 265
+      Top = 0
+      Width = 115
+      Height = 54
+      Align = alLeft
+      Caption = 'Prev frame'
+      TabOrder = 2
+      OnClick = btnPrevClick
+    end
+    object btnGenerate: TButton
+      Left = 380
+      Top = 0
+      Width = 175
+      Height = 54
+      Align = alLeft
+      Caption = 'Generate sample'
+      TabOrder = 3
+      OnClick = btnGenerateClick
+    end
+    object btnSelfTest: TButton
+      Left = 555
+      Top = 0
+      Width = 120
+      Height = 54
+      Align = alLeft
+      Caption = 'Self test'
+      TabOrder = 4
+      OnClick = btnSelfTestClick
+    end
+    object lblTopInfo: TLabel
+      Left = 675
+      Top = 0
+      Width = 685
+      Height = 54
+      Align = alClient
+      Alignment = taRightJustify
+      AutoSize = False
+      BorderSpacing.Right = 12
+      Caption = 'file: -'
+      Layout = tlCenter
+    end
+  end
+  object PanelBottom: TPanel
+    Left = 0
+    Top = 650
+    Width = 1360
+    Height = 170
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object PanelStatus: TPanel
+      Left = 0
+      Top = 140
+      Width = 1360
+      Height = 30
+      Align = alBottom
+      BevelOuter = bvNone
+      TabOrder = 0
+      object lblPerf: TLabel
+        Left = 940
+        Top = 0
+        Width = 420
+        Height = 30
+        Align = alRight
+        Alignment = taRightJustify
+        AutoSize = False
+        BorderSpacing.Right = 10
+        Caption = '-'
+        Layout = tlCenter
+      end
+      object lblStatus: TLabel
+        Left = 0
+        Top = 0
+        Width = 940
+        Height = 30
+        Align = alClient
+        AutoSize = False
+        BorderSpacing.Left = 10
+        Caption = 'ready'
+        Layout = tlCenter
+      end
+    end
+    object MemoLog: TMemo
+      Left = 0
+      Top = 0
+      Width = 1360
+      Height = 140
+      Align = alClient
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+      WordWrap = True
+    end
+  end
+  object PanelParams: TPanel
+    Left = 0
+    Top = 54
+    Width = 440
+    Height = 596
+    Align = alLeft
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 2
+    object lblInput: TLabel
+      Left = 8
+      Top = 4
+      Width = 424
+      Height = 28
+      AutoSize = False
+      Caption = 'input: -'
+      Layout = tlCenter
+    end
+    object lblFitW: TLabel
+      Left = 8
+      Top = 36
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Fit width (0 = native)'
+      Layout = tlCenter
+    end
+    object edFitW: TEdit
+      Left = 224
+      Top = 36
+      Width = 92
+      Height = 28
+      TabOrder = 0
+      Text = '0'
+    end
+    object lblFitH: TLabel
+      Left = 8
+      Top = 66
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Fit height (0 = native)'
+      Layout = tlCenter
+    end
+    object edFitH: TEdit
+      Left = 224
+      Top = 66
+      Width = 92
+      Height = 28
+      TabOrder = 1
+      Text = '0'
+    end
+    object lblDeblockMode: TLabel
+      Left = 8
+      Top = 96
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Deblock mode (0..3)'
+      Layout = tlCenter
+    end
+    object edDeblockMode: TEdit
+      Left = 224
+      Top = 96
+      Width = 92
+      Height = 28
+      TabOrder = 2
+      Text = '3'
+    end
+    object lblSeekFrame: TLabel
+      Left = 8
+      Top = 126
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Seek frame index (0..N-1)'
+      Layout = tlCenter
+    end
+    object edSeekFrame: TEdit
+      Left = 224
+      Top = 126
+      Width = 92
+      Height = 28
+      TabOrder = 3
+      Text = '0'
+    end
+    object chkDecLoopFilter: TCheckBox
+      Left = 10
+      Top = 164
+      Width = 410
+      Height = 26
+      Caption = 'Decoder loop filter (in-loop)'
+      Checked = True
+      State = cbChecked
+      TabOrder = 4
+    end
+    object chkCopy: TCheckBox
+      Left = 10
+      Top = 190
+      Width = 410
+      Height = 26
+      Caption = 'Copy pixels (own buffer)'
+      Checked = True
+      State = cbChecked
+      TabOrder = 5
+    end
+    object chkDecMultithread: TCheckBox
+      Left = 10
+      Top = 216
+      Width = 410
+      Height = 26
+      Caption = 'Multi-thread decode (use thread count below)'
+      Checked = True
+      State = cbChecked
+      TabOrder = 6
+    end
+    object lblDecThreads: TLabel
+      Left = 8
+      Top = 246
+      Width = 212
+      Height = 28
+      AutoSize = False
+      Caption = 'Decode threads (1..64)'
+      Layout = tlCenter
+    end
+    object edDecThreads: TEdit
+      Left = 224
+      Top = 246
+      Width = 92
+      Height = 28
+      TabOrder = 7
+      Text = '4'
+    end
+    object lblInfoTitle: TLabel
+      Left = 8
+      Top = 282
+      Width = 424
+      Height = 30
+      AutoSize = False
+      Caption = 'Stream / frame info'
+      Font.Height = -17
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblStreamFormat: TLabel
+      Left = 8
+      Top = 316
+      Width = 424
+      Height = 26
+      AutoSize = False
+      Caption = 'stream: -'
+      Layout = tlCenter
+    end
+    object lblStreamRate: TLabel
+      Left = 8
+      Top = 342
+      Width = 424
+      Height = 26
+      AutoSize = False
+      Caption = 'rate: -'
+      Layout = tlCenter
+    end
+    object lblStreamFrames: TLabel
+      Left = 8
+      Top = 368
+      Width = 424
+      Height = 26
+      AutoSize = False
+      Caption = 'frames / keys: -'
+      Layout = tlCenter
+    end
+    object lblStreamPos: TLabel
+      Left = 8
+      Top = 394
+      Width = 424
+      Height = 26
+      AutoSize = False
+      Caption = 'position: -'
+      Layout = tlCenter
+    end
+    object lblStreamMem: TLabel
+      Left = 8
+      Top = 420
+      Width = 424
+      Height = 26
+      AutoSize = False
+      Caption = 'decoded pictures: -'
+      Layout = tlCenter
+    end
+    object lblStreamFile: TLabel
+      Left = 8
+      Top = 446
+      Width = 424
+      Height = 26
+      AutoSize = False
+      Caption = 'file: -'
+      Layout = tlCenter
+    end
+    object lblNote: TLabel
+      Left = 8
+      Top = 480
+      Width = 424
+      Height = 116
+      AutoSize = False
+      Caption = 
+        'Notes: Baseline only (no B-frames/CABAC/8x8/weighted prediction).' +
+        ' Threads ON = parallel decode (1..64), OFF = 1 thread. Filter, d' +
+        'eblock and thread changes apply on next Decode / Next / Prev. F' +
+        'it 0 = native size. Files: <exe>_input.h264, <exe>_run.log, _scr' +
+        'een.png.'
+      WordWrap = True
+    end
+  end
+  object PanelDocs: TPanel
+    Left = 910
+    Top = 54
+    Width = 450
+    Height = 596
+    Align = alRight
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 3
+    object lblDocsTitle: TLabel
+      Left = 0
+      Top = 4
+      Width = 450
+      Height = 32
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 8
+      BorderSpacing.Right = 8
+      Caption = 'Decoder parameter reference (editable on left)'
+      Font.Height = -17
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblHowTo: TLabel
+      Left = 0
+      Top = 36
+      Width = 450
+      Height = 150
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 8
+      BorderSpacing.Right = 8
+      Caption = 
+        'Purpose: decode <exe>_input.h264 with GW.h264.Reader / TH264Decoder' +
+        ' and try its decoding options. Click path: 1) click Generate samp' +
+        'le if no clip is loaded; 2) edit values on the left; 3) click Dec' +
+        'ode frame; 4) Next frame / Prev frame step through the clip; 5) ' +
+        'click Self test for built-in checks. Each option is described bel' +
+        'ow: meaning, range, default, how to change and behaviour.'
+      WordWrap = True
+    end
+    object MemoDocs: TMemo
+      Left = 0
+      Top = 186
+      Width = 450
+      Height = 410
+      Align = alClient
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+  end
+  object PaintBox: TPaintBox
+    Left = 440
+    Top = 54
+    Width = 470
+    Height = 596
+    Align = alClient
+    OnPaint = pbPaint
+    OnResize = pbResize
+  end
+  object TimerAuto: TTimer
+    Enabled = False
+    Interval = 900
+    OnTimer = TimerAutoTimer
+    Left = 32
+    Top = 660
+  end
+end
