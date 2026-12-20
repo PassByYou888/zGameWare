@@ -1,0 +1,58 @@
+# ===========================================================================
+# zGameWare demo build script (Pascal Make / pmmake)
+#
+#   pmmake demos\pmmake.pms                        # (re)generate project files
+#   pmmake demos\pmmake.pms --build --mode=Release # generate + build everything
+#   pmmake --build-tree=demos\lazarus --jobs=8 --mode=Release   # parallel rebuild
+#
+# Discovers every Delphi demo (.dpr) under delphi\ and every Lazarus demo
+# (.lpr) under lazarus\, writes the .dproj / .lpi beside each main source and
+# can build them.  All paths in this script are relative to this folder; pmmake
+# rewrites them relative to every generated project file, so the repository
+# stays relocatable.
+#
+# The library lives in ..\src (engine, renamed GW.*) and ..\dep (shared Z.*
+# base closure).  Shared demo helper units live in delphi\Common and
+# lazarus\Common.  Executables go to delphi\Binary and lazarus\Binary,
+# intermediate files to delphi\Temp / lazarus\Temp (both git-ignored).
+# ===========================================================================
+
+defaults begin
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  platforms   = win64;
+  scan        = off;
+end
+
+# Delphi demos: FMX (render / chart / cvtool) and VCL (codec labs) projects.
+# emitpaths = on writes the relative DCC_UnitSearchPath into every .dproj so
+# the projects build against ..\src and ..\dep without a global library path.
+discover 'delphi' begin
+  depth     = 2;
+  kinds     = dproj;
+  missing   = generate;
+  existing  = replace;
+  kind      = auto;
+  emitpaths = on;
+  unitpath  = '.', 'delphi\Common', '..\src', '..\dep';
+  output    = 'delphi\Binary';
+  intdir    = '..\Temp\dcu\${project}';
+end
+
+# Lazarus / FPC demos: every project is an LCL GUI program (the render host
+# form lives in lazarus\Common, the other suites carry their own .lfm).
+discover 'lazarus' begin
+  depth     = 2;
+  kinds     = lpi;
+  missing   = generate;
+  existing  = replace;
+  kind      = lcl;
+  # Z.DrawEngine.LCL.OpenGL binds the LCL OpenGL context, so every Lazarus
+  # demo carries the LazOpenGLContext package requirement.
+  requires  = 'LazOpenGLContext';
+  unitpath  = '.', 'lazarus\Common', '..\src', '..\dep';
+  output    = 'lazarus\Binary';
+  intdir    = '..\Temp\dcu\${project}';
+end
