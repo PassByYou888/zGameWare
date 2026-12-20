@@ -1,0 +1,491 @@
+object NavSteerForm: TNavSteerForm
+  Left = 150
+  Height = 780
+  Top = 90
+  Width = 1230
+  Caption = 'Nav 405 - every agent plans for itself'
+  ClientHeight = 780
+  ClientWidth = 1230
+  Color = 1774606
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 1000
+  DoubleBuffered = True
+  Font.Color = clWhite
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  ParentDoubleBuffered = False
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  object Root: TPanel
+    Left = 0
+    Height = 780
+    Top = 0
+    Width = 1230
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 780
+    ClientWidth = 1230
+    Color = 1774606
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object TopPanel: TPanel
+      Left = 0
+      Height = 48
+      Top = 0
+      Width = 1230
+      Align = alTop
+      BevelOuter = bvNone
+      ClientHeight = 48
+      ClientWidth = 1230
+      Color = 2826262
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object TitleLabel: TLabel
+        Left = 16
+        Height = 27
+        Top = 10
+        Width = 558
+        Caption = 'Bio steering  -  ten agents, ten plans, five live obstacles'
+        Font.Color = 4895976
+        Font.Height = -20
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object CloseButton: TLabel
+        Left = 1136
+        Height = 30
+        Top = 9
+        Width = 84
+        Alignment = taCenter
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'Close'
+        Color = 4601380
+        Font.Color = 15722204
+        Font.Height = -16
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        OnClick = CloseButtonClick
+      end
+    end
+    object SidePanel: TPanel
+      Left = 894
+      Height = 732
+      Top = 48
+      Width = 336
+      Align = alRight
+      BevelOuter = bvNone
+      ClientHeight = 732
+      ClientWidth = 336
+      Color = 2300433
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object StatusPanel: TPanel
+        Left = 0
+        Height = 58
+        Top = 674
+        Width = 336
+        Align = alBottom
+        BevelOuter = bvNone
+        ClientHeight = 58
+        ClientWidth = 336
+        Color = 1511691
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 0
+        object StatusLabel: TLabel
+          Left = 12
+          Height = 42
+          Top = 8
+          Width = 312
+          Align = alClient
+          BorderSpacing.Left = 12
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 12
+          BorderSpacing.Bottom = 8
+          Caption = 'status'
+          Font.Color = 11903887
+          Font.Height = -16
+          Font.Style = [fsItalic]
+          ParentFont = False
+          WordWrap = True
+        end
+      end
+      object ScrollBox: TScrollBox
+        Left = 0
+        Height = 674
+        Top = 0
+        Width = 336
+        HorzScrollBar.Page = 304
+        VertScrollBar.Page = 660
+        Align = alClient
+        BorderStyle = bsNone
+        ClientHeight = 674
+        ClientWidth = 336
+        Color = 2300433
+        ParentBackground = False
+        ParentColor = False
+        TabOrder = 1
+        object ModeCaption: TLabel
+          Left = 16
+          Height = 22
+          Top = 12
+          Width = 141
+          Caption = 'DISPATCH MODE'
+          Font.Color = 14267215
+          Font.Height = -16
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object ModeConverge: TLabel
+          Left = 16
+          Height = 30
+          Top = 34
+          Width = 92
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'CONVERGE'
+          Color = 4601380
+          Font.Color = 11903887
+          Font.Height = -14
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+          OnClick = ModeClick
+        end
+        object ModeDisperse: TLabel
+          Left = 114
+          Height = 30
+          Top = 34
+          Width = 92
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'DISPERSE'
+          Color = 4601380
+          Font.Color = 11903887
+          Font.Height = -14
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+          OnClick = ModeClick
+        end
+        object ModeRoam: TLabel
+          Left = 212
+          Height = 30
+          Top = 34
+          Width = 92
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'ROAM'
+          Color = 4601380
+          Font.Color = 11903887
+          Font.Height = -14
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+          OnClick = ModeClick
+        end
+        object DispatchButton: TLabel
+          Left = 16
+          Height = 32
+          Top = 76
+          Width = 288
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'Dispatch the order'
+          Color = 4601380
+          Font.Color = 15722204
+          Font.Height = -16
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+          OnClick = DispatchButtonClick
+        end
+        object StopButton: TLabel
+          Left = 16
+          Height = 32
+          Top = 112
+          Width = 288
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'Stop every engine'
+          Color = 4601380
+          Font.Color = 15722204
+          Font.Height = -16
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+          OnClick = StopButtonClick
+        end
+        object ResetButton: TLabel
+          Left = 16
+          Height = 32
+          Top = 148
+          Width = 288
+          Alignment = taCenter
+          AutoSize = False
+          Caption = 'Reset the scene'
+          Color = 4601380
+          Font.Color = 15722204
+          Font.Height = -16
+          Layout = tlCenter
+          ParentColor = False
+          ParentFont = False
+          Transparent = False
+          OnClick = ResetButtonClick
+        end
+        object CheckBounce: TCheckBox
+          Left = 16
+          Height = 24
+          Top = 188
+          Width = 24
+          AutoSize = False
+          Checked = True
+          Font.Color = 13944761
+          ParentFont = False
+          State = cbChecked
+          TabOrder = 2
+          OnChange = BounceChange
+        end
+        object LblBounce: TLabel
+          Left = 44
+          Height = 18
+          Top = 191
+          Width = 216
+          Caption = 'bounce standing overlaps'
+          Font.Color = 13944761
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          OnClick = CheckLabelClick
+        end
+        object OverlayCaption: TLabel
+          Left = 16
+          Height = 22
+          Top = 220
+          Width = 85
+          Caption = 'OVERLAYS'
+          Font.Color = 14267215
+          Font.Height = -16
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object CheckPaths: TCheckBox
+          Left = 16
+          Height = 24
+          Top = 242
+          Width = 24
+          AutoSize = False
+          Checked = True
+          Font.Color = 13944761
+          ParentFont = False
+          State = cbChecked
+          TabOrder = 4
+          OnChange = OverlayChange
+        end
+        object LblPaths: TLabel
+          Left = 44
+          Height = 18
+          Top = 245
+          Width = 110
+          Caption = 'each agent path'
+          Font.Color = 13944761
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          OnClick = CheckLabelClick
+        end
+        object CheckPillars: TCheckBox
+          Left = 16
+          Height = 24
+          Top = 266
+          Width = 24
+          AutoSize = False
+          Checked = True
+          Font.Color = 13944761
+          ParentFont = False
+          State = cbChecked
+          TabOrder = 6
+          OnChange = OverlayChange
+        end
+        object LblPillars: TLabel
+          Left = 44
+          Height = 18
+          Top = 269
+          Width = 154
+          Caption = 'live pillar obstacles'
+          Font.Color = 13944761
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          OnClick = CheckLabelClick
+        end
+        object CheckLinks: TCheckBox
+          Left = 16
+          Height = 24
+          Top = 290
+          Width = 24
+          AutoSize = False
+          Checked = True
+          Font.Color = 13944761
+          ParentFont = False
+          State = cbChecked
+          TabOrder = 0
+          OnChange = OverlayChange
+        end
+        object LblLinks: TLabel
+          Left = 44
+          Height = 18
+          Top = 293
+          Width = 184
+          Caption = 'standing overlap links'
+          Font.Color = 13944761
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          OnClick = CheckLabelClick
+        end
+        object CheckIndices: TCheckBox
+          Left = 16
+          Height = 24
+          Top = 314
+          Width = 24
+          AutoSize = False
+          Checked = True
+          Font.Color = 13944761
+          ParentFont = False
+          State = cbChecked
+          TabOrder = 1
+          OnChange = OverlayChange
+        end
+        object LblIndices: TLabel
+          Left = 44
+          Height = 18
+          Top = 317
+          Width = 205
+          Caption = 'agent index and waypoints'
+          Font.Color = 13944761
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          OnClick = CheckLabelClick
+        end
+        object CheckClearance: TCheckBox
+          Left = 16
+          Height = 24
+          Top = 338
+          Width = 24
+          AutoSize = False
+          Checked = True
+          Font.Color = 13944761
+          ParentFont = False
+          State = cbChecked
+          TabOrder = 3
+          OnChange = OverlayChange
+        end
+        object LblClearance: TLabel
+          Left = 44
+          Height = 18
+          Top = 341
+          Width = 122
+          Caption = 'clearance rings'
+          Font.Color = 13944761
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          OnClick = CheckLabelClick
+        end
+        object CheckWalls: TCheckBox
+          Left = 16
+          Height = 24
+          Top = 362
+          Width = 24
+          AutoSize = False
+          Checked = True
+          Font.Color = 13944761
+          ParentFont = False
+          State = cbChecked
+          TabOrder = 5
+          OnChange = OverlayChange
+        end
+        object LblWalls: TLabel
+          Left = 44
+          Height = 18
+          Top = 365
+          Width = 40
+          Caption = 'walls'
+          Font.Color = 13944761
+          Font.Height = -16
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          OnClick = CheckLabelClick
+        end
+        object StatsCaption: TLabel
+          Left = 16
+          Height = 22
+          Top = 396
+          Width = 93
+          Caption = 'TELEMETRY'
+          Font.Color = 14267215
+          Font.Height = -16
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object StatsLabel: TLabel
+          Left = 16
+          Height = 145
+          Top = 416
+          Width = 288
+          AutoSize = False
+          Caption = 'stats'
+          Font.Color = 15722204
+          Font.Height = -16
+          Font.Name = 'Consolas'
+          ParentFont = False
+        end
+        object HintLabel: TLabel
+          Left = 16
+          Height = 86
+          Top = 574
+          Width = 288
+          AutoSize = False
+          Caption = 'Only standing bodies push apart. Walkers may cross, so a crowd can look interpenetrated at the door.'
+          Font.Color = 11903887
+          Font.Height = -16
+          Font.Style = [fsItalic]
+          ParentFont = False
+          WordWrap = True
+        end
+      end
+    end
+    object GLView: TDrawEngine_OpenGL
+      Left = 0
+      Height = 732
+      Top = 48
+      Width = 894
+      Align = alClient
+      AutoResizeViewport = True
+      OnMouseDown = GLViewMouseDown
+    end
+  end
+  object Timer: TTimer
+    Interval = 50
+    OnTimer = TimerTick
+    Left = 8
+    Top = 8
+  end
+end
