@@ -1,0 +1,31 @@
+# Build outputs
+demos/delphi/Binary/
+demos/delphi/Temp/
+demos/lazarus/Binary/
+demos/lazarus/Temp/
+**/Temp/
+**/Binary/
+*.exe
+*.ppu
+*.o
+*.or
+*.rst
+*.compiled
+*.dcu
+*.dcp
+*.dsk
+*.identcache
+*.local
+*.stat
+*.map
+*.log
+__history/
+__recovery/
+
+# never ignore shipped binaries / objects under src
+!src/*.dll
+!src/*.so
+!src/*.dylib
+!src/*.a
+!src/*.obj
+!src/*.RES
