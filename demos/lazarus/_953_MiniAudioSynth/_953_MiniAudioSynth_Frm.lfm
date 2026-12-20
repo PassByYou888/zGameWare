@@ -1,0 +1,412 @@
+object MiniAudioSynthForm: T_953_MiniAudioSynth_Frm
+  Left = 220
+  Top = 100
+  Caption = 'Lesson 3 - miniaudio synth'
+  ClientHeight = 844
+  ClientWidth = 1040
+  Color = 16448251
+  DesignTimePPI = 96
+  Font.CharSet = DEFAULT_CHARSET
+  Font.Color = 2105376
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Constraints.MinHeight = 844
+  Constraints.MinWidth = 960
+  object HeaderPanel: TPanel
+    Left = 0
+    Top = 0
+    Width = 1040
+    Height = 124
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    TabOrder = 0
+    object TitleLabel: TLabel
+      Left = 24
+      Top = 10
+      Width = 440
+      AutoSize = False
+      Height = 31
+      Caption = 'Synthesise it yourself'
+      Font.CharSet = DEFAULT_CHARSET
+      Font.Color = 2105376
+      Font.Height = -24
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object SubTitleLabel: TLabel
+      Left = 26
+      Top = 44
+      Width = 700
+      AutoSize = False
+      Height = 21
+      Caption = 
+        'ma_waveform / ma_pulsewave / ma_noise inside the device callback, ' +
+        'plus an amplitude LFO'
+      Font.CharSet = DEFAULT_CHARSET
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object UsageLabel: TLabel
+      Left = 26
+      Top = 64
+      Width = 900
+      Height = 52
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 
+        'What it is for: eight generators and an LFO, every sample computed' +
+        ' in the audio callback - no file behind any of it.'#13#10'Click path: pick' +
+        ' a Source -> drag Frequency / Amplitude / Pulse duty -> tick Tremol' +
+        'o -> click a note.'
+      Font.CharSet = DEFAULT_CHARSET
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object InfoLabel: TLabel
+      Left = 700
+      Top = 12
+      Width = 316
+      AutoSize = False
+      Height = 21
+      Anchors = [akTop, akRight]
+      Alignment = taRightJustify
+      Caption = '48000 Hz  2 ch'
+      Font.CharSet = DEFAULT_CHARSET
+      Font.Color = 12480256
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+  end
+  object InfoBar: TStatusBar
+    Left = 0
+    Top = 818
+    Width = 1040
+    Height = 26
+    Panels = <>
+    SimplePanel = True
+    SimpleText = 'ready'
+  end
+  object SidePanel: TPanel
+    Left = 0
+    Top = 124
+    Width = 380
+    Height = 694
+    Align = alLeft
+    BevelOuter = bvNone
+    Color = 16053750
+    TabOrder = 1
+    object SourceGroup: TGroupBox
+      Left = 14
+      Top = 12
+      Width = 352
+      Height = 92
+      Caption = ' Source '
+      TabOrder = 0
+      object SourceCombo: TComboBox
+        Left = 12
+        Top = 26
+        Width = 328
+        Height = 29
+        Style = csDropDownList
+        ItemIndex = 0
+        TabOrder = 0
+        OnChange = SourceComboChange
+        Items.Strings = (
+          'Sine  (ma_waveform)'
+          'Square  (ma_waveform)'
+          'Triangle  (ma_waveform)'
+          'Sawtooth  (ma_waveform)'
+          'Pulse  (ma_pulsewave, duty)'
+          'White noise  (ma_noise)'
+          'Pink noise  (ma_noise)'
+          'Brown noise  (ma_noise)')
+      end
+    end
+    object ToneGroup: TGroupBox
+      Left = 14
+      Top = 112
+      Width = 352
+      Height = 218
+      Caption = ' Tone '
+      TabOrder = 1
+      object FreqLabel: TLabel
+        Left = 14
+        Top = 24
+        Width = 320
+        AutoSize = False
+        Height = 21
+        Caption = 'Frequency  440 Hz'
+      end
+      object AmpLabel: TLabel
+        Left = 14
+        Top = 78
+        Width = 320
+        AutoSize = False
+        Height = 21
+        Caption = 'Amplitude  20 %'
+      end
+      object DutyLabel: TLabel
+        Left = 14
+        Top = 132
+        Width = 320
+        AutoSize = False
+        Height = 21
+        Caption = 'Pulse duty  50 %'
+        Font.CharSet = DEFAULT_CHARSET
+        Font.Color = 8421504
+        Font.Height = -16
+        Font.Name = 'Segoe UI'
+        Font.Style = []
+        ParentFont = False
+      end
+      object FreqTrack: TTrackBar
+        Left = 10
+        Top = 44
+        Width = 332
+        Height = 30
+        Anchors = [akLeft, akTop, akRight]
+        Max = 2000
+        Min = 60
+        Position = 440
+        TabOrder = 0
+        TickStyle = tsNone
+        OnChange = FreqTrackChange
+      end
+      object AmpTrack: TTrackBar
+        Left = 10
+        Top = 98
+        Width = 332
+        Height = 30
+        Anchors = [akLeft, akTop, akRight]
+        Max = 80
+        Position = 20
+        TabOrder = 1
+        TickStyle = tsNone
+        OnChange = AmpTrackChange
+      end
+      object DutyTrack: TTrackBar
+        Left = 10
+        Top = 152
+        Width = 332
+        Height = 30
+        Anchors = [akLeft, akTop, akRight]
+        Max = 95
+        Min = 5
+        Position = 50
+        TabOrder = 2
+        TickStyle = tsNone
+        OnChange = DutyTrackChange
+      end
+    end
+    object NotesGroup: TGroupBox
+      Left = 14
+      Top = 338
+      Width = 352
+      Height = 104
+      Caption = ' Quick notes '
+      TabOrder = 2
+      object NoteC4: TButton
+        Left = 12
+        Top = 26
+        Width = 60
+        Height = 42
+        Caption = 'C4'
+        TabOrder = 0
+        Tag = 0
+        OnClick = NoteClick
+      end
+      object NoteD4: TButton
+        Left = 78
+        Top = 26
+        Width = 60
+        Height = 42
+        Caption = 'D4'
+        TabOrder = 1
+        Tag = 1
+        OnClick = NoteClick
+      end
+      object NoteE4: TButton
+        Left = 144
+        Top = 26
+        Width = 60
+        Height = 42
+        Caption = 'E4'
+        TabOrder = 2
+        Tag = 2
+        OnClick = NoteClick
+      end
+      object NoteG4: TButton
+        Left = 210
+        Top = 26
+        Width = 60
+        Height = 42
+        Caption = 'G4'
+        TabOrder = 3
+        Tag = 3
+        OnClick = NoteClick
+      end
+      object NoteA4: TButton
+        Left = 276
+        Top = 26
+        Width = 60
+        Height = 42
+        Caption = 'A4'
+        TabOrder = 4
+        Tag = 4
+        OnClick = NoteClick
+      end
+    end
+    object LfoGroup: TGroupBox
+      Left = 14
+      Top = 450
+      Width = 352
+      Height = 178
+      Caption = ' Tremolo LFO '
+      TabOrder = 3
+      object LfoCheck: TCheckBox
+        Left = 14
+        Top = 22
+        Width = 320
+        Height = 22
+        Caption = 'Enable (amplitude modulation)'
+        TabOrder = 0
+        OnClick = LfoCheckClick
+      end
+      object LfoRateLabel: TLabel
+        Left = 14
+        Top = 48
+        Width = 320
+        AutoSize = False
+        Height = 21
+        Caption = 'Rate  4.0 Hz'
+      end
+      object LfoDepthLabel: TLabel
+        Left = 14
+        Top = 96
+        Width = 320
+        AutoSize = False
+        Height = 21
+        Caption = 'Depth  60 %'
+      end
+      object LfoRateTrack: TTrackBar
+        Left = 10
+        Top = 66
+        Width = 332
+        Height = 28
+        Anchors = [akLeft, akTop, akRight]
+        Max = 80
+        Min = 1
+        Position = 40
+        TabOrder = 1
+        TickStyle = tsNone
+        OnChange = LfoTrackChange
+      end
+      object LfoDepthTrack: TTrackBar
+        Left = 10
+        Top = 114
+        Width = 332
+        Height = 28
+        Anchors = [akLeft, akTop, akRight]
+        Max = 100
+        Position = 60
+        TabOrder = 2
+        TickStyle = tsNone
+        OnChange = LfoTrackChange
+      end
+    end
+    object PlayButton: TButton
+      Left = 14
+      Top = 636
+      Width = 168
+      Height = 40
+      Anchors = [akLeft, akBottom]
+      Caption = 'Play'
+      Font.CharSet = DEFAULT_CHARSET
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+      OnClick = PlayButtonClick
+    end
+    object StopButton: TButton
+      Left = 198
+      Top = 636
+      Width = 168
+      Height = 40
+      Anchors = [akLeft, akBottom]
+      Caption = 'Stop'
+      Enabled = False
+      Font.CharSet = DEFAULT_CHARSET
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 5
+      OnClick = StopButtonClick
+    end
+  end
+  object StagePanel: TPanel
+    Left = 380
+    Top = 124
+    Width = 660
+    Height = 694
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 16448251
+    TabOrder = 2
+    object ScopeCaption: TLabel
+      Left = 0
+      Top = 666
+      Width = 660
+      AutoSize = False
+      Height = 28
+      Align = alBottom
+      Alignment = taCenter
+      Caption = 'latest callback block - what the generator produced'
+      Font.CharSet = DEFAULT_CHARSET
+      Font.Color = 8421504
+      Font.Height = -16
+      Font.Name = 'Segoe UI'
+      Font.Style = []
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object ScopeBox: TPaintBox
+      Left = 20
+      Top = 20
+      Width = 616
+      Height = 638
+      Align = alClient
+      BorderSpacing.Left = 20
+      BorderSpacing.Top = 20
+      BorderSpacing.Right = 24
+      BorderSpacing.Bottom = 8
+      OnPaint = ScopeBoxPaint
+    end
+  end
+  object UITimer: TTimer
+    Interval = 50
+    OnTimer = UITimerTimer
+    Left = 976
+    Top = 24
+  end
+end
