@@ -1,0 +1,146 @@
+object _991_FLAC_Encode_Form: T_991_FLAC_Encode_Form
+  Left = 200
+  Top = 110
+  Caption = 'GW.FLAC Encode'
+  ClientHeight = 700
+  ClientWidth = 940
+  Color = clBtnFace
+  Constraints.MinHeight = 600
+  Constraints.MinWidth = 820
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  object lblTitle: TLabel
+    Left = 24
+    Top = 14
+    Width = 600
+    Height = 34
+    Caption = 'GW.FLAC Encode Workbench'
+    Font.Height = -24
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblAbout: TLabel
+    Left = 24
+    Top = 56
+    Width = 892
+    Height = 124
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = 'about'
+    WordWrap = True
+  end
+  object lblInput: TLabel
+    Left = 24
+    Top = 194
+    Width = 124
+    Height = 24
+    Caption = 'Input WAV'
+  end
+  object edtInput: TEdit
+    Left = 152
+    Top = 190
+    Width = 764
+    Height = 30
+    Anchors = [akLeft, akTop, akRight]
+    TabOrder = 0
+  end
+  object lblOutput: TLabel
+    Left = 24
+    Top = 238
+    Width = 124
+    Height = 24
+    Caption = 'Output FLAC'
+  end
+  object edtOutput: TEdit
+    Left = 152
+    Top = 234
+    Width = 764
+    Height = 30
+    Anchors = [akLeft, akTop, akRight]
+    TabOrder = 1
+  end
+  object lblLevel: TLabel
+    Left = 24
+    Top = 284
+    Width = 124
+    Height = 24
+    Caption = 'Level (0..8)'
+  end
+  object cboLevel: TComboBox
+    Left = 152
+    Top = 280
+    Width = 220
+    Height = 30
+    Style = csDropDownList
+    ItemHeight = 22
+    TabOrder = 2
+  end
+  object lblBlock: TLabel
+    Left = 404
+    Top = 284
+    Width = 100
+    Height = 24
+    Anchors = [akLeft, akTop]
+    Caption = 'Block size'
+  end
+  object cboBlock: TComboBox
+    Left = 512
+    Top = 280
+    Width = 220
+    Height = 30
+    Style = csDropDownList
+    ItemHeight = 22
+    TabOrder = 3
+  end
+  object chkVorbis: TCheckBox
+    Left = 760
+    Top = 282
+    Width = 170
+    Height = 26
+    Anchors = [akTop, akRight]
+    Caption = 'VORBIS_COMMENT'
+    Checked = True
+    State = cbChecked
+    TabOrder = 4
+  end
+  object btnGenerate: TButton
+    Left = 24
+    Top = 332
+    Width = 220
+    Height = 38
+    Caption = 'Regenerate test tone'
+    TabOrder = 5
+    OnClick = btnGenerateClick
+  end
+  object btnEncode: TButton
+    Left = 260
+    Top = 332
+    Width = 260
+    Height = 38
+    Caption = 'Encode WAV to FLAC'
+    TabOrder = 6
+    OnClick = btnEncodeClick
+  end
+  object memoLog: TMemo
+    Left = 24
+    Top = 386
+    Width = 892
+    Height = 294
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 7
+  end
+end
