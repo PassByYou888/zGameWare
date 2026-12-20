@@ -1,0 +1,156 @@
+object DocReconForm: TDocReconForm
+  Left = 0
+  Top = 0
+  Caption = '单据导入核对'
+  ClientHeight = 700
+  ClientWidth = 1020
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 1028
+  OnCreate = FormCreate
+  OnClose = FormClose
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1020
+    Height = 122
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 200
+      Height = 34
+      Caption = '单据导入核对'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPurpose: TLabel
+      Left = 24
+      Top = 58
+      Width = 960
+      Height = 24
+      AutoSize = False
+      Caption = '同一份单据导两次不会重复入账；导到一半断电不会留下半截数据；文件合计对不上会当场标出来。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblSteps: TLabel
+      Left = 24
+      Top = 88
+      Width = 960
+      Height = 22
+      AutoSize = False
+      Caption = '怎么用：点“写一张示例单据”，再点“导入”；再点一次“导入”，看看它怎么拒绝重复。'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlMid: TPanel
+    Left = 0
+    Top = 122
+    Width = 1020
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object lblStat: TLabel
+      Left = 24
+      Top = 54
+      Width = 960
+      Height = 24
+      AutoSize = False
+      Caption = '还没有导入过'
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object edFile: TEdit
+      Left = 24
+      Top = 12
+      Width = 600
+      Height = 30
+      Anchors = [akLeft, akTop, akRight]
+      TabOrder = 0
+      Text = 'invoice_sample.csv'
+    end
+    object btnSample: TButton
+      Left = 640
+      Top = 12
+      Width = 150
+      Height = 30
+      Anchors = [akTop, akRight]
+      Caption = '写一张示例单据'
+      TabOrder = 1
+      OnClick = On_Sample
+    end
+    object btnImport: TButton
+      Left = 806
+      Top = 12
+      Width = 140
+      Height = 30
+      Anchors = [akTop, akRight]
+      Caption = '导入'
+      Default = True
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      OnClick = On_Import
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 672
+    Width = 1020
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+  object mmoLog: TMemo
+    Left = 0
+    Top = 472
+    Width = 1020
+    Height = 200
+    Align = alBottom
+    BorderStyle = bsSingle
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 3
+  end
+  object sgResult: TStringGrid
+    Left = 0
+    Top = 210
+    Width = 1020
+    Height = 262
+    Align = alClient
+    ColCount = 7
+    DefaultRowHeight = 24
+    FixedCols = 0
+    RowCount = 2
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    ParentFont = False
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSelect]
+    TabOrder = 4
+  end
+end
