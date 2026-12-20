@@ -1,0 +1,206 @@
+object FabricDemoForm: TFabricDemoForm
+  Left = 0
+  Top = 0
+  Caption = '布匹瑕疵检测'
+  ClientHeight = 720
+  ClientWidth = 1000
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1000
+  OnCreate = FormCreate
+  OnClose = FormClose
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1000
+    Height = 122
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 220
+      Height = 34
+      Caption = '布匹瑕疵检测'
+      Font.Height = -26
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPain: TLabel
+      Left = 24
+      Top = 58
+      Width = 940
+      Height = 24
+      AutoSize = False
+      Caption = '一台普通电脑、一张灯箱照片，就能查出爆线、污渍、抽根 —— 不用显卡，不用训练模型，每个判断都能对着人说清楚。'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object lblSteps: TLabel
+      Left = 24
+      Top = 88
+      Width = 940
+      Height = 22
+      AutoSize = False
+      Caption = '怎么用：先选一种布面（人造一块有瑕疵的布），再点“开始检测”，然后看右边的结论。'
+      Font.Color = clNavy
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object pnlButtons: TPanel
+    Left = 0
+    Top = 122
+    Width = 1000
+    Height = 64
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 1
+    object btnWarp: TButton
+      Left = 24
+      Top = 12
+      Width = 120
+      Height = 40
+      Caption = '爆线'
+      TabOrder = 0
+      OnClick = On_Sample
+    end
+    object btnStain: TButton
+      Left = 156
+      Top = 12
+      Width = 120
+      Height = 40
+      Caption = '污渍'
+      TabOrder = 1
+      OnClick = On_Sample
+    end
+    object btnSnag: TButton
+      Left = 288
+      Top = 12
+      Width = 120
+      Height = 40
+      Caption = '抽根'
+      TabOrder = 2
+      OnClick = On_Sample
+    end
+    object btnClean: TButton
+      Left = 420
+      Top = 12
+      Width = 120
+      Height = 40
+      Caption = '干净布'
+      TabOrder = 3
+      OnClick = On_Sample
+    end
+    object lblLegend: TLabel
+      Left = 744
+      Top = 22
+      Width = 240
+      Height = 22
+      Anchors = [akTop, akRight]
+      Caption = '红＝爆线　蓝＝污渍　绿＝抽根'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object btnDetect: TButton
+      Left = 584
+      Top = 12
+      Width = 150
+      Height = 40
+      Caption = '开始检测'
+      Default = True
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+      OnClick = On_Detect
+    end
+  end
+  object sbStatus: TStatusBar
+    Left = 0
+    Top = 692
+    Width = 1000
+    Height = 28
+    Align = alBottom
+    Panels = <>
+    SimplePanel = True
+  end
+  object pnlCard: TPanel
+    Left = 640
+    Top = 186
+    Width = 360
+    Height = 515
+    Align = alRight
+    BevelOuter = bvNone
+    Color = 15330024
+    ParentBackground = False
+    TabOrder = 2
+    object lblVerdict: TLabel
+      Left = 20
+      Top = 22
+      Width = 320
+      Height = 46
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '等待检测'
+      Font.Color = clGray
+      Font.Height = -32
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblSub: TLabel
+      Left = 20
+      Top = 80
+      Width = 320
+      Height = 44
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '结论会显示在这里'
+      Font.Color = clGray
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      WordWrap = True
+    end
+    object mmoResult: TMemo
+      Left = 16
+      Top = 140
+      Width = 328
+      Height = 355
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 15330024
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object imgView: TImage
+    Left = 0
+    Top = 186
+    Width = 640
+    Height = 515
+    Align = alClient
+    Center = True
+    Proportional = True
+    Stretch = True
+  end
+end
