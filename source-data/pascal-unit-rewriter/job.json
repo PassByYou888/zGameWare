@@ -1,0 +1,2108 @@
+{
+ "schema": "pascal-unit-rewrite/v1",
+ "name": "zGameWare",
+ "description": "Rename the Z.* unit namespace of the zGameWare engine tree (src/) to GW.*; dep/ keeps the shared Z.* base closure names.",
+ "source_dir": "R:\\zGameWare",
+ "workspace_output": "D:\\Temp\\zgameware_scb\\rewrite\\zGameWare.OX2",
+ "model_output": "D:\\Temp\\zgameware_scb\\rewrite\\zGameWare_Model.OX2",
+ "units": [
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.BitIO.pas",
+   "new_name": "GW.AAC.BitIO.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.Decoder.pas",
+   "new_name": "GW.AAC.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.Encoder.pas",
+   "new_name": "GW.AAC.Encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.Filterbank.pas",
+   "new_name": "GW.AAC.Filterbank.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.Huffman.pas",
+   "new_name": "GW.AAC.Huffman.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.M4A.pas",
+   "new_name": "GW.AAC.M4A.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.Tables.inc",
+   "new_name": "GW.AAC.Tables.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.Tables.pas",
+   "new_name": "GW.AAC.Tables.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.Types.pas",
+   "new_name": "GW.AAC.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.AAC.pas",
+   "new_name": "GW.AAC.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.AlphaMaskUnpacked8.pas",
+   "new_name": "GW.Agg.AlphaMaskUnpacked8.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Arc.pas",
+   "new_name": "GW.Agg.Arc.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Array_LIB.pas",
+   "new_name": "GW.Agg.Array_LIB.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ArrowHead.pas",
+   "new_name": "GW.Agg.ArrowHead.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.BSpline.pas",
+   "new_name": "GW.Agg.BSpline.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Basics.pas",
+   "new_name": "GW.Agg.Basics.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.BezierArc.pas",
+   "new_name": "GW.Agg.BezierArc.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.BitsetIterator.pas",
+   "new_name": "GW.Agg.BitsetIterator.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Blur.pas",
+   "new_name": "GW.Agg.Blur.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.BoundingRect.pas",
+   "new_name": "GW.Agg.BoundingRect.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ClipLiangBarsky.pas",
+   "new_name": "GW.Agg.ClipLiangBarsky.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Color32.pas",
+   "new_name": "GW.Agg.Color32.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ColorConversion.pas",
+   "new_name": "GW.Agg.ColorConversion.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Control.pas",
+   "new_name": "GW.Agg.Control.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvAdaptorVcgen.pas",
+   "new_name": "GW.Agg.ConvAdaptorVcgen.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvAdaptorVpgen.pas",
+   "new_name": "GW.Agg.ConvAdaptorVpgen.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvBSpline.pas",
+   "new_name": "GW.Agg.ConvBSpline.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvClipPolygon.pas",
+   "new_name": "GW.Agg.ConvClipPolygon.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvClipPolyline.pas",
+   "new_name": "GW.Agg.ConvClipPolyline.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvConcat.pas",
+   "new_name": "GW.Agg.ConvConcat.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvContour.pas",
+   "new_name": "GW.Agg.ConvContour.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvCurve.pas",
+   "new_name": "GW.Agg.ConvCurve.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvDash.pas",
+   "new_name": "GW.Agg.ConvDash.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvMarker.pas",
+   "new_name": "GW.Agg.ConvMarker.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvMarkerAdaptor.pas",
+   "new_name": "GW.Agg.ConvMarkerAdaptor.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvSegmentator.pas",
+   "new_name": "GW.Agg.ConvSegmentator.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvShortenPath.pas",
+   "new_name": "GW.Agg.ConvShortenPath.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvSmoothPoly.pas",
+   "new_name": "GW.Agg.ConvSmoothPoly.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvStroke.pas",
+   "new_name": "GW.Agg.ConvStroke.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ConvTransform.pas",
+   "new_name": "GW.Agg.ConvTransform.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Curves.pas",
+   "new_name": "GW.Agg.Curves.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.DdaLine.pas",
+   "new_name": "GW.Agg.DdaLine.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Ellipse.pas",
+   "new_name": "GW.Agg.Ellipse.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.EllipseBresenham.pas",
+   "new_name": "GW.Agg.EllipseBresenham.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.GammaFunctions.pas",
+   "new_name": "GW.Agg.GammaFunctions.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.GammaLUT.pas",
+   "new_name": "GW.Agg.GammaLUT.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.GradientLut.pas",
+   "new_name": "GW.Agg.GradientLut.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ImageFilters.pas",
+   "new_name": "GW.Agg.ImageFilters.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.LineAABasics.pas",
+   "new_name": "GW.Agg.LineAABasics.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Math.pas",
+   "new_name": "GW.Agg.Math.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.MathStroke.pas",
+   "new_name": "GW.Agg.MathStroke.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PathStorage.pas",
+   "new_name": "GW.Agg.PathStorage.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PathStorageInteger.pas",
+   "new_name": "GW.Agg.PathStorageInteger.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PatternFiltersRgba.pas",
+   "new_name": "GW.Agg.PatternFiltersRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormat.pas",
+   "new_name": "GW.Agg.PixelFormat.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatAbgr32.inc",
+   "new_name": "GW.Agg.PixelFormatAbgr32.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatAbgr32Pre.inc",
+   "new_name": "GW.Agg.PixelFormatAbgr32Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatAlpha32.inc",
+   "new_name": "GW.Agg.PixelFormatAlpha32.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatAlphaMaskAdaptor.pas",
+   "new_name": "GW.Agg.PixelFormatAlphaMaskAdaptor.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatArgb32.inc",
+   "new_name": "GW.Agg.PixelFormatArgb32.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatArgb32Pre.inc",
+   "new_name": "GW.Agg.PixelFormatArgb32Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatBgr24.inc",
+   "new_name": "GW.Agg.PixelFormatBgr24.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatBgr24Gamma.inc",
+   "new_name": "GW.Agg.PixelFormatBgr24Gamma.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatBgr24Pre.inc",
+   "new_name": "GW.Agg.PixelFormatBgr24Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatBgra32.inc",
+   "new_name": "GW.Agg.PixelFormatBgra32.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatBgra32Pre.inc",
+   "new_name": "GW.Agg.PixelFormatBgra32Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatCubl32.inc",
+   "new_name": "GW.Agg.PixelFormatCubl32.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatGray.pas",
+   "new_name": "GW.Agg.PixelFormatGray.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatGray8.inc",
+   "new_name": "GW.Agg.PixelFormatGray8.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatGray8Pre.inc",
+   "new_name": "GW.Agg.PixelFormatGray8Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb.pas",
+   "new_name": "GW.Agg.PixelFormatRgb.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb24.inc",
+   "new_name": "GW.Agg.PixelFormatRgb24.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb24Gamma.inc",
+   "new_name": "GW.Agg.PixelFormatRgb24Gamma.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb24Pre.inc",
+   "new_name": "GW.Agg.PixelFormatRgb24Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb555.inc",
+   "new_name": "GW.Agg.PixelFormatRgb555.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb555Gamma.inc",
+   "new_name": "GW.Agg.PixelFormatRgb555Gamma.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb555Pre.inc",
+   "new_name": "GW.Agg.PixelFormatRgb555Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb565.inc",
+   "new_name": "GW.Agg.PixelFormatRgb565.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb565Gamma.inc",
+   "new_name": "GW.Agg.PixelFormatRgb565Gamma.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgb565Pre.inc",
+   "new_name": "GW.Agg.PixelFormatRgb565Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgbPacked.pas",
+   "new_name": "GW.Agg.PixelFormatRgbPacked.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgba.pas",
+   "new_name": "GW.Agg.PixelFormatRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgba32.inc",
+   "new_name": "GW.Agg.PixelFormatRgba32.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatRgba32Pre.inc",
+   "new_name": "GW.Agg.PixelFormatRgba32Pre.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.PixelFormatTransposer.pas",
+   "new_name": "GW.Agg.PixelFormatTransposer.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.QuadratureOscillator.pas",
+   "new_name": "GW.Agg.QuadratureOscillator.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RasterizerCellsAA.pas",
+   "new_name": "GW.Agg.RasterizerCellsAA.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RasterizerCompoundAA.pas",
+   "new_name": "GW.Agg.RasterizerCompoundAA.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RasterizerOutline.pas",
+   "new_name": "GW.Agg.RasterizerOutline.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RasterizerOutlineAA.pas",
+   "new_name": "GW.Agg.RasterizerOutlineAA.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RasterizerScanLine.pas",
+   "new_name": "GW.Agg.RasterizerScanLine.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RasterizerScanLineAA.pas",
+   "new_name": "GW.Agg.RasterizerScanLineAA.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RasterizerScanlineClip.pas",
+   "new_name": "GW.Agg.RasterizerScanlineClip.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RenderScanlines.pas",
+   "new_name": "GW.Agg.RenderScanlines.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RendererBase.pas",
+   "new_name": "GW.Agg.RendererBase.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RendererMarkers.pas",
+   "new_name": "GW.Agg.RendererMarkers.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RendererMultiClip.pas",
+   "new_name": "GW.Agg.RendererMultiClip.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RendererOutlineAA.pas",
+   "new_name": "GW.Agg.RendererOutlineAA.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RendererOutlineImage.pas",
+   "new_name": "GW.Agg.RendererOutlineImage.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RendererPrimitives.pas",
+   "new_name": "GW.Agg.RendererPrimitives.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RendererScanLine.pas",
+   "new_name": "GW.Agg.RendererScanLine.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RenderingBuffer.pas",
+   "new_name": "GW.Agg.RenderingBuffer.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RenderingBufferDynaRow.pas",
+   "new_name": "GW.Agg.RenderingBufferDynaRow.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.RoundedRect.pas",
+   "new_name": "GW.Agg.RoundedRect.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Scanline.pas",
+   "new_name": "GW.Agg.Scanline.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ScanlineBin.pas",
+   "new_name": "GW.Agg.ScanlineBin.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ScanlineBooleanAlgebra.pas",
+   "new_name": "GW.Agg.ScanlineBooleanAlgebra.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ScanlinePacked.pas",
+   "new_name": "GW.Agg.ScanlinePacked.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ScanlineStorageAA.pas",
+   "new_name": "GW.Agg.ScanlineStorageAA.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ScanlineStorageBin.pas",
+   "new_name": "GW.Agg.ScanlineStorageBin.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ScanlineUnpacked.pas",
+   "new_name": "GW.Agg.ScanlineUnpacked.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.ShortenPath.pas",
+   "new_name": "GW.Agg.ShortenPath.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SimulEq.pas",
+   "new_name": "GW.Agg.SimulEq.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanAllocator.pas",
+   "new_name": "GW.Agg.SpanAllocator.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanConverter.pas",
+   "new_name": "GW.Agg.SpanConverter.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGenerator.pas",
+   "new_name": "GW.Agg.SpanGenerator.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGouraud.pas",
+   "new_name": "GW.Agg.SpanGouraud.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGouraudGray.pas",
+   "new_name": "GW.Agg.SpanGouraudGray.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGouraudRgba.pas",
+   "new_name": "GW.Agg.SpanGouraudRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGradient.pas",
+   "new_name": "GW.Agg.SpanGradient.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGradientAlpha.pas",
+   "new_name": "GW.Agg.SpanGradientAlpha.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGradientContour.pas",
+   "new_name": "GW.Agg.SpanGradientContour.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanGradientImage.pas",
+   "new_name": "GW.Agg.SpanGradientImage.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageFilter.pas",
+   "new_name": "GW.Agg.SpanImageFilter.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageFilterGray.pas",
+   "new_name": "GW.Agg.SpanImageFilterGray.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageFilterRgb.pas",
+   "new_name": "GW.Agg.SpanImageFilterRgb.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageFilterRgba.pas",
+   "new_name": "GW.Agg.SpanImageFilterRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageResample.pas",
+   "new_name": "GW.Agg.SpanImageResample.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageResampleGray.pas",
+   "new_name": "GW.Agg.SpanImageResampleGray.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageResampleRgb.pas",
+   "new_name": "GW.Agg.SpanImageResampleRgb.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanImageResampleRgba.pas",
+   "new_name": "GW.Agg.SpanImageResampleRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanInterpolatorAdaptor.pas",
+   "new_name": "GW.Agg.SpanInterpolatorAdaptor.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanInterpolatorLinear.pas",
+   "new_name": "GW.Agg.SpanInterpolatorLinear.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanInterpolatorPerspective.pas",
+   "new_name": "GW.Agg.SpanInterpolatorPerspective.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanInterpolatorTrans.pas",
+   "new_name": "GW.Agg.SpanInterpolatorTrans.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPattern.pas",
+   "new_name": "GW.Agg.SpanPattern.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternFilterGray.pas",
+   "new_name": "GW.Agg.SpanPatternFilterGray.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternFilterRgb.pas",
+   "new_name": "GW.Agg.SpanPatternFilterRgb.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternFilterRgba.pas",
+   "new_name": "GW.Agg.SpanPatternFilterRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternResampleGray.pas",
+   "new_name": "GW.Agg.SpanPatternResampleGray.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternResampleRgb.pas",
+   "new_name": "GW.Agg.SpanPatternResampleRgb.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternResampleRgba.pas",
+   "new_name": "GW.Agg.SpanPatternResampleRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternRgb.pas",
+   "new_name": "GW.Agg.SpanPatternRgb.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanPatternRgba.pas",
+   "new_name": "GW.Agg.SpanPatternRgba.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanSolid.pas",
+   "new_name": "GW.Agg.SpanSolid.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.SpanSubdivAdaptor.pas",
+   "new_name": "GW.Agg.SpanSubdivAdaptor.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.Spiral.pas",
+   "new_name": "GW.Agg.Spiral.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.TransAffine.pas",
+   "new_name": "GW.Agg.TransAffine.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.TransBilinear.pas",
+   "new_name": "GW.Agg.TransBilinear.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.TransDoublePath.pas",
+   "new_name": "GW.Agg.TransDoublePath.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.TransPerspective.pas",
+   "new_name": "GW.Agg.TransPerspective.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.TransSinglePath.pas",
+   "new_name": "GW.Agg.TransSinglePath.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.TransViewport.pas",
+   "new_name": "GW.Agg.TransViewport.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.TransWarpMagnifier.pas",
+   "new_name": "GW.Agg.TransWarpMagnifier.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VcgenBSpline.pas",
+   "new_name": "GW.Agg.VcgenBSpline.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VcgenContour.pas",
+   "new_name": "GW.Agg.VcgenContour.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VcgenDash.pas",
+   "new_name": "GW.Agg.VcgenDash.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VcgenMarkersTerm.pas",
+   "new_name": "GW.Agg.VcgenMarkersTerm.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VcgenSmoothPoly1.pas",
+   "new_name": "GW.Agg.VcgenSmoothPoly1.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VcgenStroke.pas",
+   "new_name": "GW.Agg.VcgenStroke.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VcgenVertexSequence.pas",
+   "new_name": "GW.Agg.VcgenVertexSequence.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VertexSequence.pas",
+   "new_name": "GW.Agg.VertexSequence.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VertexSource.pas",
+   "new_name": "GW.Agg.VertexSource.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VpGen.pas",
+   "new_name": "GW.Agg.VpGen.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VpGenClipPolygon.pas",
+   "new_name": "GW.Agg.VpGenClipPolygon.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VpGenClipPolyline.pas",
+   "new_name": "GW.Agg.VpGenClipPolyline.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.VpGenSegmentator.pas",
+   "new_name": "GW.Agg.VpGenSegmentator.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Agg.pas",
+   "new_name": "GW.Agg.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.BoxListTool.pas",
+   "new_name": "GW.DrawEngine.BoxListTool.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.All.pas",
+   "new_name": "GW.DrawEngine.Chart.All.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Area.pas",
+   "new_name": "GW.DrawEngine.Chart.Area.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Axis.pas",
+   "new_name": "GW.DrawEngine.Chart.Axis.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Bar.pas",
+   "new_name": "GW.DrawEngine.Chart.Bar.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Base.pas",
+   "new_name": "GW.DrawEngine.Chart.Base.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Box.pas",
+   "new_name": "GW.DrawEngine.Chart.Box.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Candle.pas",
+   "new_name": "GW.DrawEngine.Chart.Candle.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Canvas.pas",
+   "new_name": "GW.DrawEngine.Chart.Canvas.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Composite.pas",
+   "new_name": "GW.DrawEngine.Chart.Composite.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Data.pas",
+   "new_name": "GW.DrawEngine.Chart.Data.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Depth3D.pas",
+   "new_name": "GW.DrawEngine.Chart.Depth3D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Disc3D.pas",
+   "new_name": "GW.DrawEngine.Chart.Disc3D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.ErrorBar.pas",
+   "new_name": "GW.DrawEngine.Chart.ErrorBar.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Heatmap.pas",
+   "new_name": "GW.DrawEngine.Chart.Heatmap.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Hierarchy.pas",
+   "new_name": "GW.DrawEngine.Chart.Hierarchy.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Histogram.pas",
+   "new_name": "GW.DrawEngine.Chart.Histogram.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Learn.pas",
+   "new_name": "GW.DrawEngine.Chart.Learn.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Legend.pas",
+   "new_name": "GW.DrawEngine.Chart.Legend.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Line.pas",
+   "new_name": "GW.DrawEngine.Chart.Line.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Pie.pas",
+   "new_name": "GW.DrawEngine.Chart.Pie.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Project3D.pas",
+   "new_name": "GW.DrawEngine.Chart.Project3D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.ProjectDisc.pas",
+   "new_name": "GW.DrawEngine.Chart.ProjectDisc.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Reference.pas",
+   "new_name": "GW.DrawEngine.Chart.Reference.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Roc.pas",
+   "new_name": "GW.DrawEngine.Chart.Roc.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Scatter.pas",
+   "new_name": "GW.DrawEngine.Chart.Scatter.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Scene.pas",
+   "new_name": "GW.DrawEngine.Chart.Scene.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.ScriptBoard.pas",
+   "new_name": "GW.DrawEngine.Chart.ScriptBoard.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Series.pas",
+   "new_name": "GW.DrawEngine.Chart.Series.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Solid3D.pas",
+   "new_name": "GW.DrawEngine.Chart.Solid3D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Space.pas",
+   "new_name": "GW.DrawEngine.Chart.Space.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Surface3D.pas",
+   "new_name": "GW.DrawEngine.Chart.Surface3D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.Window.pas",
+   "new_name": "GW.DrawEngine.Chart.Window.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Chart.pas",
+   "new_name": "GW.DrawEngine.Chart.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ControlBoxForFMX.pas",
+   "new_name": "GW.DrawEngine.ControlBoxForFMX.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Coord3D.Scene.pas",
+   "new_name": "GW.DrawEngine.Coord3D.Scene.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Coord3D.pas",
+   "new_name": "GW.DrawEngine.Coord3D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.FMX.pas",
+   "new_name": "GW.DrawEngine.FMX.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.FMXCharacterMapBuilder.pas",
+   "new_name": "GW.DrawEngine.FMXCharacterMapBuilder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.H264.pas",
+   "new_name": "GW.DrawEngine.H264.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.H265.pas",
+   "new_name": "GW.DrawEngine.H265.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.LCL.Control.pas",
+   "new_name": "GW.DrawEngine.LCL.Control.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.LCL.Image.pas",
+   "new_name": "GW.DrawEngine.LCL.Image.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.LCL.OpenGL.pas",
+   "new_name": "GW.DrawEngine.LCL.OpenGL.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Node.pas",
+   "new_name": "GW.DrawEngine.Node.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.PictureViewer.pas",
+   "new_name": "GW.DrawEngine.PictureViewer.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Access.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Access.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.ChartDoc.pas",
+   "new_name": "GW.DrawEngine.ScriptChart.ChartDoc.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Common.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Common.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Data.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Data.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Diagnostics.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Diagnostics.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Layout.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Layout.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Markdown.pas",
+   "new_name": "GW.DrawEngine.ScriptChart.Markdown.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Model.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Model.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Parse.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Parse.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Pick.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Pick.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Render.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Render.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.Theme.inc",
+   "new_name": "GW.DrawEngine.ScriptChart.Theme.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.ScriptChart.pas",
+   "new_name": "GW.DrawEngine.ScriptChart.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.SlowFMX.pas",
+   "new_name": "GW.DrawEngine.SlowFMX.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Anim.pas",
+   "new_name": "GW.DrawEngine.UI.Anim.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.App.pas",
+   "new_name": "GW.DrawEngine.UI.App.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Combo.pas",
+   "new_name": "GW.DrawEngine.UI.Combo.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Core.pas",
+   "new_name": "GW.DrawEngine.UI.Core.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Image.pas",
+   "new_name": "GW.DrawEngine.UI.Image.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.List.pas",
+   "new_name": "GW.DrawEngine.UI.List.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Popup.pas",
+   "new_name": "GW.DrawEngine.UI.Popup.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Text.pas",
+   "new_name": "GW.DrawEngine.UI.Text.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Theme.pas",
+   "new_name": "GW.DrawEngine.UI.Theme.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Types.pas",
+   "new_name": "GW.DrawEngine.UI.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Widgets.pas",
+   "new_name": "GW.DrawEngine.UI.Widgets.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.UI.Window.pas",
+   "new_name": "GW.DrawEngine.UI.Window.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.VCL.pas",
+   "new_name": "GW.DrawEngine.VCL.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.Y4M.pas",
+   "new_name": "GW.DrawEngine.Y4M.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.DrawEngine.pas",
+   "new_name": "GW.DrawEngine.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.BitIO.pas",
+   "new_name": "GW.FLAC.BitIO.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.CRC.pas",
+   "new_name": "GW.FLAC.CRC.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.Decoder.pas",
+   "new_name": "GW.FLAC.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.Encoder.pas",
+   "new_name": "GW.FLAC.Encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.MD5.pas",
+   "new_name": "GW.FLAC.MD5.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.Metadata.pas",
+   "new_name": "GW.FLAC.Metadata.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.Types.pas",
+   "new_name": "GW.FLAC.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.FLAC.pas",
+   "new_name": "GW.FLAC.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.BaseCodec.pas",
+   "new_name": "GW.JLS.BaseCodec.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.BitIO.pas",
+   "new_name": "GW.JLS.BitIO.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Codec.pas",
+   "new_name": "GW.JLS.Codec.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Decoder.pas",
+   "new_name": "GW.JLS.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Encoder.pas",
+   "new_name": "GW.JLS.Encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Global.pas",
+   "new_name": "GW.JLS.Global.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Jpegmark.pas",
+   "new_name": "GW.JLS.Jpegmark.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Lossless.pas",
+   "new_name": "GW.JLS.Lossless.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Lossy.pas",
+   "new_name": "GW.JLS.Lossy.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.JLS.Melcode.pas",
+   "new_name": "GW.JLS.Melcode.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.BitWriter.pas",
+   "new_name": "GW.MP3.BitWriter.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Decoder.pas",
+   "new_name": "GW.MP3.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Encoder.pas",
+   "new_name": "GW.MP3.Encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Filterbank.Tables.inc",
+   "new_name": "GW.MP3.Filterbank.Tables.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Filterbank.pas",
+   "new_name": "GW.MP3.Filterbank.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Huffman.pas",
+   "new_name": "GW.MP3.Huffman.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Simd.Obj.inc",
+   "new_name": "GW.MP3.Simd.Obj.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Simd.pas",
+   "new_name": "GW.MP3.Simd.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Tables.inc",
+   "new_name": "GW.MP3.Tables.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Tables.pas",
+   "new_name": "GW.MP3.Tables.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.Types.pas",
+   "new_name": "GW.MP3.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MP3.pas",
+   "new_name": "GW.MP3.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.API.inc",
+   "new_name": "GW.MemoryRaster.API.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.Agg.inc",
+   "new_name": "GW.MemoryRaster.Agg.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Arithmetic.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Arithmetic.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Barcode.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Barcode.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Base.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Base.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Bilateral.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Bilateral.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.BlobDetector.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.BlobDetector.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Blur.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Blur.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Border.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Border.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Brisk.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Brisk.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Calib3D.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Calib3D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Canny.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Canny.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Channels.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Channels.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Clahe.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Clahe.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Color.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Color.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.ConnectedComponents.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.ConnectedComponents.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Contours.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Contours.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.CoreExtra.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.CoreExtra.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Corner.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Corner.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.CornerExtra.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.CornerExtra.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Deriv.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Deriv.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.DistanceTransform.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.DistanceTransform.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Fast.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Fast.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Features.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Features.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Filter2D.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Filter2D.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.FilterExtra.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.FilterExtra.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.FloodFill.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.FloodFill.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Gaussian.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Gaussian.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Geometry.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Geometry.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.GeometryExtra.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.GeometryExtra.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.GrabCut.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.GrabCut.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.HLS.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.HLS.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.HOG.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.HOG.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Histogram.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Histogram.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Homography.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Homography.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Hough.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Hough.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Inpaint.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Inpaint.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.KMeans.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.KMeans.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.LUT.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.LUT.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.MatchShapes.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.MatchShapes.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Moments.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Moments.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Morph.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Morph.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Mser.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Mser.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Normalize.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Normalize.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.OpticalFlow.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.OpticalFlow.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Orb.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Orb.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.PhaseCorrelate.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.PhaseCorrelate.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Photo.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Photo.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Pyr.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Pyr.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.QRCode.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.QRCode.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Remap.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Remap.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Resize.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Resize.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Segmentation.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Segmentation.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Shape.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Shape.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Sift.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Sift.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Statistical.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Statistical.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Stats.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Stats.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Surf.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Surf.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.TemplateMatch.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.TemplateMatch.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Threshold.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Threshold.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.Warp.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.Warp.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.CVTOOL.WarpPolar.pas",
+   "new_name": "GW.MemoryRaster.CVTOOL.WarpPolar.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.DocumentTextDetector.pas",
+   "new_name": "GW.MemoryRaster.DocumentTextDetector.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.Font.Data.inc",
+   "new_name": "GW.MemoryRaster.Font.Data.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.Font.inc",
+   "new_name": "GW.MemoryRaster.Font.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.BitStream.pas",
+   "new_name": "GW.MemoryRaster.JPEG.BitStream.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.Coder.pas",
+   "new_name": "GW.MemoryRaster.JPEG.Coder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.ColorTransforms.pas",
+   "new_name": "GW.MemoryRaster.JPEG.ColorTransforms.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.DICT.pas",
+   "new_name": "GW.MemoryRaster.JPEG.DICT.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.Huffman.pas",
+   "new_name": "GW.MemoryRaster.JPEG.Huffman.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.Image_LIB.pas",
+   "new_name": "GW.MemoryRaster.JPEG.Image_LIB.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.Lossless.pas",
+   "new_name": "GW.MemoryRaster.JPEG.Lossless.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.MapIterator.pas",
+   "new_name": "GW.MemoryRaster.JPEG.MapIterator.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.Marker.pas",
+   "new_name": "GW.MemoryRaster.JPEG.Marker.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.Type_LIB.pas",
+   "new_name": "GW.MemoryRaster.JPEG.Type_LIB.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.JPEG.pas",
+   "new_name": "GW.MemoryRaster.JPEG.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.MorphologyBinaryzation.inc",
+   "new_name": "GW.MemoryRaster.MorphologyBinaryzation.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.MorphologyExpression.pas",
+   "new_name": "GW.MemoryRaster.MorphologyExpression.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.MorphologyRCLines.inc",
+   "new_name": "GW.MemoryRaster.MorphologyRCLines.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.MorphologySegmentation.BuildGeometryV1.inc",
+   "new_name": "GW.MemoryRaster.MorphologySegmentation.BuildGeometryV1.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.MorphologySegmentation.BuildGeometryV2.inc",
+   "new_name": "GW.MemoryRaster.MorphologySegmentation.BuildGeometryV2.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.MorphologySegmentation.inc",
+   "new_name": "GW.MemoryRaster.MorphologySegmentation.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.Morphomatics.inc",
+   "new_name": "GW.MemoryRaster.Morphomatics.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.Motion.pas",
+   "new_name": "GW.MemoryRaster.Motion.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Checksum.inc",
+   "new_name": "GW.MemoryRaster.PNG.Checksum.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Chunks.inc",
+   "new_name": "GW.MemoryRaster.PNG.Chunks.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Common.inc",
+   "new_name": "GW.MemoryRaster.PNG.Common.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Compress.inc",
+   "new_name": "GW.MemoryRaster.PNG.Compress.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Decode.inc",
+   "new_name": "GW.MemoryRaster.PNG.Decode.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Encode.inc",
+   "new_name": "GW.MemoryRaster.PNG.Encode.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Filter.inc",
+   "new_name": "GW.MemoryRaster.PNG.Filter.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.Raster.inc",
+   "new_name": "GW.MemoryRaster.PNG.Raster.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.PNG.pas",
+   "new_name": "GW.MemoryRaster.PNG.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.RasterClass.inc",
+   "new_name": "GW.MemoryRaster.RasterClass.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.SequenceClass.inc",
+   "new_name": "GW.MemoryRaster.SequenceClass.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.SigmaGaussian.inc",
+   "new_name": "GW.MemoryRaster.SigmaGaussian.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.Vertex.inc",
+   "new_name": "GW.MemoryRaster.Vertex.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.Alpha.inc",
+   "new_name": "GW.MemoryRaster.WEBP.Alpha.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.BitReader.inc",
+   "new_name": "GW.MemoryRaster.WEBP.BitReader.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.Common.inc",
+   "new_name": "GW.MemoryRaster.WEBP.Common.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.Container.inc",
+   "new_name": "GW.MemoryRaster.WEBP.Container.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.Encode.inc",
+   "new_name": "GW.MemoryRaster.WEBP.Encode.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.Huffman.inc",
+   "new_name": "GW.MemoryRaster.WEBP.Huffman.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.Raster.inc",
+   "new_name": "GW.MemoryRaster.WEBP.Raster.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.VP8.inc",
+   "new_name": "GW.MemoryRaster.WEBP.VP8.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.VP8Enc.inc",
+   "new_name": "GW.MemoryRaster.WEBP.VP8Enc.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.VP8L.inc",
+   "new_name": "GW.MemoryRaster.WEBP.VP8L.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.VP8Tables.inc",
+   "new_name": "GW.MemoryRaster.WEBP.VP8Tables.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.WEBP.pas",
+   "new_name": "GW.MemoryRaster.WEBP.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MemoryRaster.pas",
+   "new_name": "GW.MemoryRaster.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.AAC.pas",
+   "new_name": "GW.MiniAudio.AAC.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Backend.AAudio.pas",
+   "new_name": "GW.MiniAudio.Backend.AAudio.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Backend.ALSA.pas",
+   "new_name": "GW.MiniAudio.Backend.ALSA.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Backend.CoreAudio.pas",
+   "new_name": "GW.MiniAudio.Backend.CoreAudio.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Backend.Null.pas",
+   "new_name": "GW.MiniAudio.Backend.Null.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Backend.WASAPI.pas",
+   "new_name": "GW.MiniAudio.Backend.WASAPI.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Backend.WinMM.pas",
+   "new_name": "GW.MiniAudio.Backend.WinMM.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.ChannelConverter.pas",
+   "new_name": "GW.MiniAudio.ChannelConverter.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Convert.pas",
+   "new_name": "GW.MiniAudio.Convert.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.DataSource.pas",
+   "new_name": "GW.MiniAudio.DataSource.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Decoder.pas",
+   "new_name": "GW.MiniAudio.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Device.pas",
+   "new_name": "GW.MiniAudio.Device.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.DeviceIntf.pas",
+   "new_name": "GW.MiniAudio.DeviceIntf.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Encoder.pas",
+   "new_name": "GW.MiniAudio.Encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Engine.pas",
+   "new_name": "GW.MiniAudio.Engine.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Filters.pas",
+   "new_name": "GW.MiniAudio.Filters.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Flac.pas",
+   "new_name": "GW.MiniAudio.Flac.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Gain.pas",
+   "new_name": "GW.MiniAudio.Gain.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Generation.pas",
+   "new_name": "GW.MiniAudio.Generation.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Jobs.pas",
+   "new_name": "GW.MiniAudio.Jobs.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Mp3.Tables.inc",
+   "new_name": "GW.MiniAudio.Mp3.Tables.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Mp3.pas",
+   "new_name": "GW.MiniAudio.Mp3.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.NodeGraph.pas",
+   "new_name": "GW.MiniAudio.NodeGraph.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Opus.pas",
+   "new_name": "GW.MiniAudio.Opus.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.PagedBuffer.pas",
+   "new_name": "GW.MiniAudio.PagedBuffer.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Pcm.pas",
+   "new_name": "GW.MiniAudio.Pcm.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.PcmSource.pas",
+   "new_name": "GW.MiniAudio.PcmSource.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Resampler.pas",
+   "new_name": "GW.MiniAudio.Resampler.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.ResourceManager.pas",
+   "new_name": "GW.MiniAudio.ResourceManager.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.RingBuffer.pas",
+   "new_name": "GW.MiniAudio.RingBuffer.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Spatializer.pas",
+   "new_name": "GW.MiniAudio.Spatializer.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Types.pas",
+   "new_name": "GW.MiniAudio.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Utils.pas",
+   "new_name": "GW.MiniAudio.Utils.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Vfs.pas",
+   "new_name": "GW.MiniAudio.Vfs.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.Wav.pas",
+   "new_name": "GW.MiniAudio.Wav.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.MiniAudio.pas",
+   "new_name": "GW.MiniAudio.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Nav.FlowField.pas",
+   "new_name": "GW.Nav.FlowField.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Nav.Formation.pas",
+   "new_name": "GW.Nav.Formation.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Nav.Group.pas",
+   "new_name": "GW.Nav.Group.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Nav.Pass.pas",
+   "new_name": "GW.Nav.Pass.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Nav.PathFinding.pas",
+   "new_name": "GW.Nav.PathFinding.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Nav.Polygon.pas",
+   "new_name": "GW.Nav.Polygon.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Nav.Scene.pas",
+   "new_name": "GW.Nav.Scene.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.BandData.inc",
+   "new_name": "GW.Opus.BandData.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.Bands.pas",
+   "new_name": "GW.Opus.Bands.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.BandsData.inc",
+   "new_name": "GW.Opus.BandsData.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.CeltDecoder.pas",
+   "new_name": "GW.Opus.CeltDecoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.CeltEncoder.pas",
+   "new_name": "GW.Opus.CeltEncoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.Cwrs.pas",
+   "new_name": "GW.Opus.Cwrs.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.CwrsData.inc",
+   "new_name": "GW.Opus.CwrsData.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.EntCode.pas",
+   "new_name": "GW.Opus.EntCode.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.FFT.pas",
+   "new_name": "GW.Opus.FFT.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.Mdct.pas",
+   "new_name": "GW.Opus.Mdct.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.ModeData.inc",
+   "new_name": "GW.Opus.ModeData.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.Ogg.pas",
+   "new_name": "GW.Opus.Ogg.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.QuantBands.pas",
+   "new_name": "GW.Opus.QuantBands.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.QuantData.inc",
+   "new_name": "GW.Opus.QuantData.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.Rate.pas",
+   "new_name": "GW.Opus.Rate.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.RateData.inc",
+   "new_name": "GW.Opus.RateData.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.Tables.pas",
+   "new_name": "GW.Opus.Tables.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.Types.pas",
+   "new_name": "GW.Opus.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.VQ.pas",
+   "new_name": "GW.Opus.VQ.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Opus.pas",
+   "new_name": "GW.Opus.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.Base.pas",
+   "new_name": "GW.RULE.Base.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.Battle.pas",
+   "new_name": "GW.RULE.Battle.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.Bio.pas",
+   "new_name": "GW.RULE.Bio.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.BioAction.pas",
+   "new_name": "GW.RULE.BioAction.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.BioDM.pas",
+   "new_name": "GW.RULE.BioDM.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.CampRelation.pas",
+   "new_name": "GW.RULE.CampRelation.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.Core.pas",
+   "new_name": "GW.RULE.Core.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.DrawEngine.pas",
+   "new_name": "GW.RULE.DrawEngine.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.Props.pas",
+   "new_name": "GW.RULE.Props.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.PropsConsume.pas",
+   "new_name": "GW.RULE.PropsConsume.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.PropsEquipment.PrimaryWeapon.pas",
+   "new_name": "GW.RULE.PropsEquipment.PrimaryWeapon.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.PropsEquipment.pas",
+   "new_name": "GW.RULE.PropsEquipment.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.PropsGenerateFarctory.pas",
+   "new_name": "GW.RULE.PropsGenerateFarctory.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.PropsMaterial.pas",
+   "new_name": "GW.RULE.PropsMaterial.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.Spell.Attack.pas",
+   "new_name": "GW.RULE.Spell.Attack.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.SpellBase.pas",
+   "new_name": "GW.RULE.SpellBase.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.TileTerrain.pas",
+   "new_name": "GW.RULE.TileTerrain.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.RULE.World.pas",
+   "new_name": "GW.RULE.World.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Sound.Bass.API.pas",
+   "new_name": "GW.Sound.Bass.API.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Sound.Bass.pas",
+   "new_name": "GW.Sound.Bass.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Sound.FMX.pas",
+   "new_name": "GW.Sound.FMX.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Sound.MiniAudio.pas",
+   "new_name": "GW.Sound.MiniAudio.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.Sound.pas",
+   "new_name": "GW.Sound.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.ZDB2.Raster.pas",
+   "new_name": "GW.ZDB2.Raster.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.BitStream.pas",
+   "new_name": "GW.h264.BitStream.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Common.pas",
+   "new_name": "GW.h264.Common.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Decoder.pas",
+   "new_name": "GW.h264.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Encoder.pas",
+   "new_name": "GW.h264.Encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Frame.pas",
+   "new_name": "GW.h264.Frame.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Image_LIB.pas",
+   "new_name": "GW.h264.Image_LIB.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Intra_pred.pas",
+   "new_name": "GW.h264.Intra_pred.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Loopfilter.pas",
+   "new_name": "GW.h264.Loopfilter.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.MB_encoder.pas",
+   "new_name": "GW.h264.MB_encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Macroblock.pas",
+   "new_name": "GW.h264.Macroblock.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Motion_comp.pas",
+   "new_name": "GW.h264.Motion_comp.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Motion_est.pas",
+   "new_name": "GW.h264.Motion_est.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Parameters.pas",
+   "new_name": "GW.h264.Parameters.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Pixel_LIB.pas",
+   "new_name": "GW.h264.Pixel_LIB.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Platform.inc",
+   "new_name": "GW.h264.Platform.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.RateControl.pas",
+   "new_name": "GW.h264.RateControl.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Reader.pas",
+   "new_name": "GW.h264.Reader.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Stats.pas",
+   "new_name": "GW.h264.Stats.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Transquant.pas",
+   "new_name": "GW.h264.Transquant.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Types.pas",
+   "new_name": "GW.h264.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Util.pas",
+   "new_name": "GW.h264.Util.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.VLC.pas",
+   "new_name": "GW.h264.VLC.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Writer.pas",
+   "new_name": "GW.h264.Writer.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.Y4M.pas",
+   "new_name": "GW.h264.Y4M.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.dec.BitStream.pas",
+   "new_name": "GW.h264.dec.BitStream.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.dec.Decoder.pas",
+   "new_name": "GW.h264.dec.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.dec.Macroblock.pas",
+   "new_name": "GW.h264.dec.Macroblock.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.dec.Params.pas",
+   "new_name": "GW.h264.dec.Params.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.dec.Recon.pas",
+   "new_name": "GW.h264.dec.Recon.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.dec.VLC.pas",
+   "new_name": "GW.h264.dec.VLC.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.inter_pred.pas",
+   "new_name": "GW.h264.inter_pred.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.motion_est_search.pas",
+   "new_name": "GW.h264.motion_est_search.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.pas",
+   "new_name": "GW.h264.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.stream.pas",
+   "new_name": "GW.h264.stream.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h264.tables.pas",
+   "new_name": "GW.h264.tables.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.BitStream.pas",
+   "new_name": "GW.h265.BitStream.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.CABAC.pas",
+   "new_name": "GW.h265.CABAC.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.CabacDec.Data.inc",
+   "new_name": "GW.h265.CabacDec.Data.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Deblock.pas",
+   "new_name": "GW.h265.Deblock.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Decoder.pas",
+   "new_name": "GW.h265.Decoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Encoder.pas",
+   "new_name": "GW.h265.Encoder.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Image_LIB.pas",
+   "new_name": "GW.h265.Image_LIB.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.InterPred.pas",
+   "new_name": "GW.h265.InterPred.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.IntraPred.pas",
+   "new_name": "GW.h265.IntraPred.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Params.pas",
+   "new_name": "GW.h265.Params.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Reader.pas",
+   "new_name": "GW.h265.Reader.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Residual.pas",
+   "new_name": "GW.h265.Residual.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Simd.pas",
+   "new_name": "GW.h265.Simd.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Tables.Data.inc",
+   "new_name": "GW.h265.Tables.Data.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Tables.Idct.inc",
+   "new_name": "GW.h265.Tables.Idct.inc"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Tables.pas",
+   "new_name": "GW.h265.Tables.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Transform.pas",
+   "new_name": "GW.h265.Transform.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Types.pas",
+   "new_name": "GW.h265.Types.pas"
+  },
+  {
+   "source": "R:\\zGameWare\\src\\Z.h265.Writer.pas",
+   "new_name": "GW.h265.Writer.pas"
+  }
+ ],
+ "symbols": [],
+ "custom": []
+}
