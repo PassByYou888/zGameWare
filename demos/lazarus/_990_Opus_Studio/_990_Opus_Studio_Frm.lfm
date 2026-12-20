@@ -1,0 +1,126 @@
+object _990_Opus_Studio_Form: T_990_Opus_Studio_Form
+  Left = 220
+  Top = 120
+  Caption = 'GW.Opus CELT Codec Studio'
+  ClientHeight = 660
+  ClientWidth = 940
+  Color = clBtnFace
+  Constraints.MinHeight = 560
+  Constraints.MinWidth = 820
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  object lblTitle: TLabel
+    Left = 24
+    Top = 16
+    Width = 892
+    Height = 32
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = 'GW.Opus CELT Codec Studio'
+    Font.Height = -24
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblAbout: TLabel
+    Left = 24
+    Top = 54
+    Width = 892
+    Height = 48
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = 'Pure Pascal Opus CELT codec (48 kHz, 2.5/5/10/20 ms, mono/stereo). Choose a configuration and press Run round trip to encode, decode, save the packets and measure the result.'
+    WordWrap = True
+  end
+  object lblChannels: TLabel
+    Left = 24
+    Top = 118
+    Width = 88
+    Height = 24
+    Anchors = [akLeft, akTop]
+    Caption = 'Channels:'
+  end
+  object comboChannels: TComboBox
+    Left = 116
+    Top = 114
+    Width = 140
+    Height = 28
+    Anchors = [akLeft, akTop]
+    Style = csDropDownList
+    TabOrder = 0
+  end
+  object lblFrame: TLabel
+    Left = 288
+    Top = 118
+    Width = 80
+    Height = 24
+    Anchors = [akLeft, akTop]
+    Caption = 'Frame:'
+  end
+  object comboFrame: TComboBox
+    Left = 376
+    Top = 114
+    Width = 128
+    Height = 28
+    Anchors = [akLeft, akTop]
+    Style = csDropDownList
+    TabOrder = 1
+  end
+  object lblBitrate: TLabel
+    Left = 536
+    Top = 118
+    Width = 64
+    Height = 24
+    Anchors = [akLeft, akTop]
+    Caption = 'Bitrate:'
+  end
+  object comboBitrate: TComboBox
+    Left = 612
+    Top = 114
+    Width = 140
+    Height = 28
+    Anchors = [akLeft, akTop]
+    Style = csDropDownList
+    TabOrder = 2
+  end
+  object btnRun: TButton
+    Left = 780
+    Top = 110
+    Width = 136
+    Height = 36
+    Anchors = [akTop, akRight]
+    Caption = 'Run round trip'
+    TabOrder = 3
+    OnClick = btnRunClick
+  end
+  object lblStatus: TLabel
+    Left = 24
+    Top = 158
+    Width = 892
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = 'Ready.'
+  end
+  object memoLog: TMemo
+    Left = 24
+    Top = 190
+    Width = 892
+    Height = 446
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 4
+  end
+end
