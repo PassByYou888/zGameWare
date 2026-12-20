@@ -1,0 +1,335 @@
+object _001_H265_ReaderWriterLabForm: T_001_H265_ReaderWriterLabForm
+  Left = 100
+  Top = 60
+  Caption = 'H.265 Reader / Writer Lab  (GW.h265.Reader + GW.h265.Writer)'
+  ClientHeight = 760
+  ClientWidth = 1180
+  Constraints.MinHeight = 520
+  Constraints.MinWidth = 900
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  object PanelTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1180
+    Height = 54
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object btnRecord: TButton
+      Left = 0
+      Top = 0
+      Width = 160
+      Height = 54
+      Align = alLeft
+      Caption = 'Record 120 frames'
+      TabOrder = 0
+      OnClick = btnRecordClick
+    end
+    object btnPlay: TButton
+      Left = 160
+      Top = 0
+      Width = 92
+      Height = 54
+      Align = alLeft
+      Caption = 'Play'
+      TabOrder = 1
+      OnClick = btnPlayClick
+    end
+    object btnOpen: TButton
+      Left = 252
+      Top = 0
+      Width = 100
+      Height = 54
+      Align = alLeft
+      Caption = 'Open...'
+      TabOrder = 2
+      OnClick = btnOpenClick
+    end
+    object btnPrev: TButton
+      Left = 352
+      Top = 0
+      Width = 112
+      Height = 54
+      Align = alLeft
+      Caption = 'Prev frame'
+      TabOrder = 3
+      OnClick = btnPrevClick
+    end
+    object btnNext: TButton
+      Left = 464
+      Top = 0
+      Width = 112
+      Height = 54
+      Align = alLeft
+      Caption = 'Next frame'
+      TabOrder = 4
+      OnClick = btnNextClick
+    end
+    object btnFit: TButton
+      Left = 576
+      Top = 0
+      Width = 100
+      Height = 54
+      Align = alLeft
+      Caption = 'Fit: ON'
+      TabOrder = 5
+      OnClick = btnFitClick
+    end
+    object btnSelfTest: TButton
+      Left = 676
+      Top = 0
+      Width = 108
+      Height = 54
+      Align = alLeft
+      Caption = 'Self test'
+      TabOrder = 6
+      OnClick = btnSelfTestClick
+    end
+  end
+  object PanelBottom: TPanel
+    Left = 0
+    Top = 566
+    Width = 1180
+    Height = 194
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object PanelStatus: TPanel
+      Left = 0
+      Top = 164
+      Width = 1180
+      Height = 30
+      Align = alBottom
+      BevelOuter = bvNone
+      TabOrder = 0
+      object lblClock: TLabel
+        Left = 840
+        Top = 0
+        Width = 380
+        Height = 30
+        Align = alRight
+        Alignment = taRightJustify
+        AutoSize = False
+        BorderSpacing.Right = 10
+        Caption = '0.000 / 0.000 s'
+        Layout = tlCenter
+      end
+      object lblStatus: TLabel
+        Left = 0
+        Top = 0
+        Width = 840
+        Height = 30
+        Align = alClient
+        AutoSize = False
+        BorderSpacing.Left = 10
+        Caption = 'ready'
+        Layout = tlCenter
+      end
+    end
+    object MemoLog: TMemo
+      Left = 0
+      Top = 0
+      Width = 1180
+      Height = 164
+      Align = alClient
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 1
+      WordWrap = True
+    end
+  end
+  object PanelInfo: TPanel
+    Left = 800
+    Top = 54
+    Width = 380
+    Height = 512
+    Align = alRight
+    BevelOuter = bvNone
+    ParentColor = True
+    TabOrder = 2
+    object lblInfoTitle: TLabel
+      Left = 0
+      Top = 8
+      Width = 380
+      Height = 34
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'H.265 Reader / Writer Lab'
+      Font.Height = -17
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblReaderFile: TLabel
+      Left = 0
+      Top = 42
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'file: -'
+      Layout = tlCenter
+    end
+    object lblReaderFormat: TLabel
+      Left = 0
+      Top = 70
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'stream: -'
+      Layout = tlCenter
+    end
+    object lblReaderRate: TLabel
+      Left = 0
+      Top = 98
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'rate: -'
+      Layout = tlCenter
+    end
+    object lblReaderFrames: TLabel
+      Left = 0
+      Top = 126
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'frames: -'
+      Layout = tlCenter
+    end
+    object lblReaderPos: TLabel
+      Left = 0
+      Top = 154
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'position: -'
+      Layout = tlCenter
+    end
+    object lblReaderMem: TLabel
+      Left = 0
+      Top = 182
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'decoded pictures: -'
+      Layout = tlCenter
+    end
+    object lblWriterTitle: TLabel
+      Left = 0
+      Top = 216
+      Width = 380
+      Height = 32
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'Writer (last record)'
+      Font.Height = -17
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblWriterInfo: TLabel
+      Left = 0
+      Top = 248
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'nothing recorded yet'
+      Layout = tlCenter
+    end
+    object lblWriterSize: TLabel
+      Left = 0
+      Top = 276
+      Width = 380
+      Height = 28
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      Caption = 'file size: -'
+      Layout = tlCenter
+    end
+    object lblHint: TLabel
+      Left = 0
+      Top = 310
+      Width = 380
+      Height = 196
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Left = 10
+      BorderSpacing.Right = 8
+      BorderSpacing.Top = 4
+      Caption = 
+        'Purpose: GW.h265.Reader decode + GW.h265.Writer encode (intra-only ' +
+        'H.265: IDR every frame, 16x16 CTB, size multiple of 16). Clicks: ' +
+        '"Record 120 frames" -> _record.h265; "Play"/"Pause"; "Open..."; ' +
+        '"Prev frame"/"Next frame"; "Fit: ON/OFF"; "Self test". Stream ' +
+        'Stream carries SPS VUI timing; PSF is read from it. Files: ' +
+        '_input.h265, _record.h265, _run.log, _screen.png.'
+      WordWrap = True
+    end
+  end
+  object PaintBox: TPaintBox
+    Left = 0
+    Top = 54
+    Width = 840
+    Height = 512
+    Align = alClient
+    OnPaint = pbPaint
+    OnResize = pbResize
+  end
+  object TimerPlay: TTimer
+    Enabled = False
+    Interval = 33
+    OnTimer = TimerPlayTimer
+    Left = 40
+    Top = 120
+  end
+  object TimerAuto: TTimer
+    Enabled = False
+    Interval = 900
+    OnTimer = TimerAutoTimer
+    Left = 128
+    Top = 120
+  end
+  object OpenDlg: TOpenDialog
+    Filter = 
+      'H.265 elementary stream (*.h265)|*.h265|All files (*.*)|*.*'
+    Options = [ofHideReadOnly, ofPathMustExist, ofFileMustExist, ofEnableSizing]
+    Title = 'Open an H.265 Annex-B elementary stream'
+    Left = 216
+    Top = 120
+  end
+end
