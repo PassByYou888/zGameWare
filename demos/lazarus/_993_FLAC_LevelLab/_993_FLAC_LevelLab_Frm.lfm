@@ -1,0 +1,78 @@
+object _993_FLAC_LevelLab_Form: T_993_FLAC_LevelLab_Form
+  Left = 230
+  Top = 100
+  Caption = 'GW.FLAC Level Lab'
+  ClientHeight = 720
+  ClientWidth = 940
+  Color = clBtnFace
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 820
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  object lblTitle: TLabel
+    Left = 24
+    Top = 14
+    Width = 600
+    Height = 34
+    Caption = 'GW.FLAC Compression Level Lab'
+    Font.Height = -24
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblAbout: TLabel
+    Left = 24
+    Top = 56
+    Width = 892
+    Height = 118
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = 'about'
+    WordWrap = True
+  end
+  object lblInput: TLabel
+    Left = 24
+    Top = 190
+    Width = 124
+    Height = 24
+    Caption = 'Input WAV'
+  end
+  object edtInput: TEdit
+    Left = 152
+    Top = 186
+    Width = 764
+    Height = 30
+    Anchors = [akLeft, akTop, akRight]
+    TabOrder = 0
+  end
+  object btnRun: TButton
+    Left = 24
+    Top = 238
+    Width = 420
+    Height = 38
+    Caption = 'Run compression levels 0..8 and verify each'
+    TabOrder = 1
+    OnClick = btnRunClick
+  end
+  object memoLog: TMemo
+    Left = 24
+    Top = 294
+    Width = 892
+    Height = 400
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Consolas'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 2
+  end
+end
