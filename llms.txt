@@ -1,0 +1,61 @@
+# zGameWare
+
+> Pure Object Pascal game engine and multimedia stack for Delphi 37 and Free Pascal 3.2.2 / Lazarus 4.8 (Windows x64): render engine with UI system, Chart + ScriptChart, CVTool computer vision, H.264/H.265 video codecs, MP3/AAC/FLAC/Opus audio codecs, MiniAudio engine, BASS backend, OpenGL/FMX/VCL/LCL interfaces, Nav path finding and RULE game-rule engine.
+
+- Repository: https://github.com/PassByYou888/zGameWare
+- Version: v2.0.0 (2026-12-20); legacy 2022 tree at tag `legacy-2022`
+- License: GPL-3.0-or-later (see LICENSE, THIRD_PARTY_NOTICES.md, LICENSES/)
+- Language: Object Pascal (Delphi 37 + FPC 3.2.2)
+- Size: src/ 553 files (522 GW.* Pascal units/includes + 31 asm/COFF/BASS/font assets), 303,902 lines; dep/ 97 files (47 pas + 48 inc + 2 obj), 148,910 lines; demos/ 445 projects, 360,817 lines of code; 91 screenshots
+- Build status: Delphi 37.0 203/203 demo projects build OK; FPC 3.2.2 + Lazarus 4.8 242/242 build OK; compile-only verification on Windows x64 (demos not run one by one; Linux/macOS untested)
+
+## Layout
+
+- `src/` — engine namespace `GW.*`: GW.Agg.* (158), GW.MemoryRaster.* incl. GW.MemoryRaster.CVTOOL.* (110 total, 60 CVTool), GW.DrawEngine.* incl. UI system, Chart, ScriptChart, FMX/VCL/LCL+OpenGL interfaces (73), GW.MiniAudio.* (36), GW.h264.* (35), GW.Opus.* (20), GW.h265.* (19), GW.RULE.* (18), GW.MP3.* (12), GW.AAC.* (10), GW.JLS.* (10), GW.FLAC.* (8), GW.Nav.* (7), GW.Sound.* (5), GW.ZDB2.Raster.pas (1)
+- `dep/` — shared Z foundation closure, keeps original `Z.*` names: Z.Core, Z.PascalStrings, Z.UnicodeMixedLib, Z.ZDB2, Z.ZDB, Z.Json, Z.Cipher, Z.MD5, Z.AES, Z.Int128, Z.Geometry2D/3D/Low/Rotation, Z.Cadencer, Z.Delphi.JsonDataObjects, …
+- `demos/` — 445 projects: delphi/ (203), lazarus/ (242), Common shared units, pmmake.pms (PascalMake script), screenshots/ (91 q50 JPG)
+- `docs/` — namespace-migration.md, build-and-verify.md, screenshots.md, module-notes.md
+- `source-data/` — codebuilder/zGameWare.code_cfg, pascal-unit-rewriter/{job.json, zGameWare.OX2, zGameWare_Model.OX2}
+- `LICENSES/` — third-party license texts; `LICENSE` — GPL-3.0-or-later; `THIRD_PARTY_NOTICES.md` — origins and residual risks
+- `.scb_manifest` — export-time file list recorded with old Z.* names (audit record only)
+
+## How to use
+
+- Add `src` and `dep` to the compiler search path; every `GW.*` unit includes `{$I ..\dep\Z.Define.inc}` itself.
+- Build a demo: open `demos/lazarus/*/*.lpi` in Lazarus 4.8 or `demos/delphi/*/*.dproj` in Delphi 37; or `lazbuild <file>.lpi` / `msbuild <file>.dproj /p:Config=Release`.
+- Whole tree: `pmmake --build-tree=demos\lazarus --jobs=8 --mode=Release` and `pmmake --build-tree=demos\delphi --jobs=6 --mode=Release` (pmmake from https://github.com/PassByYou888/Z-PasMake).
+- Namespace: engine units `GW.*` (renamed from `Z.*` by PascalUnitRewriteTool, 524 files; 2 units with out-of-closure Learn dependencies removed → 522). Shared base units in `dep/` stay `Z.*`.
+- Typical uses: `GW.DrawEngine, GW.DrawEngine.UI.Window, GW.DrawEngine.Chart, GW.MemoryRaster, GW.MemoryRaster.CVTOOL.Base, GW.h264, GW.h265, GW.MP3, GW.AAC, GW.FLAC, GW.Opus, GW.MiniAudio, GW.Sound, GW.Nav.PathFinding, GW.RULE.World`.
+
+## Capability notes
+
+- Render engine: pure CPU rasterization presented via FMX, VCL or Lazarus LCL+OpenGL windows; no GPU shader dependency. Built-in UI: Anim, App, Combo, Core, Image, List, Popup, Text, Theme, Types, Widgets, Window.
+- Chart: line, area, bar, box, candle, pie, scatter, histogram, heatmap, hierarchy, ROC, error bar, composite, 3D solid/depth/surface/projection, dashboard; ScriptChart parses scripts into charts and flow diagrams.
+- CVTool: 60 units — thresholds, filters, edges (Canny/Sobel/…), morphology, connected components, contours, geometry fitting, corners, SIFT/SURF/ORB/BRISK/FAST, Hough, template matching, optical flow, camera calibration, homography, QR/barcode, KMeans, GrabCut, MSER, HOG, document text detection, … (compile-verified only; no accuracy benchmark published).
+- H.264: Baseline encoder/decoder with Win64 SIMD. H.265: intra IRAP subset (8-bit 4:2:0), not a full HEVC encoder.
+- Audio codecs: MP3 (MPEG-1 Layer III enc+dec, SSE2), AAC-LC (ADTS/M4A), FLAC (lossless, metadata, MD5/CRC), Opus (CELT + Ogg Opus).
+- MiniAudio: Pascal rewrite of miniaudio 0.11.26 (device, engine, node graph, mixer, spatializer, resampler, decoder bridges, platform backends).
+- Sound facade: GW.Sound with MiniAudio (pure Pascal) or BASS (proprietary un4seen binaries bass32.dll/bass64.dll/libbass.*, optional, removable).
+- Nav: A* path finding, flow field, formations, group march, steering pass, polygon nav mesh, scene persistence.
+- Rules engine: World, Battle, Bio, BioAction, BioDM, CampRelation, Props, Spell, TileTerrain (no dedicated demo suite shipped; compile-verified in src).
+
+## Exclusions and disclosures
+
+- Removed 60 demos: 21×2 ZDB2 business DataSet demos, 6×2 Learn ML labs, 6 Delphi MP3_Demo (do not compile at baseline).
+- Removed units: src package stub (ZDrawEngineLCLOpenGL.pas); GW.DrawEngine.Chart.Learn.pas and GW.DrawEngine.Chart.ScriptBoard.pas (dangling dependency on out-of-closure Z.Learn / Z.Industry; unreferenced by any other unit or demo).
+- BASS binaries are proprietary and not GPL-covered; codec standards (H.264/H.265/AAC/MP3) involve patent pools; bundled bitmap fonts have no archived license record; see THIRD_PARTY_NOTICES.md and README §11 for the full self-assessment checklist.
+- No warranty. Not legal advice.
+
+## Related Z-family projects
+
+- Z-MediaKit — pure-Pascal media container/playback/streaming framework: https://github.com/PassByYou888/Z-MediaKit
+- MiniAudioPortPascal — application-level Pascal audio framework: https://github.com/PassByYou888/MiniAudioPortPascal
+- Z-H264 — pure-Pascal H.264 Baseline codec: https://github.com/PassByYou888/Z-H264
+- Z-H265 — pure-Pascal H.265/HEVC intra-IRAP codec: https://github.com/PassByYou888/Z-H265
+- Z-MP3, Z-AAC, Z-Flac, Z-Opus — pure-Pascal codec libraries: https://github.com/PassByYou888/Z-MP3 , /Z-AAC , /Z-Flac , /Z-Opus
+- Z-PasMake / pmmake — build tool used to generate and drive the 445 demo projects: https://github.com/PassByYou888/Z-PasMake
+- FFMPEG-9.0.2-ForPascal — optional bindings: https://github.com/PassByYou888/FFMPEG-9.0.2-ForPascal
+
+## Author
+
+老张 (PassByYou888) — https://github.com/PassByYou888
