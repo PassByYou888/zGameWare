@@ -2,14 +2,17 @@
 
 **A pure Object Pascal game engine and multimedia stack** — a render engine (AGG rasterizer + in-house DrawEngine + built-in UI system), Chart and ScriptChart, the CVTool computer-vision toolbox, H.264 / H.265 video codecs, MP3 / AAC / FLAC / Opus audio codecs, the MiniAudio engine, the BASS audio backend, OpenGL / FMX / VCL / LCL render interfaces, Nav path finding & formations and the RULE game-rule engine — all in one source tree that compiles with both Delphi 37 and Free Pascal 3.2.2 / Lazarus 4.8, with **445 demo projects** building cleanly.
 
-| Item | Value |
-| --- | --- |
-| Version | **v2.0.0** (2026-12-20, first release after the v2 rebuild; the old 2022 tree is preserved at tag `legacy-2022`) |
-| License | **GPL-3.0-or-later** (third-party notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/)) |
-| Namespace | Engine units are **`GW.*`** (522 files); the shared Z foundation stays `Z.*` in `dep/` (97 files) |
-| Size | `src/` 553 files (303,902 lines of Pascal), `dep/` 97 files (148,910 lines), `demos/` 445 projects (1,119 code files, 360,817 lines, plus forms/resources) |
-| Build verification | Windows x64: Delphi 37.0 **203/203**, FPC 3.2.2 + Lazarus 4.8 **242/242** — two full clean builds (before and after the rename) both green (compile-only verification; demos were not executed one by one in this pass) |
-| Screenshots | 91 real demo screenshots (MemoryRaster q50 JPG) embedded at the end of this file |
+**Version**: **v2.0.0** (2026-12-20, first release after the v2 rebuild; the old 2022 tree is preserved at tag `legacy-2022`).
+
+**License**: **GPL-3.0-or-later** (third-party notices in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/)).
+
+**Namespace**: Engine units are **`GW.*`** (522 files); the shared Z foundation stays `Z.*` in `dep/` (97 files).
+
+**Size**: `src/` 553 files (303,902 lines of Pascal), `dep/` 97 files (148,910 lines), `demos/` 445 projects (1,119 code files, 360,817 lines, plus forms/resources).
+
+**Build verification**: Windows x64: Delphi 37.0 **203/203**, FPC 3.2.2 + Lazarus 4.8 **242/242** — two full clean builds (before and after the rename) both green (compile-only verification; demos were not executed one by one in this pass).
+
+**Screenshots**: 91 real demo screenshots (MemoryRaster q50 JPG) embedded at the end of this file.
 
 ---
 
@@ -28,24 +31,37 @@ zGameWare extracts every game / graphics / multimedia capability from the author
 
 ## 2. Module matrix
 
-| Module | Unit prefix | Files (pas+inc) | What you can build with it |
-| --- | --- | --- | --- |
-| AGG vector rasterizer | `GW.Agg.*` | 158 (134+24) | Anti-aliased vector graphics, path boolean ops, gradients, filters, affine transforms |
-| Raster library | `GW.MemoryRaster.*` | 110 (77+33) | Bitmap container, PNG/JPEG/JLS/WebP codecs, morphology, fonts, Y4M, motion estimation, document-text detection |
-| Computer vision (inside MemoryRaster) | `GW.MemoryRaster.CVTOOL.*` | 60 | Full image-processing / CV lab toolbox (see §7) |
-| Render engine + UI + Chart | `GW.DrawEngine.*` | 73 (63+10) | 2D/3D drawing, camera, particles, scene nodes; UI system (Anim/App/Combo/Core/Image/List/Popup/Text/Theme/Types/Widgets/Window); Chart and ScriptChart; FMX / VCL / LCL+OpenGL interfaces; H.264/H.265 picture display |
-| H.264/AVC | `GW.h264.*` | 35 (34+1) | Encoder / decoder / bitstream reader-writer / Y4M / SIMD |
-| H.265/HEVC | `GW.h265.*` | 19 (16+3) | Intra IRAP subset encoder/decoder, CABAC, deblocking, transforms, intra prediction |
-| MP3 | `GW.MP3.*` | 12 (9+3) | MPEG-1 Layer III encoder + decoder + SSE2 acceleration |
-| AAC | `GW.AAC.*` | 10 (9+1) | AAC-LC codec, ADTS / M4A |
-| FLAC | `GW.FLAC.*` | 8 | Lossless codec, metadata, MD5, CRC |
-| Opus | `GW.Opus.*` | 20 (14+6) | CELT codec + Ogg Opus |
-| MiniAudio | `GW.MiniAudio.*` | 36 (35+1) | Audio device/engine/node graph/mixer/spatializer/resampler + four decoder bridges + six platform backends |
-| Sound facade | `GW.Sound.*` | 5 | Unified audio facade, MiniAudio / BASS backends, FMX audio |
-| Nav | `GW.Nav.*` | 7 | PathFinding / FlowField / Formation / Group / Pass / Polygon / Scene |
-| Game rules | `GW.RULE.*` | 18 | World / Battle / Bio / BioAction / BioDM / CampRelation / Core / DrawEngine / Props / Spell / TileTerrain |
-| Raster–ZDB bridge | `GW.ZDB2.Raster.pas` | 1 | Raster frames ↔ ZDB2 data tables |
-| Z foundation (`dep/`, original names) | `Z.*` | 97 (47+48 +2 obj) | Z.Core, Z.PascalStrings, Z.ZDB2, Z.Json, Z.Cipher, Z.MD5, Z.AES, Z.Int128, Z.Geometry*, Z.Cadencer, … |
+**AGG vector rasterizer**: Unit prefix: `GW.Agg.*`; Files (pas+inc): 158 (134+24); What you can build with it: Anti-aliased vector graphics, path boolean ops, gradients, filters, affine transforms.
+
+**Raster library**: Unit prefix: `GW.MemoryRaster.*`; Files (pas+inc): 110 (77+33); What you can build with it: Bitmap container, PNG/JPEG/JLS/WebP codecs, morphology, fonts, Y4M, motion estimation, document-text detection.
+
+**Computer vision (inside MemoryRaster)**: Unit prefix: `GW.MemoryRaster.CVTOOL.*`; Files (pas+inc): 60; What you can build with it: Full image-processing / CV lab toolbox (see §7).
+
+**Render engine + UI + Chart**: Unit prefix: `GW.DrawEngine.*`; Files (pas+inc): 73 (63+10); What you can build with it: 2D/3D drawing, camera, particles, scene nodes; UI system (Anim/App/Combo/Core/Image/List/Popup/Text/Theme/Types/Widgets/Window); Chart and ScriptChart; FMX / VCL / LCL+OpenGL interfaces; H.264/H.265 picture display.
+
+**H.264/AVC**: Unit prefix: `GW.h264.*`; Files (pas+inc): 35 (34+1); What you can build with it: Encoder / decoder / bitstream reader-writer / Y4M / SIMD.
+
+**H.265/HEVC**: Unit prefix: `GW.h265.*`; Files (pas+inc): 19 (16+3); What you can build with it: Intra IRAP subset encoder/decoder, CABAC, deblocking, transforms, intra prediction.
+
+**MP3**: Unit prefix: `GW.MP3.*`; Files (pas+inc): 12 (9+3); What you can build with it: MPEG-1 Layer III encoder + decoder + SSE2 acceleration.
+
+**AAC**: Unit prefix: `GW.AAC.*`; Files (pas+inc): 10 (9+1); What you can build with it: AAC-LC codec, ADTS / M4A.
+
+**FLAC**: Unit prefix: `GW.FLAC.*`; Files (pas+inc): 8; What you can build with it: Lossless codec, metadata, MD5, CRC.
+
+**Opus**: Unit prefix: `GW.Opus.*`; Files (pas+inc): 20 (14+6); What you can build with it: CELT codec + Ogg Opus.
+
+**MiniAudio**: Unit prefix: `GW.MiniAudio.*`; Files (pas+inc): 36 (35+1); What you can build with it: Audio device/engine/node graph/mixer/spatializer/resampler + four decoder bridges + six platform backends.
+
+**Sound facade**: Unit prefix: `GW.Sound.*`; Files (pas+inc): 5; What you can build with it: Unified audio facade, MiniAudio / BASS backends, FMX audio.
+
+**Nav**: Unit prefix: `GW.Nav.*`; Files (pas+inc): 7; What you can build with it: PathFinding / FlowField / Formation / Group / Pass / Polygon / Scene.
+
+**Game rules**: Unit prefix: `GW.RULE.*`; Files (pas+inc): 18; What you can build with it: World / Battle / Bio / BioAction / BioDM / CampRelation / Core / DrawEngine / Props / Spell / TileTerrain.
+
+**Raster–ZDB bridge**: Unit prefix: `GW.ZDB2.Raster.pas`; Files (pas+inc): 1; What you can build with it: Raster frames ↔ ZDB2 data tables.
+
+**Z foundation (`dep/`, original names)**: Unit prefix: `Z.*`; Files (pas+inc): 97 (47+48 +2 obj); What you can build with it: Z.Core, Z.PascalStrings, Z.ZDB2, Z.Json, Z.Cipher, Z.MD5, Z.AES, Z.Int128, Z.Geometry*, Z.Cadencer, ….
 
 `src/` also holds 31 non-Pascal assets: Win64 COFF `.obj` and `.s/.asm` sources for H.264/H.265/MP3, `build_obj.ps1/.sh`, BASS binaries (`bass32.dll`, `bass64.dll`, `libbass.a/.so/.dylib`) and two bitmap-font `.RES` files.
 
@@ -73,24 +89,21 @@ zGameWare comes from the author's long-lived Z-family library (`X:\`, i.e. `D:\C
 
 ## 5. Repository layout
 
-```text
-zGameWare/
-├─ src/                    engine namespace GW.* (522 Pascal units/includes + 31 asm/COFF/BASS/font assets)
-├─ dep/                    shared Z foundation closure (keeps Z.* names)
-├─ demos/
-│  ├─ pmmake.pms           PascalMake project script (generates every .dproj / .lpi)
-│  ├─ delphi/              203 Delphi demo projects
-│  ├─ lazarus/             242 Lazarus/FPC demo projects
-│  ├─ screenshots/         91 q50 JPG real demo screenshots (all embedded at the end of this file)
-│  └─ README.md / README_en.md
-├─ docs/                   documentation index and topic notes
-├─ source-data/            CodeBuilder .code_cfg, PRP job.json / OX2 / _Model.OX2 and explanations
-├─ LICENSES/               full texts of third-party licenses + index
-├─ LICENSE                 GPL-3.0-or-later (with project attribution header)
-├─ THIRD_PARTY_NOTICES.md  third-party origins, copyright, licenses and residual risks
-├─ llms.txt                LLM-oriented project summary
-└─ .gitignore / .scb_manifest
-```
+- `zGameWare/src` — engine namespace GW.* (522 Pascal units/includes + 31 asm/COFF/BASS/font assets)
+- `zGameWare/dep` — shared Z foundation closure (keeps Z.* names)
+- `zGameWare/demos`
+- `zGameWare/demos/pmmake.pms` — PascalMake project script (generates every .dproj / .lpi)
+- `zGameWare/demos/delphi` — 203 Delphi demo projects
+- `zGameWare/demos/lazarus` — 242 Lazarus/FPC demo projects
+- `zGameWare/demos/screenshots` — 91 q50 JPG real demo screenshots (all embedded at the end of this file)
+- `zGameWare/demos/README.md / README_en.md`
+- `zGameWare/docs` — documentation index and topic notes
+- `zGameWare/source-data` — CodeBuilder .code_cfg, PRP job.json / OX2 / _Model.OX2 and explanations
+- `zGameWare/LICENSES` — full texts of third-party licenses + index
+- `zGameWare/LICENSE` — GPL-3.0-or-later (with project attribution header)
+- `zGameWare/THIRD_PARTY_NOTICES.md` — third-party origins, copyright, licenses and residual risks
+- `zGameWare/llms.txt` — LLM-oriented project summary
+- `zGameWare/.gitignore / .scb_manifest`
 
 ## 6. Quick start
 
@@ -124,44 +137,69 @@ Add `src` and `dep` to the search path. Each unit includes `{$I ..\dep\Z.Define.
 
 ## 7. Unit map (find a unit by task)
 
-| Task | Start here |
-| --- | --- |
-| Vector drawing / AA | `GW.Agg.pas` (facade), `GW.Agg.RenderingBuffer`, `GW.Agg.RasterizerScanLineAA`, `GW.Agg.PixelFormat*` |
-| Bitmap container & codecs | `GW.MemoryRaster.pas` (`TMRaster`), `GW.MemoryRaster.PNG.*`, `.JPEG.*`, `.WEBP.*`, `GW.JLS.*` |
-| Morphology | `GW.MemoryRaster.Morphology*`, `GW.MemoryRaster.Morphomatics.inc` |
-| Fonts & text | `GW.MemoryRaster.Font.inc` + `.Font.Data.inc`, `GW.DrawEngine.UI.Text.pas`, `GW.DrawEngine.FMXCharacterMapBuilder.pas` |
-| Render core | `GW.DrawEngine.pas`, `.Node.pas`, `.Coord3D*.pas`, `.Y4M.pas`, `.PictureViewer.pas` |
-| Interfaces | `GW.DrawEngine.FMX.pas` / `SlowFMX` / `ControlBoxForFMX` (Delphi FMX); `GW.DrawEngine.VCL.pas`; `GW.DrawEngine.LCL.OpenGL.pas` / `LCL.Control.pas` / `LCL.Image.pas` (Lazarus OpenGL) |
-| Built-in UI | `GW.DrawEngine.UI.Core.pas`, `UI.Window.pas`, `UI.Widgets.pas`, `UI.App.pas`, `UI.Anim.pas`, `UI.Combo.pas`, `UI.Image.pas`, `UI.List.pas`, `UI.Popup.pas`, `UI.Text.pas`, `UI.Theme.pas`, `UI.Types.pas` |
-| Charts | `GW.DrawEngine.Chart.pas` + `Chart.All` (entry) / Line / Area / Bar / Box / Candle / Pie / Scatter / Histogram / Heatmap / Hierarchy / Roc / ErrorBar / Composite / Series / Data / Axis / Legend / Canvas / Space / Reference / Scene / Window / Depth3D / Solid3D / Surface3D / Project3D / Disc3D / ProjectDisc / Base |
-| Chart scripts | `GW.DrawEngine.ScriptChart.pas`, `.ChartDoc.pas`, `.Markdown.pas` + `ScriptChart.*.inc` (Parse/Model/Layout/Render/Pick/Theme/Data/Access/Diagnostics) |
-| Video display | `GW.DrawEngine.H264.pas`, `GW.DrawEngine.H265.pas` |
-| CV toolbox | `GW.MemoryRaster.CVTOOL.Base.pas` (entry) plus Arithmetic, Threshold, Filter2D, Gaussian, Blur, Bilateral, Border, Canny, Deriv, Morph, ConnectedComponents, Contours, Geometry, Hough, Corner, Fast, Orb, Brisk, Sift, Surf, Features, TemplateMatch, Resize, Warp, WarpPolar, Remap, Channels, Color, HLS, LUT, Histogram, Stats, Statistical, Normalize, Clahe, Photo, Inpaint, FloodFill, DistanceTransform, KMeans, Moments, Homography, Calib3D, OpticalFlow, PhaseCorrelate, Barcode, QRCode, Segmentation, GrabCut, MatchShapes, Shape, BlobDetector, HOG, Mser, DocumentTextDetector … |
-| H.264 | `GW.h264.pas`, `.Encoder.pas` / `.Decoder.pas`, `.Reader` / `.Writer`, `.Y4M.pas`, `.dec.*` |
-| H.265 | `GW.h265.pas`, `.Encoder.pas` / `.Decoder.pas`, `.Reader` / `.Writer`, `.CABAC`, `.Deblock`, `.Transform`, `.IntraPred`, `.Simd` |
-| Audio codecs | `GW.MP3.pas`, `GW.AAC.pas`, `GW.FLAC.pas`, `GW.Opus.pas` (`GW.Opus.Ogg.pas`) |
-| Audio engine | `GW.MiniAudio.pas`, `.Engine.pas`, `.Device`, `.NodeGraph`, `.Spatializer`, `.Resampler`, `.Decoder`, `.Encoder`, `.Backend.*` |
-| Audio facade / BASS | `GW.Sound.pas`, `.MiniAudio.pas`, `.Bass.pas`, `.Bass.API.pas`, `.FMX.pas` |
-| Navigation | `GW.Nav.PathFinding.pas`, `.FlowField.pas`, `.Formation.pas`, `.Group.pas`, `.Pass.pas`, `.Polygon.pas`, `.Scene.pas` |
-| Game rules | `GW.RULE.Core.pas`, `.World.pas`, `.Battle.pas`, `.Bio*.pas`, `.CampRelation.pas`, `.Props*.pas`, `.Spell*.pas`, `.TileTerrain.pas`, `.DrawEngine.pas` |
-| Foundation | `dep/`: `Z.Core.pas`, `Z.PascalStrings.pas`, `Z.UnicodeMixedLib.pas`, `Z.Status.pas`, `Z.Json.pas`, `Z.ZDB2.pas`, `Z.ZDB.pas`, `Z.Geometry2D/3D/Low/Rotation`, `Z.Cadencer.pas`, `Z.Cipher.pas`, `Z.MD5.pas`, `Z.AES.pas`, `Z.Int128.pas` … |
+**Vector drawing / AA**: Start here: `GW.Agg.pas` (facade), `GW.Agg.RenderingBuffer`, `GW.Agg.RasterizerScanLineAA`, `GW.Agg.PixelFormat*`.
+
+**Bitmap container & codecs**: Start here: `GW.MemoryRaster.pas` (`TMRaster`), `GW.MemoryRaster.PNG.*`, `.JPEG.*`, `.WEBP.*`, `GW.JLS.*`.
+
+**Morphology**: Start here: `GW.MemoryRaster.Morphology*`, `GW.MemoryRaster.Morphomatics.inc`.
+
+**Fonts & text**: Start here: `GW.MemoryRaster.Font.inc` + `.Font.Data.inc`, `GW.DrawEngine.UI.Text.pas`, `GW.DrawEngine.FMXCharacterMapBuilder.pas`.
+
+**Render core**: Start here: `GW.DrawEngine.pas`, `.Node.pas`, `.Coord3D*.pas`, `.Y4M.pas`, `.PictureViewer.pas`.
+
+**Interfaces**: Start here: `GW.DrawEngine.FMX.pas` / `SlowFMX` / `ControlBoxForFMX` (Delphi FMX); `GW.DrawEngine.VCL.pas`; `GW.DrawEngine.LCL.OpenGL.pas` / `LCL.Control.pas` / `LCL.Image.pas` (Lazarus OpenGL).
+
+**Built-in UI**: Start here: `GW.DrawEngine.UI.Core.pas`, `UI.Window.pas`, `UI.Widgets.pas`, `UI.App.pas`, `UI.Anim.pas`, `UI.Combo.pas`, `UI.Image.pas`, `UI.List.pas`, `UI.Popup.pas`, `UI.Text.pas`, `UI.Theme.pas`, `UI.Types.pas`.
+
+**Charts**: Start here: `GW.DrawEngine.Chart.pas` + `Chart.All` (entry) / Line / Area / Bar / Box / Candle / Pie / Scatter / Histogram / Heatmap / Hierarchy / Roc / ErrorBar / Composite / Series / Data / Axis / Legend / Canvas / Space / Reference / Scene / Window / Depth3D / Solid3D / Surface3D / Project3D / Disc3D / ProjectDisc / Base.
+
+**Chart scripts**: Start here: `GW.DrawEngine.ScriptChart.pas`, `.ChartDoc.pas`, `.Markdown.pas` + `ScriptChart.*.inc` (Parse/Model/Layout/Render/Pick/Theme/Data/Access/Diagnostics).
+
+**Video display**: Start here: `GW.DrawEngine.H264.pas`, `GW.DrawEngine.H265.pas`.
+
+**CV toolbox**: Start here: `GW.MemoryRaster.CVTOOL.Base.pas` (entry) plus Arithmetic, Threshold, Filter2D, Gaussian, Blur, Bilateral, Border, Canny, Deriv, Morph, ConnectedComponents, Contours, Geometry, Hough, Corner, Fast, Orb, Brisk, Sift, Surf, Features, TemplateMatch, Resize, Warp, WarpPolar, Remap, Channels, Color, HLS, LUT, Histogram, Stats, Statistical, Normalize, Clahe, Photo, Inpaint, FloodFill, DistanceTransform, KMeans, Moments, Homography, Calib3D, OpticalFlow, PhaseCorrelate, Barcode, QRCode, Segmentation, GrabCut, MatchShapes, Shape, BlobDetector, HOG, Mser, DocumentTextDetector ….
+
+**H.264**: Start here: `GW.h264.pas`, `.Encoder.pas` / `.Decoder.pas`, `.Reader` / `.Writer`, `.Y4M.pas`, `.dec.*`.
+
+**H.265**: Start here: `GW.h265.pas`, `.Encoder.pas` / `.Decoder.pas`, `.Reader` / `.Writer`, `.CABAC`, `.Deblock`, `.Transform`, `.IntraPred`, `.Simd`.
+
+**Audio codecs**: Start here: `GW.MP3.pas`, `GW.AAC.pas`, `GW.FLAC.pas`, `GW.Opus.pas` (`GW.Opus.Ogg.pas`).
+
+**Audio engine**: Start here: `GW.MiniAudio.pas`, `.Engine.pas`, `.Device`, `.NodeGraph`, `.Spatializer`, `.Resampler`, `.Decoder`, `.Encoder`, `.Backend.*`.
+
+**Audio facade / BASS**: Start here: `GW.Sound.pas`, `.MiniAudio.pas`, `.Bass.pas`, `.Bass.API.pas`, `.FMX.pas`.
+
+**Navigation**: Start here: `GW.Nav.PathFinding.pas`, `.FlowField.pas`, `.Formation.pas`, `.Group.pas`, `.Pass.pas`, `.Polygon.pas`, `.Scene.pas`.
+
+**Game rules**: Start here: `GW.RULE.Core.pas`, `.World.pas`, `.Battle.pas`, `.Bio*.pas`, `.CampRelation.pas`, `.Props*.pas`, `.Spell*.pas`, `.TileTerrain.pas`, `.DrawEngine.pas`.
+
+**Foundation**: Start here: `dep/`: `Z.Core.pas`, `Z.PascalStrings.pas`, `Z.UnicodeMixedLib.pas`, `Z.Status.pas`, `Z.Json.pas`, `Z.ZDB2.pas`, `Z.ZDB.pas`, `Z.Geometry2D/3D/Low/Rotation`, `Z.Cadencer.pas`, `Z.Cipher.pas`, `Z.MD5.pas`, `Z.AES.pas`, `Z.Int128.pas` ….
 
 ## 8. Demo inventory (445 projects)
 
-| Suite (source drive) | Delphi | Lazarus | Content |
-| --- | --- | --- | --- |
-| Render_Demo (`S:\`, `Q:\`) | 101 | 112 | The render engine panorama: _217–_325 primitive language, typography, vector paths, raster textures, camera, particles, fractals, lighting, 3D, scene nodes, motion estimation, image processing, chart cross-experiments, UI window/widget labs (_323, _324); _1260 Fabric_Inspect_Demo and _1261 Doc_Import_Reconcile came from the ZDB2_Demo folder and are tool benches of the 12xx series |
-| CVTool_Demo | 78 | 78 | _601–_678: 60+ CV lab benches (thresholds, filters, edges, morphology, connected components, geometry, corners, matching, SIFT/SURF, Hough, template matching, optical flow, camera models, QR codes …) |
-| Chart_Demo | 17 | 18 | _280–_297: chart engine (overview, trend, distribution, classifier, financial candles, dashboard, themes, stress test, analytics lab, solid 3D, depth 3D, 2D/3D effects, ScriptChart, camera lab) |
-| MiniAudio_Demo | 5 | 5 | _950–_954: demo center, hello, player, synth, spatial audio |
-| MP3_Demo | — | 6 | _990–_995: HelloWorld, encode, decode, batch, SIMD, bitrate curve (the 6 Delphi ones failed the baseline build because the S: source referenced removed probe symbols and were not included) |
-| aac_demo | — | 4 | _996–_999: HelloWorld, encode, decode, probe |
-| flac_demo | — | 4 | _990–_993: HelloWorld, encode, decode, compression level lab |
-| h264_demo | — | 3 | _001–_003: reader/writer lab, encoder lab, decoder lab |
-| h265_demo | — | 3 | _001–_003: reader/writer lab, encoder lab, decoder lab |
-| Opus_demo | — | 1 | _990: Opus Studio |
-| Nav_Demo | — | 6 | _401–_406: PathFinding, FlowField, Formation, GroupMarch, BioSteering, ScenePersist |
-| **Total** | **203** | **242** | **445 projects**, each with its `.dproj` / `.lpi` committed and rebuildable by `pmmake` |
+**Render_Demo (`S:\`, `Q:\`)**: Delphi: 101; Lazarus: 112; Content: The render engine panorama: _217–_325 primitive language, typography, vector paths, raster textures, camera, particles, fractals, lighting, 3D, scene nodes, motion estimation, image processing, chart cross-experiments, UI window/widget labs (_323, _324); _1260 Fabric_Inspect_Demo and _1261 Doc_Import_Reconcile came from the ZDB2_Demo folder and are tool benches of the 12xx series.
+
+**CVTool_Demo**: Delphi: 78; Lazarus: 78; Content: _601–_678: 60+ CV lab benches (thresholds, filters, edges, morphology, connected components, geometry, corners, matching, SIFT/SURF, Hough, template matching, optical flow, camera models, QR codes …).
+
+**Chart_Demo**: Delphi: 17; Lazarus: 18; Content: _280–_297: chart engine (overview, trend, distribution, classifier, financial candles, dashboard, themes, stress test, analytics lab, solid 3D, depth 3D, 2D/3D effects, ScriptChart, camera lab).
+
+**MiniAudio_Demo**: Delphi: 5; Lazarus: 5; Content: _950–_954: demo center, hello, player, synth, spatial audio.
+
+**MP3_Demo**: Delphi: —; Lazarus: 6; Content: _990–_995: HelloWorld, encode, decode, batch, SIMD, bitrate curve (the 6 Delphi ones failed the baseline build because the S: source referenced removed probe symbols and were not included).
+
+**aac_demo**: Delphi: —; Lazarus: 4; Content: _996–_999: HelloWorld, encode, decode, probe.
+
+**flac_demo**: Delphi: —; Lazarus: 4; Content: _990–_993: HelloWorld, encode, decode, compression level lab.
+
+**h264_demo**: Delphi: —; Lazarus: 3; Content: _001–_003: reader/writer lab, encoder lab, decoder lab.
+
+**h265_demo**: Delphi: —; Lazarus: 3; Content: _001–_003: reader/writer lab, encoder lab, decoder lab.
+
+**Opus_demo**: Delphi: —; Lazarus: 1; Content: _990: Opus Studio.
+
+**Nav_Demo**: Delphi: —; Lazarus: 6; Content: _401–_406: PathFinding, FlowField, Formation, GroupMarch, BioSteering, ScenePersist.
+
+**Total**: Delphi: **203**; Lazarus: **242**; Content: **445 projects**, each with its `.dproj` / `.lpi` committed and rebuildable by `pmmake`.
 
 **About the 60 out-of-scope demos that were removed** (full disclosure): after gathering, these demos failed the first baseline build because they depend on other Z sub-libraries outside the engine closure, and were removed from the repository:
 
@@ -171,12 +209,13 @@ Add `src` and `dep` to the search path. Each unit includes `{$I ..\dep\Z.Define.
 
 ## 9. Build verification record (two full compiles)
 
-| Round | Compiler | Result | Notes |
-| --- | --- | --- | --- |
-| Baseline (CodeBuilder export, original `Z.*` names) | Delphi 37.0 (Win64, msbuild 17.14, `pmmake --build-tree --jobs=8`) | first 201 ok / 35 fail → prune out-of-scope demos + fix 3 → **203/203** | upstream fix: `Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt` |
-| Baseline (original `Z.*`) | lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`) | 269/269 → the local `C:\zlib` symlink copy masked missing units → renamed `C:\zlib` away, cleared Temp/Binary, rebuilt: **242/242 ok, 27 fails all in ZDB2 21 + Learn 6** | proves `src/`+`dep/` self-sufficient |
-| After PRP rename (`GW.*`) | Delphi 37.0 (`--jobs=6`) | **203/203 ok, failed=0, elapsed 782.7 s** (log `D:\Temp\gw_logs\delphi_prp2`) | full clean build on the renamed tree |
-| After PRP rename (`GW.*`) | lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`) | **242/242 ok, failed=0, elapsed 1111.8 s** (log `D:\Temp\gw_logs\lazarus_prp2`) | full clean build on the renamed tree |
+**Baseline (CodeBuilder export, original `Z.*` names)**: Compiler: Delphi 37.0 (Win64, msbuild 17.14, `pmmake --build-tree --jobs=8`); Result: first 201 ok / 35 fail → prune out-of-scope demos + fix 3 → **203/203**; upstream fix: `Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt`.
+
+**Baseline (original `Z.*`)**: Compiler: lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`); Result: 269/269 → the local `C:\zlib` symlink copy masked missing units → renamed `C:\zlib` away, cleared Temp/Binary, rebuilt: **242/242 ok, 27 fails all in ZDB2 21 + Learn 6**; proves `src/`+`dep/` self-sufficient.
+
+**After PRP rename (`GW.*`)**: Compiler: Delphi 37.0 (`--jobs=6`); Result: **203/203 ok, failed=0, elapsed 782.7 s** (log `D:\Temp\gw_logs\delphi_prp2`); full clean build on the renamed tree.
+
+**After PRP rename (`GW.*`)**: Compiler: lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`); Result: **242/242 ok, failed=0, elapsed 1111.8 s** (log `D:\Temp\gw_logs\lazarus_prp2`); full clean build on the renamed tree.
 
 Notes:
 
@@ -226,10 +265,12 @@ Notes:
 
 ## 12. Algorithm, copyright, patent and license statement
 
-- **Algorithms**: the render engine is the author's own 2D/3D immediate pipeline (pure CPU rasterization presented through FMX / LCL bitmaps, optional OpenGL interface, no GPU shader dependency); charts, UI, the CV toolbox, navigation (A* / flow field / formations / steering) and the rule engine are written by the author or implement public papers/specs. H.264, H.265, MP3, AAC, FLAC and Opus are public standards with independent pure-Pascal implementations here (the H.265 part derives some tables and reference behaviour from FFmpeg LGPL code, H.264 includes Fev GPL code, Opus is a Pascal port of libopus 1.5.2).
-- **Copyright**: Copyright (C) 2026 老张 (PassByYou888) and the respective third-party copyright holders (see `THIRD_PARTY_NOTICES.md`).
-- **Patents**: see §11; no patent license or FTO analysis is provided.
-- **License**: GPL-3.0-or-later (root `LICENSE`) + third-party license texts (`LICENSES/`).
+- **Algorithms**: the render engine is the author's own 2D/3D immediate pipeline (pure CPU rasterization presented through FMX / LCL bitmaps, optional OpenGL interface, no GPU shader dependency); charts, UI, navigation (A* / flow field / formations / steering) and the rule engine are written by the author or implement public papers/specs. H.264, H.265, MP3, AAC, FLAC and Opus are public standards with independent pure-Pascal implementations here (the H.265 part derives some tables and reference behaviour from FFmpeg LGPL code, H.264 includes Fev GPL code, Opus is a Pascal port of libopus 1.5.2). Of the 60 `GW.MemoryRaster.CVTOOL.*` units, 57 headers cite OpenCV `modules/...` paths or say `Ported from`; those parts are subject to OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) attribution and are not claimed as wholly independent rewrites.
+- **Copyright**: Copyright (C) 2026 老张 (PassByYou888) and the respective third-party copyright holders. Third-party components include AGG 2.4 / AggPasMod, IJG JPEG, pascal_jls (MIT), CharLS (BSD-3-Clause), libwebp (BSD-3-Clause), OpenCV 4.x (Apache-2.0; earlier BSD-3-Clause), JsonDataObjects (MIT), mbed TLS Blowfish (Apache-2.0), FastMD5/MD5 assembly (MPL-2.0 or LGPL-3.0-or-later), libopus 1.5.2 (BSD-3-Clause), miniaudio (Unlicense/MIT-0), FFmpeg-derived HEVC parts (LGPL-2.1-or-later) and Fev H.264 (GPL-3.0-or-later). See `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
+- **BASS**: `src/bass*.dll` and `src/libbass.*` are proprietary un4seen BASS binaries and are not covered by GPL; they are optional and can be deleted if you do not accept their license.
+- **Historical AES / Int128 residual**: `dep/Z.AES.pas` and `dep/Z.Int128.pas` still retain historical attribution notes to EldoS / Alexander Ionov and eStreamSoftware/delphi-int128 respectively and have not yet been replaced with clean-room rewrites; treat this as a residual compliance risk.
+- **Patents**: see §11; H.264/AVC, H.265/HEVC, AAC and MP3 involve independent patent pools/owners, and GPL grants no patent license. No patent license or FTO analysis is provided.
+- **License**: GPL-3.0-or-later (root `LICENSE`) plus third-party license texts (`LICENSES/`). This section is not legal advice; verify residual items before commercial distribution.
 
 ## 13. Related projects: the Z family
 

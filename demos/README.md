@@ -4,15 +4,12 @@
 
 ## 目录结构
 
-```text
-demos/
-├─ pmmake.pms           PascalMake 工程脚本：pmmake demos\pmmake.pms 可重新生成全部 .dproj / .lpi
-├─ delphi/              203 台 Delphi 工程（每台一个目录：.dpr + .dproj + .fmx/.dfm + .res + .pas）
-│  └─ Common/           Delphi 侧共享单元（如 Z.Busy、Z.Err、_MP3_Demo_Common 等，由部分 demo 引用）
-├─ lazarus/             242 台 Lazarus/FPC 工程（每台一个目录：.lpr + .lpi + .lfm + .res + .pas）
-│  └─ Common/           Lazarus 侧共享单元
-└─ screenshots/         91 张 demo 实拍截图（q50 JPG，已带说明嵌入根 README 图库）
-```
+- `demos/pmmake.pms` — PascalMake 工程脚本：pmmake demos\pmmake.pms 可重新生成全部 .dproj / .lpi
+- `demos/delphi` — 203 台 Delphi 工程（每台一个目录：.dpr + .dproj + .fmx/.dfm + .res + .pas）
+- `demos/delphi/Common` — Delphi 侧共享单元（如 Z.Busy、Z.Err、_MP3_Demo_Common 等，由部分 demo 引用）
+- `demos/lazarus` — 242 台 Lazarus/FPC 工程（每台一个目录：.lpr + .lpi + .lfm + .res + .pas）
+- `demos/lazarus/Common` — Lazarus 侧共享单元
+- `demos/screenshots` — 91 张 demo 实拍截图（q50 JPG，已带说明嵌入根 README 图库）
 
 demo 目录名即 `_编号_短名`，编号保留母体 suite 的原始编号（例如 `_217_PrimitiveLanguage`、`_601_CvTool_Overview`、`_951_MiniAudioHello`）。
 

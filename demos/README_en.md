@@ -4,15 +4,12 @@ This folder is the complete demo set of the zGameWare engine: **203 Delphi + 242
 
 ## Layout
 
-```text
-demos/
-├─ pmmake.pms          PascalMake project script: pmmake demos\pmmake.pms regenerates every .dproj / .lpi
-├─ delphi/             203 Delphi projects (one folder each: .dpr + .dproj + .fmx/.dfm + .res + .pas)
-│  └─ Common/          shared Delphi units referenced by some demos (Z.Busy, Z.Err, _MP3_Demo_Common, …)
-├─ lazarus/            242 Lazarus/FPC projects (one folder each: .lpr + .lpi + .lfm + .res + .pas)
-│  └─ Common/          shared Lazarus units
-└─ screenshots/        91 real demo screenshots (q50 JPG, embedded with captions in the root README gallery)
-```
+- `demos/pmmake.pms` — PascalMake project script: pmmake demos\pmmake.pms regenerates every .dproj / .lpi
+- `demos/delphi` — 203 Delphi projects (one folder each: .dpr + .dproj + .fmx/.dfm + .res + .pas)
+- `demos/delphi/Common` — shared Delphi units referenced by some demos (Z.Busy, Z.Err, _MP3_Demo_Common, …)
+- `demos/lazarus` — 242 Lazarus/FPC projects (one folder each: .lpr + .lpi + .lfm + .res + .pas)
+- `demos/lazarus/Common` — shared Lazarus units
+- `demos/screenshots` — 91 real demo screenshots (q50 JPG, embedded with captions in the root README gallery)
 
 Folder names are `_number_ShortName`, keeping the upstream suite numbering (e.g. `_217_PrimitiveLanguage`, `_601_CvTool_Overview`, `_951_MiniAudioHello`).
 

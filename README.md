@@ -2,14 +2,17 @@
 
 **纯 Object Pascal 游戏引擎与多媒体技术栈** —— 渲染引擎（AGG 光栅 + 自研 DrawEngine + 内置 UI 体系）、Chart 图表与 ScriptChart 图表脚本、CVTool 计算机视觉工具箱、H.264 / H.265 视频编解码、MP3 / AAC / FLAC / Opus 音频编解码、MiniAudio 音频引擎、BASS 音频后端、OpenGL / FMX / VCL / LCL 渲染接口、Nav 寻路与编队、RULE 游戏规则引擎，全部在同一棵源码树里，Delphi 37 与 Free Pascal 3.2.2 / Lazarus 4.8 双编译器、445 台演示工程一次编过。
 
-| 项目 | 值 |
-| --- | --- |
-| 版本 | **v2.0.0**（2026-12-20，v2 重构后的第一个正式版；旧 2022 树保存在 tag `legacy-2022`） |
-| 许可 | **GPL-3.0-or-later**（第三方许可见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)） |
-| 命名空间 | 引擎单元 **`GW.*`**（522 个文件）；共享 Z 底座在 `dep/` 保留 `Z.*` 原名（97 个文件） |
-| 规模 | `src/` 553 个文件（303,902 行 Pascal）、`dep/` 97 个文件（148,910 行）、`demos/` 445 台工程（1,119 个代码文件 360,817 行 + 窗体/资源） |
-| 编译验证 | Windows x64：Delphi 37.0 **203/203**、FPC 3.2.2 + Lazarus 4.8 **242/242**，改名前后两次全量编译全部通过（只做编译验证，未逐台运行 demo） |
-| 截图 | 91 张 demo 实拍截图（MemoryRaster q50 JPG）全部嵌在本文末尾 |
+**版本**：值：**v2.0.0**（2026-12-20，v2 重构后的第一个正式版；旧 2022 树保存在 tag `legacy-2022`）。
+
+**许可**：值：**GPL-3.0-or-later**（第三方许可见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)）。
+
+**命名空间**：值：引擎单元 **`GW.*`**（522 个文件）；共享 Z 底座在 `dep/` 保留 `Z.*` 原名（97 个文件）。
+
+**规模**：值：`src/` 553 个文件（303,902 行 Pascal）、`dep/` 97 个文件（148,910 行）、`demos/` 445 台工程（1,119 个代码文件 360,817 行 + 窗体/资源）。
+
+**编译验证**：值：Windows x64：Delphi 37.0 **203/203**、FPC 3.2.2 + Lazarus 4.8 **242/242**，改名前后两次全量编译全部通过（只做编译验证，未逐台运行 demo）。
+
+**截图**：值：91 张 demo 实拍截图（MemoryRaster q50 JPG）全部嵌在本文末尾。
 
 ---
 
@@ -30,24 +33,37 @@ zGameWare 是把母体 Z 系库中与「游戏 / 图形 / 多媒体」相关的�
 
 ## 2. 模块矩阵
 
-| 模块 | 单元前缀 | 文件数（pas+inc） | 你能拿它做什么 |
-| --- | --- | --- | --- |
-| AGG 矢量光栅化 | `GW.Agg.*` | 158（134+24） | 抗锯齿矢量图形、路径布尔、渐变、图像滤镜、Affine 变换 |
-| 光栅库 | `GW.MemoryRaster.*` | 110（77+33） | 位图容器、PNG/JPEG/JLS/WebP 编解码、形态学分割、字体、Y4M、运动估计、文档文本检测 |
-| 渲染引擎 + UI + Chart | `GW.DrawEngine.*` | 73（63+10） | 2D/3D 绘制、相机、粒子、场景节点；UI 体系（Anim/App/Combo/Core/Image/List/Popup/Text/Theme/Types/Widgets/Window）；Chart 图表与 ScriptChart 脚本；FMX / VCL / LCL+OpenGL 接口；H.264/H.265 画面显示 |
-| 计算机视觉（含在 MemoryRaster 110 内） | `GW.MemoryRaster.CVTOOL.*` | 60 | 图像处理与 CV 全链路实验工具（详见 §7） |
-| H.264/AVC | `GW.h264.*` | 35（34+1） | 编码器 / 解码器 / 码流读写 / Y4M / SIMD |
-| H.265/HEVC | `GW.h265.*` | 19（16+3） | 帧内 IRAP 子集编码/解码 / 码流读写 |
-| MP3 | `GW.MP3.*` | 12（9+3） | MPEG-1 Layer III 编码 + 解码 + SSE2 加速 |
-| AAC | `GW.AAC.*` | 10（9+1） | AAC-LC 编解码、ADTS / M4A |
-| FLAC | `GW.FLAC.*` | 8 | 无损编解码、元数据、MD5、CRC |
-| Opus | `GW.Opus.*` | 20（14+6） | CELT 编解码 + Ogg Opus |
-| MiniAudio | `GW.MiniAudio.*` | 36（35+1） | 音频设备/引擎/节点图/混音/空间化/重采样 + 四种解码桥接 + 六平台后端 |
-| 音频门面 | `GW.Sound.*` | 5 | 统一音频门面，MiniAudio / BASS 后端，FMX 音频 |
-| 寻路与编队 | `GW.Nav.*` | 7 | PathFinding / FlowField / Formation / Group / Pass / Polygon / Scene |
-| 游戏规则引擎 | `GW.RULE.*` | 18 | World / Battle / Bio / BioAction / BioDM / CampRelation / Core / DrawEngine / Props / Spell / TileTerrain |
-| 光栅 ZDB 桥接 | `GW.ZDB2.Raster.pas` | 1 | 光栅帧与 ZDB2 数据表互转 |
-| Z 底座（`dep/`，保留原名） | `Z.*` | 97（47+48 +2 obj） | Z.Core、Z.PascalStrings、Z.ZDB2、Z.Json、Z.Cipher、Z.MD5、Z.AES、Z.Int128、Z.Geometry*、Z.Cadencer … |
+**AGG 矢量光栅化**：单元前缀：`GW.Agg.*`；文件数（pas+inc）：158（134+24）；你能拿它做什么：抗锯齿矢量图形、路径布尔、渐变、图像滤镜、Affine 变换。
+
+**光栅库**：单元前缀：`GW.MemoryRaster.*`；文件数（pas+inc）：110（77+33）；你能拿它做什么：位图容器、PNG/JPEG/JLS/WebP 编解码、形态学分割、字体、Y4M、运动估计、文档文本检测。
+
+**渲染引擎 + UI + Chart**：单元前缀：`GW.DrawEngine.*`；文件数（pas+inc）：73（63+10）；你能拿它做什么：2D/3D 绘制、相机、粒子、场景节点；UI 体系（Anim/App/Combo/Core/Image/List/Popup/Text/Theme/Types/Widgets/Window）；Chart 图表与 ScriptChart 脚本；FMX / VCL / LCL+OpenGL 接口；H.264/H.265 画面显示。
+
+**计算机视觉（含在 MemoryRaster 110 内）**：单元前缀：`GW.MemoryRaster.CVTOOL.*`；文件数（pas+inc）：60；你能拿它做什么：图像处理与 CV 全链路实验工具（详见 §7）。
+
+**H.264/AVC**：单元前缀：`GW.h264.*`；文件数（pas+inc）：35（34+1）；你能拿它做什么：编码器 / 解码器 / 码流读写 / Y4M / SIMD。
+
+**H.265/HEVC**：单元前缀：`GW.h265.*`；文件数（pas+inc）：19（16+3）；你能拿它做什么：帧内 IRAP 子集编码/解码 / 码流读写。
+
+**MP3**：单元前缀：`GW.MP3.*`；文件数（pas+inc）：12（9+3）；你能拿它做什么：MPEG-1 Layer III 编码 + 解码 + SSE2 加速。
+
+**AAC**：单元前缀：`GW.AAC.*`；文件数（pas+inc）：10（9+1）；你能拿它做什么：AAC-LC 编解码、ADTS / M4A。
+
+**FLAC**：单元前缀：`GW.FLAC.*`；文件数（pas+inc）：8；你能拿它做什么：无损编解码、元数据、MD5、CRC。
+
+**Opus**：单元前缀：`GW.Opus.*`；文件数（pas+inc）：20（14+6）；你能拿它做什么：CELT 编解码 + Ogg Opus。
+
+**MiniAudio**：单元前缀：`GW.MiniAudio.*`；文件数（pas+inc）：36（35+1）；你能拿它做什么：音频设备/引擎/节点图/混音/空间化/重采样 + 四种解码桥接 + 六平台后端。
+
+**音频门面**：单元前缀：`GW.Sound.*`；文件数（pas+inc）：5；你能拿它做什么：统一音频门面，MiniAudio / BASS 后端，FMX 音频。
+
+**寻路与编队**：单元前缀：`GW.Nav.*`；文件数（pas+inc）：7；你能拿它做什么：PathFinding / FlowField / Formation / Group / Pass / Polygon / Scene。
+
+**游戏规则引擎**：单元前缀：`GW.RULE.*`；文件数（pas+inc）：18；你能拿它做什么：World / Battle / Bio / BioAction / BioDM / CampRelation / Core / DrawEngine / Props / Spell / TileTerrain。
+
+**光栅 ZDB 桥接**：单元前缀：`GW.ZDB2.Raster.pas`；文件数（pas+inc）：1；你能拿它做什么：光栅帧与 ZDB2 数据表互转。
+
+**Z 底座（`dep/`，保留原名）**：单元前缀：`Z.*`；文件数（pas+inc）：97（47+48 +2 obj）；你能拿它做什么：Z.Core、Z.PascalStrings、Z.ZDB2、Z.Json、Z.Cipher、Z.MD5、Z.AES、Z.Int128、Z.Geometry*、Z.Cadencer …。
 
 `src/` 里另有 31 个非 Pascal 资产：H.264/H.265/MP3 的 Win64 COFF `.obj` 与 `.s/.asm` 汇编源码、`build_obj.ps1/.sh`、BASS 的 `bass32.dll`、`bass64.dll`、`libbass.a/.so/.dylib`，以及两个位图字体 `.RES`。
 
@@ -75,35 +91,32 @@ zGameWare 的源码来自作者（老张 / PassByYou888）长期维护的 Z 系�
 
 ## 5. 仓库结构
 
-```text
-zGameWare/
-├─ src/                    引擎命名空间 GW.*（522 个 Pascal 单元/include + 31 个汇编/COFF/BASS/字体资产）
-│  ├─ GW.Agg.*             AGG 2.4 / AggPasMod 矢量光栅化
-│  ├─ GW.MemoryRaster.*    光栅库（PNG/JPEG/JLS/WebP/形态学/字体/运动估计…）
-│  ├─ GW.MemoryRaster.CVTOOL.*  计算机视觉工具箱
-│  ├─ GW.DrawEngine.*      渲染引擎、UI 体系、Chart、ScriptChart、FMX/VCL/LCL+OpenGL 接口
-│  ├─ GW.h264.* / GW.h265.*     H.264 / H.265 编解码器（+ SIMD .obj/.s/.asm）
-│  ├─ GW.MP3.* / GW.AAC.* / GW.FLAC.* / GW.Opus.*   四个纯 Pascal 音频编解码器
-│  ├─ GW.MiniAudio.*       miniaudio 0.11.26 Pascal 重写
-│  ├─ GW.Sound.*           音频统一门面（MiniAudio / BASS 后端、FMX）
-│  ├─ GW.Nav.*             寻路、流场、队形、编队行进、转向、场景持久化
-│  ├─ GW.RULE.*            游戏规则引擎
-│  └─ (bass32.dll, bass64.dll, libbass.*, *.obj, *.s, *.asm, *.RES, build_obj.*)
-├─ dep/                    共享 Z 底座闭包（保留 Z.* 原名）：Z.Core、Z.ZDB2、Z.Cipher、Z.MD5、Z.Delphi.JsonDataObjects…
-├─ demos/
-│  ├─ pmmake.pms           PascalMake 工程脚本（生成全部 .dproj / .lpi）
-│  ├─ delphi/              203 台 Delphi 演示工程（每个目录含 .dpr/.dproj/.fmx/.res + 源码）
-│  ├─ lazarus/             242 台 Lazarus/FPC 演示工程（.lpr/.lpi/.lfm/.res + 源码）
-│  ├─ screenshots/         91 张 q50 JPG 实拍截图（全部嵌在本文末尾）
-│  └─ README.md / README_en.md
-├─ docs/                   文档导航与专题说明
-├─ source-data/            CodeBuilder .code_cfg、PRP job.json / OX2 / _Model.OX2 及说明
-├─ LICENSES/               第三方许可全文与索引
-├─ LICENSE                 GPL-3.0-or-later（带项目归属头）
-├─ THIRD_PARTY_NOTICES.md  第三方来源、版权、许可与残余风险
-├─ llms.txt                面向大语言模型的项目摘要
-└─ .gitignore / .scb_manifest
-```
+- `zGameWare/src` — 引擎命名空间 GW.*（522 个 Pascal 单元/include + 31 个汇编/COFF/BASS/字体资产）
+- `zGameWare/src/GW.Agg.*` — AGG 2.4 / AggPasMod 矢量光栅化
+- `zGameWare/src/GW.MemoryRaster.*` — 光栅库（PNG/JPEG/JLS/WebP/形态学/字体/运动估计…）
+- `zGameWare/src/GW.MemoryRaster.CVTOOL.*` — 计算机视觉工具箱
+- `zGameWare/src/GW.DrawEngine.*` — 渲染引擎、UI 体系、Chart、ScriptChart、FMX/VCL/LCL+OpenGL 接口
+- `zGameWare/src/GW.h264.* / GW.h265.*` — H.264 / H.265 编解码器（+ SIMD .obj/.s/.asm）
+- `zGameWare/src/GW.MP3.* / GW.AAC.* / GW.FLAC.* / GW.Opus.*` — 四个纯 Pascal 音频编解码器
+- `zGameWare/src/GW.MiniAudio.*` — miniaudio 0.11.26 Pascal 重写
+- `zGameWare/src/GW.Sound.*` — 音频统一门面（MiniAudio / BASS 后端、FMX）
+- `zGameWare/src/GW.Nav.*` — 寻路、流场、队形、编队行进、转向、场景持久化
+- `zGameWare/src/GW.RULE.*` — 游戏规则引擎
+- `zGameWare/src/(bass32.dll, bass64.dll, libbass.*, *.obj, *.s, *.asm, *.RES, build_obj.*)`
+- `zGameWare/dep` — 共享 Z 底座闭包（保留 Z.* 原名）：Z.Core、Z.ZDB2、Z.Cipher、Z.MD5、Z.Delphi.JsonDataObjects…
+- `zGameWare/demos`
+- `zGameWare/demos/pmmake.pms` — PascalMake 工程脚本（生成全部 .dproj / .lpi）
+- `zGameWare/demos/delphi` — 203 台 Delphi 演示工程（每个目录含 .dpr/.dproj/.fmx/.res + 源码）
+- `zGameWare/demos/lazarus` — 242 台 Lazarus/FPC 演示工程（.lpr/.lpi/.lfm/.res + 源码）
+- `zGameWare/demos/screenshots` — 91 张 q50 JPG 实拍截图（全部嵌在本文末尾）
+- `zGameWare/demos/README.md / README_en.md`
+- `zGameWare/docs` — 文档导航与专题说明
+- `zGameWare/source-data` — CodeBuilder .code_cfg、PRP job.json / OX2 / _Model.OX2 及说明
+- `zGameWare/LICENSES` — 第三方许可全文与索引
+- `zGameWare/LICENSE` — GPL-3.0-or-later（带项目归属头）
+- `zGameWare/THIRD_PARTY_NOTICES.md` — 第三方来源、版权、许可与残余风险
+- `zGameWare/llms.txt` — 面向大语言模型的项目摘要
+- `zGameWare/.gitignore / .scb_manifest`
 
 ## 6. 快速开始
 
@@ -139,44 +152,69 @@ uses
 
 ## 7. 单元地图（按任务找单元）
 
-| 任务 | 从这里开始 |
-| --- | --- |
-| 矢量绘图 / 抗锯齿 | `GW.Agg.pas`（门面）、`GW.Agg.RenderingBuffer`、`GW.Agg.RasterizerScanLineAA`、`GW.Agg.PixelFormat*` |
-| 位图容器与编解码 | `GW.MemoryRaster.pas`（`TMRaster`）、`GW.MemoryRaster.PNG.*`、`GW.MemoryRaster.JPEG.*`、`GW.MemoryRaster.WEBP.*`、`GW.JLS.*` |
-| 形态学 | `GW.MemoryRaster.Morphology*`、`GW.MemoryRaster.Morphomatics.inc` |
-| 字体与文字渲染 | `GW.MemoryRaster.Font.inc` + `GW.MemoryRaster.Font.Data.inc`、`GW.DrawEngine.UI.Text.pas`、`GW.DrawEngine.FMXCharacterMapBuilder.pas` |
-| 渲染核心 | `GW.DrawEngine.pas`、`GW.DrawEngine.Node.pas`、`GW.DrawEngine.Coord3D*.pas`、`GW.DrawEngine.Y4M.pas`、`GW.DrawEngine.PictureViewer.pas` |
-| 接口层 | `GW.DrawEngine.FMX.pas` / `SlowFMX` / `ControlBoxForFMX`（Delphi FMX）；`GW.DrawEngine.VCL.pas`（VCL）；`GW.DrawEngine.LCL.OpenGL.pas`、`GW.DrawEngine.LCL.Control.pas`、`GW.DrawEngine.LCL.Image.pas`（Lazarus OpenGL） |
-| 内置 UI 体系 | `GW.DrawEngine.UI.Core.pas`、`UI.Window.pas`、`UI.Widgets.pas`、`UI.App.pas`、`UI.Anim.pas`、`UI.Combo.pas`、`UI.Image.pas`、`UI.List.pas`、`UI.Popup.pas`、`UI.Text.pas`、`UI.Theme.pas`、`UI.Types.pas` |
-| 图表 | `GW.DrawEngine.Chart.pas`（门面）、`Chart.All（总入口）/ Line / Area / Bar / Box / Candle / Pie / Scatter / Histogram / Heatmap / Hierarchy / Roc / ErrorBar / Composite / Series / Data / Axis / Legend / Canvas / Space / Reference / Scene / Window / Depth3D / Solid3D / Surface3D / Project3D / Disc3D / ProjectDisc / Base` |
-| 图表脚本 | `GW.DrawEngine.ScriptChart.pas`、`ScriptChart.ChartDoc.pas`、`ScriptChart.Markdown.pas` 及 `ScriptChart.*.inc`（Parse/Model/Layout/Render/Pick/Theme/Data/Access/Diagnostics） |
-| 视频显示 | `GW.DrawEngine.H264.pas`、`GW.DrawEngine.H265.pas` |
-| 图像处理 / CV | `GW.MemoryRaster.CVTOOL.Base.pas`（入口）、`Arithmetic`、`Threshold`、`Filter2D`、`Gaussian`、`Blur`、`Bilateral`、`Border`、`Canny`、`Deriv`、`Morph`、`ConnectedComponents`、`Contours`、`Geometry`、`Hough`、`Corner`、`Fast`、`Orb`、`Brisk`、`Sift`、`Surf`、`Features`、`TemplateMatch`、`Resize`、`Warp`、`WarpPolar`、`Remap`、`Channels`、`Color`、`HLS`、`LUT`、`Histogram`、`Stats`、`Statistical`、`Normalize`、`Clahe`、`Photo`、`Inpaint`、`FloodFill`、`DistanceTransform`、`KMeans`、`ConnectedComponents`、`Moments`、`Homography`、`Calib3D`、`OpticalFlow`、`PhaseCorrelate`、`Barcode`、`QRCode`、`Segmentation`、`GrabCut`、`MatchShapes`、`Shape`、`BlobDetector`、`HOG`、`Mser`、`DocumentTextDetector` … |
-| H.264 | `GW.h264.pas`、`GW.h264.Encoder.pas` / `Decoder.pas`、`GW.h264.Reader` / `Writer`、`GW.h264.Y4M.pas`、`GW.h264.dec.*` |
-| H.265 | `GW.h265.pas`、`GW.h265.Encoder.pas` / `Decoder.pas`、`GW.h265.Reader` / `Writer`、`GW.h265.CABAC`、`Deblock`、`Transform`、`IntraPred`、`Simd` |
-| 音频编解码 | `GW.MP3.pas`、`GW.AAC.pas`、`GW.FLAC.pas`、`GW.Opus.pas`（`GW.Opus.Ogg.pas`） |
-| 音频引擎 | `GW.MiniAudio.pas`、`GW.MiniAudio.Engine.pas`、`Device`、`NodeGraph`、`Spatializer`、`Resampler`、`Decoder`、`Encoder`、`Backend.*` |
-| 音频门面 / BASS | `GW.Sound.pas`、`GW.Sound.MiniAudio.pas`、`GW.Sound.Bass.pas`、`GW.Sound.Bass.API.pas`、`GW.Sound.FMX.pas` |
-| 寻路 | `GW.Nav.PathFinding.pas`、`GW.Nav.FlowField.pas`、`GW.Nav.Formation.pas`、`GW.Nav.Group.pas`、`GW.Nav.Pass.pas`、`GW.Nav.Polygon.pas`、`GW.Nav.Scene.pas` |
-| 游戏规则 | `GW.RULE.Core.pas`、`GW.RULE.World.pas`、`GW.RULE.Battle.pas`、`GW.RULE.Bio*.pas`、`GW.RULE.CampRelation.pas`、`GW.RULE.Props*.pas`、`GW.RULE.Spell*.pas`、`GW.RULE.TileTerrain.pas`、`GW.RULE.DrawEngine.pas` |
-| 底座 | `dep/`：`Z.Core.pas`、`Z.PascalStrings.pas`、`Z.UnicodeMixedLib.pas`、`Z.Status.pas`、`Z.Json.pas`、`Z.ZDB2.pas`、`Z.ZDB.pas`、`Z.Geometry2D/3D/Low/Rotation`、`Z.Cadencer.pas`、`Z.Cipher.pas`、`Z.MD5.pas`、`Z.AES.pas`、`Z.Int128.pas` … |
+**矢量绘图 / 抗锯齿**：从这里开始：`GW.Agg.pas`（门面）、`GW.Agg.RenderingBuffer`、`GW.Agg.RasterizerScanLineAA`、`GW.Agg.PixelFormat*`。
+
+**位图容器与编解码**：从这里开始：`GW.MemoryRaster.pas`（`TMRaster`）、`GW.MemoryRaster.PNG.*`、`GW.MemoryRaster.JPEG.*`、`GW.MemoryRaster.WEBP.*`、`GW.JLS.*`。
+
+**形态学**：从这里开始：`GW.MemoryRaster.Morphology*`、`GW.MemoryRaster.Morphomatics.inc`。
+
+**字体与文字渲染**：从这里开始：`GW.MemoryRaster.Font.inc` + `GW.MemoryRaster.Font.Data.inc`、`GW.DrawEngine.UI.Text.pas`、`GW.DrawEngine.FMXCharacterMapBuilder.pas`。
+
+**渲染核心**：从这里开始：`GW.DrawEngine.pas`、`GW.DrawEngine.Node.pas`、`GW.DrawEngine.Coord3D*.pas`、`GW.DrawEngine.Y4M.pas`、`GW.DrawEngine.PictureViewer.pas`。
+
+**接口层**：从这里开始：`GW.DrawEngine.FMX.pas` / `SlowFMX` / `ControlBoxForFMX`（Delphi FMX）；`GW.DrawEngine.VCL.pas`（VCL）；`GW.DrawEngine.LCL.OpenGL.pas`、`GW.DrawEngine.LCL.Control.pas`、`GW.DrawEngine.LCL.Image.pas`（Lazarus OpenGL）。
+
+**内置 UI 体系**：从这里开始：`GW.DrawEngine.UI.Core.pas`、`UI.Window.pas`、`UI.Widgets.pas`、`UI.App.pas`、`UI.Anim.pas`、`UI.Combo.pas`、`UI.Image.pas`、`UI.List.pas`、`UI.Popup.pas`、`UI.Text.pas`、`UI.Theme.pas`、`UI.Types.pas`。
+
+**图表**：从这里开始：`GW.DrawEngine.Chart.pas`（门面）、`Chart.All（总入口）/ Line / Area / Bar / Box / Candle / Pie / Scatter / Histogram / Heatmap / Hierarchy / Roc / ErrorBar / Composite / Series / Data / Axis / Legend / Canvas / Space / Reference / Scene / Window / Depth3D / Solid3D / Surface3D / Project3D / Disc3D / ProjectDisc / Base`。
+
+**图表脚本**：从这里开始：`GW.DrawEngine.ScriptChart.pas`、`ScriptChart.ChartDoc.pas`、`ScriptChart.Markdown.pas` 及 `ScriptChart.*.inc`（Parse/Model/Layout/Render/Pick/Theme/Data/Access/Diagnostics）。
+
+**视频显示**：从这里开始：`GW.DrawEngine.H264.pas`、`GW.DrawEngine.H265.pas`。
+
+**图像处理 / CV**：从这里开始：`GW.MemoryRaster.CVTOOL.Base.pas`（入口）、`Arithmetic`、`Threshold`、`Filter2D`、`Gaussian`、`Blur`、`Bilateral`、`Border`、`Canny`、`Deriv`、`Morph`、`ConnectedComponents`、`Contours`、`Geometry`、`Hough`、`Corner`、`Fast`、`Orb`、`Brisk`、`Sift`、`Surf`、`Features`、`TemplateMatch`、`Resize`、`Warp`、`WarpPolar`、`Remap`、`Channels`、`Color`、`HLS`、`LUT`、`Histogram`、`Stats`、`Statistical`、`Normalize`、`Clahe`、`Photo`、`Inpaint`、`FloodFill`、`DistanceTransform`、`KMeans`、`ConnectedComponents`、`Moments`、`Homography`、`Calib3D`、`OpticalFlow`、`PhaseCorrelate`、`Barcode`、`QRCode`、`Segmentation`、`GrabCut`、`MatchShapes`、`Shape`、`BlobDetector`、`HOG`、`Mser`、`DocumentTextDetector` …。
+
+**H.264**：从这里开始：`GW.h264.pas`、`GW.h264.Encoder.pas` / `Decoder.pas`、`GW.h264.Reader` / `Writer`、`GW.h264.Y4M.pas`、`GW.h264.dec.*`。
+
+**H.265**：从这里开始：`GW.h265.pas`、`GW.h265.Encoder.pas` / `Decoder.pas`、`GW.h265.Reader` / `Writer`、`GW.h265.CABAC`、`Deblock`、`Transform`、`IntraPred`、`Simd`。
+
+**音频编解码**：从这里开始：`GW.MP3.pas`、`GW.AAC.pas`、`GW.FLAC.pas`、`GW.Opus.pas`（`GW.Opus.Ogg.pas`）。
+
+**音频引擎**：从这里开始：`GW.MiniAudio.pas`、`GW.MiniAudio.Engine.pas`、`Device`、`NodeGraph`、`Spatializer`、`Resampler`、`Decoder`、`Encoder`、`Backend.*`。
+
+**音频门面 / BASS**：从这里开始：`GW.Sound.pas`、`GW.Sound.MiniAudio.pas`、`GW.Sound.Bass.pas`、`GW.Sound.Bass.API.pas`、`GW.Sound.FMX.pas`。
+
+**寻路**：从这里开始：`GW.Nav.PathFinding.pas`、`GW.Nav.FlowField.pas`、`GW.Nav.Formation.pas`、`GW.Nav.Group.pas`、`GW.Nav.Pass.pas`、`GW.Nav.Polygon.pas`、`GW.Nav.Scene.pas`。
+
+**游戏规则**：从这里开始：`GW.RULE.Core.pas`、`GW.RULE.World.pas`、`GW.RULE.Battle.pas`、`GW.RULE.Bio*.pas`、`GW.RULE.CampRelation.pas`、`GW.RULE.Props*.pas`、`GW.RULE.Spell*.pas`、`GW.RULE.TileTerrain.pas`、`GW.RULE.DrawEngine.pas`。
+
+**底座**：从这里开始：`dep/`：`Z.Core.pas`、`Z.PascalStrings.pas`、`Z.UnicodeMixedLib.pas`、`Z.Status.pas`、`Z.Json.pas`、`Z.ZDB2.pas`、`Z.ZDB.pas`、`Z.Geometry2D/3D/Low/Rotation`、`Z.Cadencer.pas`、`Z.Cipher.pas`、`Z.MD5.pas`、`Z.AES.pas`、`Z.Int128.pas` …。
 
 ## 8. Demo 清单（445 台）
 
-| suite（来源盘） | Delphi | Lazarus | 内容 |
-| --- | --- | --- | --- |
-| Render_Demo（S:\、Q:\） | 101 | 112 | 渲染引擎全景：217–325 号，图元语言 / 排版 / 矢量路径 / 渲染纹理 / 相机 / 粒子 / 分形 / 光照 / 3D / 场景节点 / 运动估计 / 图像处理 / Chart 交叉实验 / UI 窗口与控件实验台（323、324）等；1260/1261 号（Fabric_Inspect_Demo、Doc_Import_Reconcile）位于原 ZDB2_Demo 目录，属 12xx 系列工具台 |
-| CVTool_Demo | 78 | 78 | 601–678 号：CV 工具链 60+ 个实验台（阈值、滤波、边缘、形态学、连通域、几何、角点、匹配、SIFT/SURF、Hough、模板匹配、光流、相机模型、二维码等） |
-| Chart_Demo | 17 | 18 | 280–297 号：图表引擎（总览、趋势、分布、分类器、金融 K 线、仪表盘、主题、压力测试、分析台、3D 实体、深度 3D、2D/3D 特效、ScriptChart 脚本图表、相机实验台） |
-| MiniAudio_Demo | 5 | 5 | 950–954：演示中心、Hello、播放器、合成器、空间音频 |
-| MP3_Demo | — | 6 | 990–995：HelloWorld、编码、解码、批量、SIMD、码率曲线（Delphi 版 6 台因源码引用已不存在的探测符号未通过基线编译，未纳入） |
-| aac_demo | — | 4 | 996–999：HelloWorld、编码、解码、探测 |
-| flac_demo | — | 4 | 990–993：HelloWorld、编码、解码、压缩级别 |
-| h264_demo | — | 3 | 001–003：读写实验台、编码实验台、解码实验台 |
-| h265_demo | — | 3 | 001–003：读写实验台、编码实验台、解码实验台 |
-| Opus_demo | — | 1 | 990：Opus Studio |
-| Nav_Demo | — | 6 | 401–406：PathFinding、FlowField、Formation、GroupMarch、BioSteering、ScenePersist |
-| **合计** | **203** | **242** | **445 台**；每台都有 `.dproj`（Delphi）或 `.lpi`（Lazarus）工程文件随仓库提交，用 `pmmake` 可一键重建 |
+**Render_Demo（S:\、Q:\）**：Delphi：101；Lazarus：112；渲染引擎全景：217–325 号，图元语言 / 排版 / 矢量路径 / 渲染纹理 / 相机 / 粒子 / 分形 / 光照 / 3D / 场景节点 / 运动估计 / 图像处理 / Chart 交叉实验 / UI 窗口与控件实验台（323、324）等；1260/1261 号（Fabric_Inspect_Demo、Doc_Import_Reconcile）位于原 ZDB2_Demo 目录，属 12xx 系列工具台。
+
+**CVTool_Demo**：Delphi：78；Lazarus：78；601–678 号：CV 工具链 60+ 个实验台（阈值、滤波、边缘、形态学、连通域、几何、角点、匹配、SIFT/SURF、Hough、模板匹配、光流、相机模型、二维码等）。
+
+**Chart_Demo**：Delphi：17；Lazarus：18；280–297 号：图表引擎（总览、趋势、分布、分类器、金融 K 线、仪表盘、主题、压力测试、分析台、3D 实体、深度 3D、2D/3D 特效、ScriptChart 脚本图表、相机实验台）。
+
+**MiniAudio_Demo**：Delphi：5；Lazarus：5；950–954：演示中心、Hello、播放器、合成器、空间音频。
+
+**MP3_Demo**：Delphi：—；Lazarus：6；990–995：HelloWorld、编码、解码、批量、SIMD、码率曲线（Delphi 版 6 台因源码引用已不存在的探测符号未通过基线编译，未纳入）。
+
+**aac_demo**：Delphi：—；Lazarus：4；996–999：HelloWorld、编码、解码、探测。
+
+**flac_demo**：Delphi：—；Lazarus：4；990–993：HelloWorld、编码、解码、压缩级别。
+
+**h264_demo**：Delphi：—；Lazarus：3；001–003：读写实验台、编码实验台、解码实验台。
+
+**h265_demo**：Delphi：—；Lazarus：3；001–003：读写实验台、编码实验台、解码实验台。
+
+**Opus_demo**：Delphi：—；Lazarus：1；990：Opus Studio。
+
+**Nav_Demo**：Delphi：—；Lazarus：6；401–406：PathFinding、FlowField、Formation、GroupMarch、BioSteering、ScenePersist。
+
+**合计**：Delphi：**203**；Lazarus：**242**；**445 台**；每台都有 `.dproj`（Delphi）或 `.lpi`（Lazarus）工程文件随仓库提交，用 `pmmake` 可一键重建。
 
 **关于被删除的 60 个超范围 demo**（如实披露）：归集后首次基线编译中，下列 demo 因依赖引擎闭包之外的其他 Z 子库而失败，已从仓库删除并在 `demos/` 中不再出现：
 
@@ -186,12 +224,13 @@ uses
 
 ## 9. 构建验证记录（两次全量编译）
 
-| 轮次 | 编译器 | 结果 | 说明 |
-| --- | --- | --- | --- |
-| 基线（CodeBuilder 导出原树 `Z.*`） | Delphi 37.0（Win64，msbuild 17.14，`pmmake --build-tree --jobs=8`） | 首次 201 ok / 35 fail → 清理超范围 demo + 修复 3 台后 **203/203 通过** | 母体修复：`Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt` |
-| 基线（原树 `Z.*`） | lazbuild 4.8 + FPC 3.2.2（`--jobs=8`） | 269/269 通过 → 发现本机 `C:\zlib` 符号链接副本掩盖缺单元 → 移走 `C:\zlib`、清空 Temp/Binary 后重编：**242/242 通过、27 失败全部是 ZDB2 21 + Learn 6 超范围项** | 证明 `src/`+`dep/` 自足 |
-| PRP 改名后（`GW.*`） | Delphi 37.0（`--jobs=6`） | **203/203 通过，failed=0，elapsed 782.7 s**（日志 `D:\Temp\gw_logs\delphi_prp2`） | 改名后全量从零编译 |
-| PRP 改名后（`GW.*`） | lazbuild 4.8 + FPC 3.2.2（`--jobs=8`） | **242/242 通过，failed=0，elapsed 1111.8 s**（日志 `D:\Temp\gw_logs\lazarus_prp2`） | 改名后全量从零编译 |
+**基线（CodeBuilder 导出原树 `Z.*`）**：编译器：Delphi 37.0（Win64，msbuild 17.14，`pmmake --build-tree --jobs=8`）；结果：首次 201 ok / 35 fail → 清理超范围 demo + 修复 3 台后 **203/203 通过**；母体修复：`Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt`。
+
+**基线（原树 `Z.*`）**：编译器：lazbuild 4.8 + FPC 3.2.2（`--jobs=8`）；结果：269/269 通过 → 发现本机 `C:\zlib` 符号链接副本掩盖缺单元 → 移走 `C:\zlib`、清空 Temp/Binary 后重编：**242/242 通过、27 失败全部是 ZDB2 21 + Learn 6 超范围项**；证明 `src/`+`dep/` 自足。
+
+**PRP 改名后（`GW.*`）**：编译器：Delphi 37.0（`--jobs=6`）；结果：**203/203 通过，failed=0，elapsed 782.7 s**（日志 `D:\Temp\gw_logs\delphi_prp2`）；改名后全量从零编译。
+
+**PRP 改名后（`GW.*`）**：编译器：lazbuild 4.8 + FPC 3.2.2（`--jobs=8`）；结果：**242/242 通过，failed=0，elapsed 1111.8 s**（日志 `D:\Temp\gw_logs\lazarus_prp2`）；改名后全量从零编译。
 
 说明：
 
@@ -215,9 +254,10 @@ uses
 
 **算法与著作权**
 
-- [x] `src/`（`GW.DrawEngine.*`、`GW.MemoryRaster.CVTOOL.*`、`GW.Nav.*`、`GW.RULE.*`、`GW.Sound.*`、`GW.ZDB2.Raster.*`）、`demos/`、`docs/`、`source-data/` 与文档为作者老张（PassByYou888）原创或整理，根许可 **GPL-3.0-or-later**。
+- [x] `src/`（`GW.DrawEngine.*`、`GW.MemoryRaster.CVTOOL.*`、`GW.Nav.*`、`GW.RULE.*`、`GW.Sound.*`、`GW.ZDB2.Raster.*`）、`demos/`、`docs/`、`source-data/` 与文档为作者老张（PassByYou888）原创或整理，根许可 **GPL-3.0-or-later**。其中 `GW.MemoryRaster.CVTOOL.*` 的 60 个单元有 57 个文件头引用 OpenCV `modules/...` 或标注 `Ported from`，相关部分适用 OpenCV 4.x **Apache-2.0**（早期 3.x BSD-3-Clause），不能声称为完全独立重写。
 - [x] `src/` 中不是作者纯原创的部分已逐项披露：[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 列明 AGG 2.4 / AggPasMod、pascal_jls（MIT）、CharLS 参考（BSD-3-Clause）、IJG、libwebp 派生（BSD-3-Clause）、FFmpeg HEVC 派生（LGPL-2.1-or-later）、Fev H.264（GPL-3.0-or-later）、libopus 1.5.2（BSD-3-Clause）、miniaudio 上游（Unlicense/MIT-0）、JsonDataObjects（MIT）、mbed TLS Blowfish（Apache-2.0）、FastMD5（MPL-2.0 或 LGPL-3.0-or-later）等，许可全文在 [`LICENSES/`](LICENSES/)。
-- [x] `dep/Z.AES.pas`、`dep/Z.Int128.pas` 已使用 Z-H265 合规整改后的独立编写洁净实现（不用第三方 AES / Int128 代码）。
+- [!] **历史 AES / Int128 尚未清零**：`dep/Z.AES.pas` 与 `dep/Z.Int128.pas` 仍保留 EldoS / Alexander Ionov 与 eStreamSoftware/delphi-int128 的历史来源注释，尚未替换为洁净重写实现；按历史归属保留说明并列为残余合规风险。
+- [x] 第三方来源还包括 OpenCV（OpenCV 4.x Apache-2.0，CVTool 57 个单元引用源码路径）、ALGLIB（如适用，GPL-2.0-or-later）、NLopt（MIT + Luksan LGPL-2.1-or-later）；相关许可全文与修改声明应在分发前核对并保留。
 - [x] **未完全清零的残余边界**（见 `THIRD_PARTY_NOTICES.md` §2）：① 内置位图字体 `MemoryRaster_*Font.RES` / `GW.MemoryRaster.Font*.inc` 的原始字体许可未留档；② `dep/Z.Cipher.imp_TSerpent.inc` 等 Serpent/Twofish/MARS 参考实现提示；③ 标准编解码专利（见下）。
 
 **第三方组件许可**

@@ -23,9 +23,10 @@
 - **`src/bass32.dll`、`src/bass64.dll`、`src/libbass.a`、`src/libbass.so`、`src/libbass.dylib`
   是 un4seen developments 的专有 BASS 音频库二进制，不属于 GPL 许可范围**，仅作为可选运行时
   依赖随源码树提供；详见 §1.12。
-- 在合规整改中，`dep/Z.AES.pas` 与 `dep/Z.Int128.pas` 已采用 Z-H265 合规整改后的洁净实现
-  （FIPS-197 AES 与 128 位整数，明确声明不使用第三方 AES / Int128 代码），不再包含来源未留档的
-  第三方实现。`dep/` 中 `Z.Cipher.imp_TSerpent.inc`、内置位图字体资源等残余边界见 §2。
+- **历史残留提示**：本仓库的 `dep/Z.AES.pas` 与 `dep/Z.Int128.pas` 仍带有旧来源注释
+  （EldoS / Alexander Ionov 与 eStreamSoftware/delphi-int128，均未留档明确许可），
+  尚未替换为 Z-H265 的洁净实现，属于发布前需处理的残余风险；`dep/` 中 `Z.Cipher.imp_TSerpent.inc`、
+  内置位图字体资源等残余边界见 §2。
 - H.264/AVC、H.265/HEVC、AAC、MP3 等标准涉及独立的专利许可体系，**GPL 只涉及版权，不授予专利许可**；
   商业分发编解码器前需自行做专利许可评估（详见 README 的风险自评清单与“专利”说明）。
 
@@ -161,7 +162,8 @@
   `Z.Compress`、`Z.LZ4_Pas`、`Z.Snappy_Pas`、`Z.UReplace`、`Z.IOThread`、`Z.Notify`、`Z.ListEngine`、
   `Z.HashList.Templet`、`Z.TextDataEngine`、`Z.Instance.Tool`、`Z.DFE`、`Z.FragmentBuffer`、
   `Z.MovementEngine`、`Z.BulletMovementEngine`、`Z.Line2D.Templet`、`Z.FPC.GenericList`、
-  `Z.Status.Exception_Helper`、`Z.AES`、`Z.Int128` 等 —— 老张（PassByYou888）编写，GPL-3.0-or-later。
+  `Z.Status.Exception_Helper` 等 —— 老张（PassByYou888）编写，GPL-3.0-or-later；
+  `Z.AES`、`Z.Int128` 另带上述历史来源提示，许可尚未完全核实。
 - **JsonDataObjects**: `dep/Z.Delphi.JsonDataObjects.pas`。Copyright (c) 2015-2016 Andreas Hausladen，
   MIT，见 [`LICENSES/MIT.txt`](LICENSES/MIT.txt)。
 - **mbed TLS Blowfish**: `dep/Z.Cipher.imp_TBlowfish.inc`。F 函数逐字移植自 mbed TLS（ARM Limited），
@@ -173,14 +175,12 @@
 - **Z.Cipher 其它算法**: `dep/Z.Cipher*.inc` 中的 DES/RC6/XXTEA/MARS/Twofish/Serpent/SHA 系列等
   为 Z 系历史整理代码，Serpent 的边界见 §2.2。
 
-### 1.11 已替换 / 已清除来源风险的文件
+### 1.11 来源待清理文件（历史 AES / Int128 残留）
 
-- `dep/Z.AES.pas`：旧版本文件头称基于 EldoS / Alexander Ionov 的实现且未附带许可；本仓库采用
-  Z-H265 合规整改后的独立编写 AES-128/192/256 实现（FIPS-197），文件头明确声明不使用第三方 AES 代码。
-- `dep/Z.Int128.pas`：旧版本文件头称基于 `eStreamSoftware/delphi-int128`（上游未提供 LICENSE 文件）；
-  本仓库采用 Z-H265 合规整改后的独立编写 128 位整数实现，不含该上游代码。
-- 两个单元随本仓库按 GPL-3.0-or-later 分发。母体 `X:\` 根目录的同名文件仍为旧版，
-  后续如回灌母体需按 Z-H265 / Z-MediaKit 合规记录同步替换。
+- `dep/Z.AES.pas`：文件头仍称基于 EldoS / Alexander Ionov 的实现且未附带明确许可。
+- `dep/Z.Int128.pas`：文件头仍称基于 `eStreamSoftware/delphi-int128`（上游未提供 LICENSE 文件）。
+- 这两个单元**尚未**替换为 Z-H265 洁净实现，不应当作合规版本直接再分发；发布前应按
+  Z-H265 / Z-Chart / Z-MediaKit 的合规记录更换为 clean-room 版本并复测编译。
 
 ### 1.12 BASS 音频库二进制（`src/bass32.dll`、`src/bass64.dll`、`src/libbass.a`、`src/libbass.so`、`src/libbass.dylib`）
 
