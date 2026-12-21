@@ -17,7 +17,7 @@ Folder names are `_number_ShortName`, keeping the upstream suite numbering (e.g.
 
 | Suite (upstream source) | Delphi | Lazarus | Numbers | Content |
 | --- | --- | --- | --- | --- |
-| Render_Demo (`S:\`, `Q:\`) | 101 | 112 | `_217`–`_325` | Render engine panorama: primitive language, typography, vector paths, textures, camera, particles, fractals, lighting, 3D, scene nodes, motion estimation, image processing, chart cross-experiments, UI window/widget labs (`_323`, `_324`) |
+| Render_Demo (`<demos>`, `<demos>`) | 101 | 112 | `_217`–`_325` | Render engine panorama: primitive language, typography, vector paths, textures, camera, particles, fractals, lighting, 3D, scene nodes, motion estimation, image processing, chart cross-experiments, UI window/widget labs (`_323`, `_324`) |
 | ZDB2_Demo tool benches (merged into the Render numbering) | 2 | 2 | `_1260`, `_1261` | `_1260_Fabric_Inspect_Demo`, `_1261_Doc_Import_Reconcile` |
 | CVTool_Demo | 78 | 78 | `_601`–`_678` | CV toolbox benches: thresholds, filters, edges, morphology, connected components, geometry, corners, SIFT/SURF, Hough, template matching, optical flow, camera models, QR/barcode, … |
 | Chart_Demo | 17 | 18 | `_280`–`_297` | Chart engine: overview, trend, distribution, classifier, financial candles, dashboard, themes, stress test, analytics lab, solid 3D, depth 3D, 2D/3D effects, ScriptChart, camera lab |
@@ -53,8 +53,8 @@ These demos failed the first baseline build because they depend on Z sub-librari
 
 | Removed | Count | Reason |
 | --- | --- | --- |
-| ZDB2 business DataSet suite (`_1250_ZDB2_Components_Demo`, `_1251_ZDB2_Scale_Probe`, `_1252_ZDB2_Crash_Test`, `_1262`–`_1288`, …) | 21 × 2 ends = 42 | Depend on `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI` (`X:\ObjectData\ZDB2`), outside the engine closure |
-| Learn ML labs (`_268_SpatialClusterLab`, `_269_SvmLab`, `_272_TspRouteLab`, `_273_PageRankLab`, `_274_DecisionTreeLab`, `_275_KMeansPaletteLab`) | 6 × 2 ends = 12 | Depend on the `X:\Learn` library (188 files / 15 MB), outside the engine closure |
+| ZDB2 business DataSet suite (`_1250_ZDB2_Components_Demo`, `_1251_ZDB2_Scale_Probe`, `_1252_ZDB2_Crash_Test`, `_1262`–`_1288`, …) | 21 × 2 ends = 42 | Depend on `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI` (`<core-lib>\ObjectData\ZDB2`), outside the engine closure |
+| Learn ML labs (`_268_SpatialClusterLab`, `_269_SvmLab`, `_272_TspRouteLab`, `_273_PageRankLab`, `_274_DecisionTreeLab`, `_275_KMeansPaletteLab`) | 6 × 2 ends = 12 | Depend on the `<core-lib>\Learn` library (188 files / 15 MB), outside the engine closure |
 | Delphi MP3_Demo (`_990`–`_995`, S: source) | 6 | Sources reference undefined probe symbols and do not compile at baseline; the 6 Lazarus builds are kept |
 
 ## screenshots vs. media

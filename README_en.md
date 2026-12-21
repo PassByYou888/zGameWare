@@ -67,12 +67,12 @@ zGameWare extracts every game / graphics / multimedia capability from the author
 
 ## 3. Provenance and the pipeline
 
-zGameWare comes from the author's long-lived Z-family library (`X:\`, i.e. `D:\CoreLibrary` on the author's machine). This repository is not a plain copy — it is the output of a reproducible eight-stage pipeline:
+zGameWare comes from the author's long-lived Z-family library (`<core-lib>`, i.e. `<core-lib>` on the author's machine). This repository is not a plain copy — it is the output of a reproducible eight-stage pipeline:
 
 1. **Closure scan**: one-pass Pascal lexical closure analysis (comments / strings / directives stripped) starting from the upstream roots, yielding 653 files and the auto-generated CodeBuilder configuration `zGameWare.code_cfg` (20 rules).
-2. **CodeBuilder export**: `SourceCodeBuilderTool` exported `src/` (556 files) + `dep/` (97 files): `RESULT: SUCCESS`, `selected 653`, `directives bad 0`, `errors 0`. One upstream Delphi-compatibility fix was discovered and applied (`X:\Render\Z.DrawEngine.UI.Window.pas` line 903: `PtrUInt` → `NativeUInt`, since `PtrUInt` does not exist in Delphi 37), then re-exported.
-3. **Demo gathering**: from 12 suites on `S:` (Delphi demos) and `Q:` (Lazarus/FPC demos) — Render_Demo, CVTool_Demo, Chart_Demo, Nav_Demo, MiniAudio_Demo, MP3_Demo, aac_demo, flac_demo, h264_demo, h265_demo, Opus_demo and 2 tools from ZDB2_Demo — **445 projects** were gathered (Delphi 203 + Lazarus 242), shared `Common` units merged, and `demos/pmmake.pms` written.
-4. **PascalMake baseline build (first full build)**: `pmmake` regenerated 203 `.dproj` (Delphi 37 msbuild) and 242 `.lpi` (lazbuild 4.8 + FPC 3.2.2) with relative paths only. Baseline result: **Delphi 203/203, Lazarus 242/242** (for the Lazarus verification the local `C:\zlib` symlink copy was renamed away, proving `src/` + `dep/` are self-sufficient).
+2. **CodeBuilder export**: `SourceCodeBuilderTool` exported `src/` (556 files) + `dep/` (97 files): `RESULT: SUCCESS`, `selected 653`, `directives bad 0`, `errors 0`. One upstream Delphi-compatibility fix was discovered and applied (`<core-lib>\Render\Z.DrawEngine.UI.Window.pas` line 903: `PtrUInt` → `NativeUInt`, since `PtrUInt` does not exist in Delphi 37), then re-exported.
+3. **Demo gathering**: from 12 suites on `<demos>` (Delphi demos) and `<demos>` (Lazarus/FPC demos) — Render_Demo, CVTool_Demo, Chart_Demo, Nav_Demo, MiniAudio_Demo, MP3_Demo, aac_demo, flac_demo, h264_demo, h265_demo, Opus_demo and 2 tools from ZDB2_Demo — **445 projects** were gathered (Delphi 203 + Lazarus 242), shared `Common` units merged, and `demos/pmmake.pms` written.
+4. **PascalMake baseline build (first full build)**: `pmmake` regenerated 203 `.dproj` (Delphi 37 msbuild) and 242 `.lpi` (lazbuild 4.8 + FPC 3.2.2) with relative paths only. Baseline result: **Delphi 203/203, Lazarus 242/242** (for the Lazarus verification the local `<zlib>` symlink copy was renamed away, proving `src/` + `dep/` are self-sufficient).
 5. **PascalUnitRewriteTool rename**: `PascalRewriteModelCli` built workspace `zGameWare.OX2` and execution model `zGameWare_Model.OX2` from `job.json` (524 unit mappings, 0 patterns, 0 custom); `PRP.exe -M:zGameWare_Model.OX2` renamed the 524 `Z.*` files in `src/` to `GW.*` and rewrote every uses/include reference; demo references were completed by script (441 files, 681 occurrences); final leftover count of old engine names: **0**. The 47 `Z.*` foundation units in `dep/` intentionally keep their names.
 6. **Second full build (after rename)**: re-ran `pmmake --build-tree` on the renamed tree — see §9.
 7. **File-by-file commits**: every source, project, script, document and data-source file is committed as its own English commit (see §9 and the git history).
@@ -83,7 +83,7 @@ zGameWare comes from the author's long-lived Z-family library (`X:\`, i.e. `D:\C
 ## 4. Why it is directly usable
 
 - **One source, two compilers**: the same `GW.*` sources compile under Delphi 37 (FMX/VCL) and FPC 3.2.2 / Lazarus 4.8 (LCL + OpenGL); every demo has `.dproj` and `.lpi` projects committed (same-name demos ship in both ends).
-- **Self-contained**: `src/` + `dep/` is the whole dependency set — no package manager, no hidden `C:\zlib` copy; add the two folders to the compiler search path and go.
+- **Self-contained**: `src/` + `dep/` is the whole dependency set — no package manager, no hidden `<zlib>` copy; add the two folders to the compiler search path and go.
 - **Application-level facades**: `GW.DrawEngine` (+ `UI.Window/Widgets/App`) assembles a windowed app with lists, buttons, charts and image views; `GW.Sound` switches MiniAudio / BASS; `GW.Nav` and `GW.RULE` give ready navigation and rule data models.
 - **445 runnable examples**: from _217 PrimitiveLanguage to _325 Scene3DStage covering every render-engine feature, _601–_678 covering the CV toolbox, _280–_297 charts, _401–_406 navigation, _990+ audio/video codecs.
 
@@ -177,7 +177,7 @@ Add `src` and `dep` to the search path. Each unit includes `{$I ..\dep\Z.Define.
 
 ## 8. Demo inventory (445 projects)
 
-**Render_Demo (`S:\`, `Q:\`)**: Delphi: 101; Lazarus: 112; Content: The render engine panorama: _217–_325 primitive language, typography, vector paths, raster textures, camera, particles, fractals, lighting, 3D, scene nodes, motion estimation, image processing, chart cross-experiments, UI window/widget labs (_323, _324); _1260 Fabric_Inspect_Demo and _1261 Doc_Import_Reconcile came from the ZDB2_Demo folder and are tool benches of the 12xx series.
+**Render_Demo (`<demos>`, `<demos>`)**: Delphi: 101; Lazarus: 112; Content: The render engine panorama: _217–_325 primitive language, typography, vector paths, raster textures, camera, particles, fractals, lighting, 3D, scene nodes, motion estimation, image processing, chart cross-experiments, UI window/widget labs (_323, _324); _1260 Fabric_Inspect_Demo and _1261 Doc_Import_Reconcile came from the ZDB2_Demo folder and are tool benches of the 12xx series.
 
 **CVTool_Demo**: Delphi: 78; Lazarus: 78; Content: _601–_678: 60+ CV lab benches (thresholds, filters, edges, morphology, connected components, geometry, corners, matching, SIFT/SURF, Hough, template matching, optical flow, camera models, QR codes …).
 
@@ -204,30 +204,30 @@ Add `src` and `dep` to the search path. Each unit includes `{$I ..\dep\Z.Define.
 **About the 60 out-of-scope demos that were removed** (full disclosure): after gathering, these demos failed the first baseline build because they depend on other Z sub-libraries outside the engine closure, and were removed from the repository:
 
 - **ZDB2 business DataSet suite: 21 × 2 ends** (`_1250_ZDB2_Components_Demo`, `_1251_ZDB2_Scale_Probe`, `_1252_ZDB2_Crash_Test`, `_1262_Delete_Recovery_Demo` … `_1288_POS_Pro`) — depend on `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI`, outside the engine closure.
-- **Learn ML labs: 6 × 2 ends** (`_268_SpatialClusterLab`, `_269_SvmLab`, `_272_TspRouteLab`, `_273_PageRankLab`, `_274_DecisionTreeLab`, `_275_KMeansPaletteLab`) — depend on the `X:\Learn` ML library (188 files / 15 MB), outside the engine closure.
+- **Learn ML labs: 6 × 2 ends** (`_268_SpatialClusterLab`, `_269_SvmLab`, `_272_TspRouteLab`, `_273_PageRankLab`, `_274_DecisionTreeLab`, `_275_KMeansPaletteLab`) — depend on the `<core-lib>\Learn` ML library (188 files / 15 MB), outside the engine closure.
 - **6 Delphi MP3_Demo projects** (`_990_MP3_HelloWorld` … `_995_MP3_BitrateCurve`, S: source) — the sources reference undefined probe symbols and do not compile at baseline; the 6 Lazarus versions build fine and are kept.
 
 ## 9. Build verification record (two full compiles)
 
 **Baseline (CodeBuilder export, original `Z.*` names)**: Compiler: Delphi 37.0 (Win64, msbuild 17.14, `pmmake --build-tree --jobs=8`); Result: first 201 ok / 35 fail → prune out-of-scope demos + fix 3 → **203/203**; upstream fix: `Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt`.
 
-**Baseline (original `Z.*`)**: Compiler: lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`); Result: 269/269 → the local `C:\zlib` symlink copy masked missing units → renamed `C:\zlib` away, cleared Temp/Binary, rebuilt: **242/242 ok, 27 fails all in ZDB2 21 + Learn 6**; proves `src/`+`dep/` self-sufficient.
+**Baseline (original `Z.*`)**: Compiler: lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`); Result: 269/269 → the local `<zlib>` symlink copy masked missing units → renamed `<zlib>` away, cleared Temp/Binary, rebuilt: **242/242 ok, 27 fails all in ZDB2 21 + Learn 6**; proves `src/`+`dep/` self-sufficient.
 
-**After PRP rename (`GW.*`)**: Compiler: Delphi 37.0 (`--jobs=6`); Result: **203/203 ok, failed=0, elapsed 782.7 s** (log `D:\Temp\gw_logs\delphi_prp2`); full clean build on the renamed tree.
+**After PRP rename (`GW.*`)**: Compiler: Delphi 37.0 (`--jobs=6`); Result: **203/203 ok, failed=0, elapsed 782.7 s** (log `<temp>\gw_logs\delphi_prp2`); full clean build on the renamed tree.
 
-**After PRP rename (`GW.*`)**: Compiler: lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`); Result: **242/242 ok, failed=0, elapsed 1111.8 s** (log `D:\Temp\gw_logs\lazarus_prp2`); full clean build on the renamed tree.
+**After PRP rename (`GW.*`)**: Compiler: lazbuild 4.8 + FPC 3.2.2 (`--jobs=8`); Result: **242/242 ok, failed=0, elapsed 1111.8 s** (log `<temp>\gw_logs\lazarus_prp2`); full clean build on the renamed tree.
 
 Notes:
 
 - Both verifications are **compile-only** (`pmmake --build-tree --mode=Release`); demos were not executed one by one. The screenshots are real outputs captured from these demos running on the author's Windows machine.
-- **Self-sufficiency re-check**: during the post-rename Lazarus build the local `fpc.cfg` still carried `-FuC:\zlib\root\*` lines (a symlink to upstream unit copies), so to rule out a false green all 132,847 `.ppu/.dcu/.o` artifacts of the two post-rename builds were scanned for path strings: **0** reference `C:\zlib`. Delphi's library search path was checked in the registry and contains only stock IDE folders. Conclusion: neither post-rename build borrowed any unit outside `src/` + `dep/`.
-- A static dangling-reference sweep after the rename found and dropped 2 units that referenced the out-of-closure `X:\Learn` library (`GW.DrawEngine.Chart.Learn.pas`, `GW.DrawEngine.Chart.ScriptBoard.pas`, §14). Neither is referenced by any other unit or demo, so the 445-demo builds never compiled them and the results above are unaffected.
-- Verification host: Windows 11 x64, 16 cores / 32 GB; Delphi 37.0 (`C:\Program Files (x86)\Embarcadero\Studio\37.0`), Lazarus 4.8 + FPC 3.2.2 (`C:\lazarus`). Linux / macOS were not verified (the FPC backends and `GW.MiniAudio.Backend.*` include ALSA/CoreAudio code, but were not exercised here).
+- **Self-sufficiency re-check**: during the post-rename Lazarus build the local `fpc.cfg` still carried `-FuC:\zlib\root\*` lines (a symlink to upstream unit copies), so to rule out a false green all 132,847 `.ppu/.dcu/.o` artifacts of the two post-rename builds were scanned for path strings: **0** reference `<zlib>`. Delphi's library search path was checked in the registry and contains only stock IDE folders. Conclusion: neither post-rename build borrowed any unit outside `src/` + `dep/`.
+- A static dangling-reference sweep after the rename found and dropped 2 units that referenced the out-of-closure `<core-lib>\Learn` library (`GW.DrawEngine.Chart.Learn.pas`, `GW.DrawEngine.Chart.ScriptBoard.pas`, §14). Neither is referenced by any other unit or demo, so the 445-demo builds never compiled them and the results above are unaffected.
+- Verification host: Windows 11 x64, 16 cores / 32 GB; Delphi 37.0 (`<ProgramFiles>\Embarcadero\Studio\37.0`), Lazarus 4.8 + FPC 3.2.2 (`<Lazarus>`). Linux / macOS were not verified (the FPC backends and `GW.MiniAudio.Backend.*` include ALSA/CoreAudio code, but were not exercised here).
 - No build artifacts (`.exe`, `.ppu`, `.o`, `.dcu`) are committed; `.gitignore` excludes `Temp/` and `Binary/`.
 
 ## 10. Namespace and migration (`Z.*` → `GW.*`)
 
-- **Scope**: the 524 `Z.*` files in `src/` (442 `.pas` + 82 `.inc`) became `GW.*` via `PRP.exe -M:zGameWare_Model.OX2` (524 renames, every uses/include rewritten; no `Z.*` left in `src/`). A static dangling-reference sweep afterwards dropped 2 units that referenced the out-of-closure `X:\Learn` library (`GW.DrawEngine.Chart.Learn.pas`, `GW.DrawEngine.Chart.ScriptBoard.pas`, see §14), so `src/` now holds 522 `GW.*` files. The 47 `Z.*` units in `dep/` **intentionally keep their names** — they are the shared foundation of the whole Z family.
+- **Scope**: the 524 `Z.*` files in `src/` (442 `.pas` + 82 `.inc`) became `GW.*` via `PRP.exe -M:zGameWare_Model.OX2` (524 renames, every uses/include rewritten; no `Z.*` left in `src/`). A static dangling-reference sweep afterwards dropped 2 units that referenced the out-of-closure `<core-lib>\Learn` library (`GW.DrawEngine.Chart.Learn.pas`, `GW.DrawEngine.Chart.ScriptBoard.pas`, see §14), so `src/` now holds 522 `GW.*` files. The 47 `Z.*` units in `dep/` **intentionally keep their names** — they are the shared foundation of the whole Z family.
 - **Usage**: `uses GW.DrawEngine, GW.MemoryRaster, GW.MP3;` and `uses Z.Core, Z.PascalStrings;` for `dep/`.
 - **Migration**: replace `Z.DrawEngine`→`GW.DrawEngine`, `Z.MemoryRaster`→`GW.MemoryRaster`, `Z.h264.*`→`GW.h264.*`, `Z.h265.*`→`GW.h265.*`, `Z.MP3.*`→`GW.MP3.*`, `Z.AAC.*`→`GW.AAC.*`, `Z.FLAC.*`→`GW.FLAC.*`, `Z.Opus.*`→`GW.Opus.*`, `Z.MiniAudio.*`→`GW.MiniAudio.*`, `Z.Sound.*`→`GW.Sound.*`, `Z.Nav.*`→`GW.Nav.*`, `Z.RULE.*`→`GW.RULE.*`, `Z.Agg.*`→`GW.Agg.*`, `Z.JLS.*`→`GW.JLS.*` (full table in `source-data/pascal-unit-rewriter/job.json`).
 - **Semantics**: apart from the uniform rename and the single `PtrUInt→NativeUInt` fix, PRP changes no logic; demo UI strings and comments referencing old unit names were updated too.
@@ -295,8 +295,8 @@ zGameWare is the **game & multimedia engine** end of the Z ecosystem. The other 
 - **BASS**: `GW.Sound.Bass.*` needs `bass*.dll` / `libbass.*` at runtime and is bound by un4seen's proprietary license; use `GW.Sound.MiniAudio` if you prefer not to.
 - **H.265**: intra IRAP subset only (8-bit 4:2:0), not a full HEVC encoder.
 - **Excluded demos/units**: ZDB2 business DataSet demos (42), Learn ML labs (12), Delphi MP3_Demo (6) — reasons in §8; `src/ZDrawEngineLCLOpenGL.pas` was an unreferenced package-registration stub and is not shipped; the 25 `demos/*/media/*.png` files are runtime UI assets, not screenshots.
-- **2 dangling units dropped after the rename**: `GW.DrawEngine.Chart.Learn.pas` (uses `Z.Learn`, `Z.Learn.KDTree`, `Z.Learn.KM`, `Z.Learn.Survival`, `Z.Learn.Type_LIB`, `Z.Industry.Common`, `Z.Industry.SPC` from the out-of-closure `X:\Learn` library) and `GW.DrawEngine.Chart.ScriptBoard.pas` (uses Chart.Learn). Neither is referenced by any other `src` unit or demo — the 445-demo builds never compiled them. To avoid users hitting missing `Z.Learn` when they `uses` these units directly, both were removed from the release tree (the two mappings remain in `source-data/pascal-unit-rewriter/job.json` as rename history).
-- **Screenshots**: 91 representative screenshots were curated from 2,000+ PNG run outputs in the `Binary/` folders of the S:/Q: suites (q50 JPG; source PNG 20,518,964 B → JPG 7,069,145 B); the rest are not distributed.
+- **2 dangling units dropped after the rename**: `GW.DrawEngine.Chart.Learn.pas` (uses `Z.Learn`, `Z.Learn.KDTree`, `Z.Learn.KM`, `Z.Learn.Survival`, `Z.Learn.Type_LIB`, `Z.Industry.Common`, `Z.Industry.SPC` from the out-of-closure `<core-lib>\Learn` library) and `GW.DrawEngine.Chart.ScriptBoard.pas` (uses Chart.Learn). Neither is referenced by any other `src` unit or demo — the 445-demo builds never compiled them. To avoid users hitting missing `Z.Learn` when they `uses` these units directly, both were removed from the release tree (the two mappings remain in `source-data/pascal-unit-rewriter/job.json` as rename history).
+- **Screenshots**: 91 representative screenshots were curated from 2,000+ PNG run outputs in the `Binary/` folders of the `<demos>`/Q: suites (q50 JPG; source PNG 20,518,964 B → JPG 7,069,145 B); the rest are not distributed.
 - **Bundled fonts**: see §11 residual boundaries.
 
 ## 15. Author
@@ -311,7 +311,7 @@ zGameWare is the **game & multimedia engine** end of the Z ecosystem. The other 
 
 ## Screenshot gallery (91 images, captured from Delphi / Lazarus demos)
 
-> Every image below is the real output of a demo in this repository running on Windows (converted from the original PNG with the MemoryRaster-based converter from `X:\Z-KB\_tools\png2jpg`, q50 JPG). They are ordered as Render → Chart → CVTool → Nav → video codecs → audio; one line above each image says which demo it comes from and what it shows.
+> Every image below is the real output of a demo in this repository running on Windows (converted from the original PNG with the MemoryRaster-based converter from `<docs-kb>\_tools\png2jpg`, q50 JPG). They are ordered as Render → Chart → CVTool → Nav → video codecs → audio; one line above each image says which demo it comes from and what it shows.
 
 ### Render engine & UI (Render_Demo) — Delphi screenshots (19)
 

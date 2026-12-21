@@ -2,18 +2,18 @@
 
 This folder publishes the two raw data sources actually used to produce the `zGameWare` release tree,
 for audit and reproduction. **These files are build records and keep the original absolute Windows paths
-(`X:\…`, `R:\…`, `D:\…`); do not run them as-is.**
+(`<core-lib>\…`, `<repos>\…`, `<workspace>`); do not run them as-is.**
 
 ## 1. `codebuilder/` — CodeBuilder export configuration
 
 | File | Purpose |
 | --- | --- |
-| `zGameWare.code_cfg` | Production config for `SourceCodeBuilderTool` (20 rules, `Output_Path=R:\zGameWare`). Rule_1–Rule_2 export the shared Z base closure into `dep\`; Rule_3–Rule_20 export the engine units into `src\` |
+| `zGameWare.code_cfg` | Production config for `SourceCodeBuilderTool` (20 rules, `Output_Path=<repos>\zGameWare`). Rule_1–Rule_2 export the shared Z base closure into `dep\`; Rule_3–Rule_20 export the engine units into `src\` |
 
 - One export selects **653 files**: `src\` 556 (443 `.pas` + 82 `.inc` + SIMD `.asm/.s/.obj`, BASS binaries, font `.RES`, …) and `dep\` 97 (47 `.pas` + 48 `.inc` + 2 `.obj`).
-- Sources come from the `X:\` mother library (`X:\Render`, `X:\` root, `X:\h264`, `X:\h265`, `X:\Opus`, `X:\mp3`, `X:\aac`, `X:\flac`, `X:\MiniAudio`, `X:\CoreRULE`, `X:\Nav`, `X:\ObjectData`, …) plus `X:\Z.Define.inc`, exported with `SourceCodeBuilderTool.exe <cfg> <out_dir> --log <log>`. The exported file list is stored in `.scb_manifest` at the repository root.
+- Sources come from the `<core-lib>` mother library (`<core-lib>\Render`, `<core-lib>` root, `<core-lib>\h264`, `<core-lib>\h265`, `<core-lib>\Opus`, `<core-lib>\mp3`, `<core-lib>\aac`, `<core-lib>\flac`, `<core-lib>\MiniAudio`, `<core-lib>\CoreRULE`, `<core-lib>\Nav`, `<core-lib>\ObjectData`, …) plus `<core-lib>\Z.Define.inc`, exported with `SourceCodeBuilderTool.exe <cfg> <out_dir> --log <log>`. The exported file list is stored in `.scb_manifest` at the repository root.
 - Result: `RESULT: SUCCESS`, `selected 653`, `directives bad 0`, `errors 0`.
-- The only mother-library edit: `X:\Render\Z.DrawEngine.UI.Window.pas` line 903 `PtrUInt(...)` → `NativeUInt(...)` (Delphi 37 has no `PtrUInt`), then re-export.
+- The only mother-library edit: `<core-lib>\Render\Z.DrawEngine.UI.Window.pas` line 903 `PtrUInt(...)` → `NativeUInt(...)` (Delphi 37 has no `PtrUInt`), then re-export.
 - `src\ZDrawEngineLCLOpenGL.pas` (a Lazarus package registration stub not referenced by any demo) was dropped from the release tree, so `src\` now holds 555 files.
 - The `.scb_manifest` at the repository root is the original file list written by CodeBuilder at export time. It records the **old `Z.*` names** as they were then (and also lists the stubs that were dropped afterwards); it is an export audit record only and does not correspond one-to-one with the renamed `GW.*` tree — the `src\` and `dep\` folders are authoritative.
 
@@ -32,5 +32,5 @@ for audit and reproduction. **These files are build records and keep the origina
 
 ### Preconditions for re-running
 
-- `job.json` points at `R:\zGameWare\src\Z.*.pas` (the old mother names). Those files are renamed to `GW.*` in this repository, so the job **cannot be replayed on the current tree**.
+- `job.json` points at `<repos>\zGameWare\src\Z.*.pas` (the old mother names). Those files are renamed to `GW.*` in this repository, so the job **cannot be replayed on the current tree**.
 - To rebuild: re-export from the mother library with `codebuilder/zGameWare.code_cfg` into a clean folder → run PRP with `job.json` / `zGameWare_Model.OX2` on a fresh copy → regenerate project files with `pmmake` → run the two full build passes.

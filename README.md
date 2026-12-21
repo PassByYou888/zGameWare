@@ -69,12 +69,12 @@ zGameWare 是把母体 Z 系库中与「游戏 / 图形 / 多媒体」相关的�
 
 ## 3. 上游来源与整理工作量
 
-zGameWare 的源码来自作者（老张 / PassByYou888）长期维护的 Z 系母体库（`X:\` 盘，本机 `D:\CoreLibrary`）。本仓库不是简单拷贝，而是一条可复现的八阶段流水线走出来的：
+zGameWare 的源码来自作者（老张 / PassByYou888）长期维护的 Z 系母体库（`<core-lib>` 盘，本机 `<core-lib>`）。本仓库不是简单拷贝，而是一条可复现的八阶段流水线走出来的：
 
-1. **闭包扫描**：从母体 `X:\Render`、`X:\` 根目录、`X:\h264`、`X:\h265`、`X:\Opus`、`X:\mp3`、`X:\aac`、`X:\flac`、`X:\MiniAudio`、`X:\CoreRULE`、`X:\Nav`、`X:\ObjectData` 等目录出发，做一趟式 Pascal 词法闭包分析（去注释/字符串/指令），得到 653 个文件的依赖闭包，自动生成 CodeBuilder 配置 `zGameWare.code_cfg`（20 条规则）。
-2. **CodeBuilder 导出**：`SourceCodeBuilderTool` 按配置导出 `src/`（556 文件）+ `dep/`（97 文件），统一对齐 `Z.Define.inc` include 相对路径、清洗开发期指令；导出日志 `RESULT: SUCCESS`、`selected 653`、`directives bad 0`、`errors 0`。期间发现并修正母体 1 处 Delphi 兼容问题（`X:\Render\Z.DrawEngine.UI.Window.pas` 第 903 行 `PtrUInt` → `NativeUInt`，FPC 专有类型 Delphi 37 不认识），重新导出。
-3. **demo 归集**：从 `S:`（Delphi demos）与 `Q:`（Lazarus/FPC demos）的 12 个 suite（Render_Demo、CVTool_Demo、Chart_Demo、Nav_Demo、MiniAudio_Demo、MP3_Demo、aac_demo、flac_demo、h264_demo、h265_demo、Opus_demo、ZDB2_Demo 中的 2 台 Fabric/Import 工具）归集 **445 台**演示工程：Delphi 203 + Lazarus 242，合并各 suite 的 `Common` 共享单元，写出 `demos/pmmake.pms`。
-4. **PascalMake 基线编译（第一次全量）**：`pmmake` 用 `demos/pmmake.pms` 重新生成 203 个 `.dproj`（Delphi 37 msbuild）与 242 个 `.lpi`（lazbuild 4.8 + FPC 3.2.2），全部使用相对路径（`..\src`、`..\dep`、`Common`）。基线编译：**Delphi 203/203 通过，Lazarus 242/242 通过**（Lazarus 验证时特意把本机 `C:\zlib` 符号链接副本改名移走，证明 `src/`+`dep/` 自足，不借任何外部单元副本）。
+1. **闭包扫描**：从母体 `<core-lib>\Render`、`<core-lib>` 根目录、`<core-lib>\h264`、`<core-lib>\h265`、`<core-lib>\Opus`、`<core-lib>\mp3`、`<core-lib>\aac`、`<core-lib>\flac`、`<core-lib>\MiniAudio`、`<core-lib>\CoreRULE`、`<core-lib>\Nav`、`<core-lib>\ObjectData` 等目录出发，做一趟式 Pascal 词法闭包分析（去注释/字符串/指令），得到 653 个文件的依赖闭包，自动生成 CodeBuilder 配置 `zGameWare.code_cfg`（20 条规则）。
+2. **CodeBuilder 导出**：`SourceCodeBuilderTool` 按配置导出 `src/`（556 文件）+ `dep/`（97 文件），统一对齐 `Z.Define.inc` include 相对路径、清洗开发期指令；导出日志 `RESULT: SUCCESS`、`selected 653`、`directives bad 0`、`errors 0`。期间发现并修正母体 1 处 Delphi 兼容问题（`<core-lib>\Render\Z.DrawEngine.UI.Window.pas` 第 903 行 `PtrUInt` → `NativeUInt`，FPC 专有类型 Delphi 37 不认识），重新导出。
+3. **demo 归集**：从 `<demos>`（Delphi demos）与 `<demos>`（Lazarus/FPC demos）的 12 个 suite（Render_Demo、CVTool_Demo、Chart_Demo、Nav_Demo、MiniAudio_Demo、MP3_Demo、aac_demo、flac_demo、h264_demo、h265_demo、Opus_demo、ZDB2_Demo 中的 2 台 Fabric/Import 工具）归集 **445 台**演示工程：Delphi 203 + Lazarus 242，合并各 suite 的 `Common` 共享单元，写出 `demos/pmmake.pms`。
+4. **PascalMake 基线编译（第一次全量）**：`pmmake` 用 `demos/pmmake.pms` 重新生成 203 个 `.dproj`（Delphi 37 msbuild）与 242 个 `.lpi`（lazbuild 4.8 + FPC 3.2.2），全部使用相对路径（`..\src`、`..\dep`、`Common`）。基线编译：**Delphi 203/203 通过，Lazarus 242/242 通过**（Lazarus 验证时特意把本机 `<zlib>` 符号链接副本改名移走，证明 `src/`+`dep/` 自足，不借任何外部单元副本）。
 5. **PascalUnitRewriteTool 统一改名**：`PascalRewriteModelCli` 按 `job.json`（524 条 Unit 映射，0 Pattern，0 Custom）生成工作区 `zGameWare.OX2` 与执行模型 `zGameWare_Model.OX2`；`PRP.exe -M:zGameWare_Model.OX2 -D:<干净副本>` 把 `src/` 的 `Z.*` 单元与 include 改名为 `GW.*` 并重写全部 uses / include 引用；demo 侧引用（含注释、界面字符串）由脚本按同一映射补齐（441 文件、681 处），最终全树旧引擎名残留 **0**。`dep/` 的 47 个 Z 底座单元有意保留原名。
 6. **第二次全量编译**：改名后的树重新用 `pmmake --build-tree` 编译 —— 见 §9。
 7. **逐文件提交**：所有源码、工程、脚本、文档、数据源按「一个文件一个英文 commit」入库（详见 §9 与 git 历史）。
@@ -85,7 +85,7 @@ zGameWare 的源码来自作者（老张 / PassByYou888）长期维护的 Z 系�
 ## 4. 拿来就能用：应用级统一出口
 
 - **一套源码、两个编译器**：同一份 `GW.*` 源码同时被 Delphi 37（FMX/VCL 接口）和 FPC 3.2.2 / Lazarus 4.8（LCL + OpenGL 接口）编译通过，所有 demo 都有 Delphi 与 Lazarus 两个版本（或同一套 demo 的双工程）。
-- **源码自足**：`src/` + `dep/` 就是全部依赖。没有 NuGet / vcpkg / apt 式的外部包，也没有隐藏的 `C:\zlib` 副本；把这两个目录加进编译器的搜索路径即可。
+- **源码自足**：`src/` + `dep/` 就是全部依赖。没有 NuGet / vcpkg / apt 式的外部包，也没有隐藏的 `<zlib>` 副本；把这两个目录加进编译器的搜索路径即可。
 - **上层直接可用的门面**：`GW.DrawEngine`（+`GW.DrawEngine.UI.Window/Widgets/App`）能直接搭出一个带窗口、列表、按钮、图表、图像显示的程序；`GW.Sound` 用一行切换 MiniAudio / BASS；`GW.Nav` 与 `GW.RULE` 直接给出寻路、队形与规则数据模型。
 - **445 台演示工程就是 445 份可运行示例**：从 217 号「图元语言」到 325 号「3D 场景舞台」覆盖渲染引擎每个特性；601–678 号覆盖 CV 工具链；280–297 号覆盖图表；401–406 号覆盖寻路；990+ 号覆盖音频与视频编解码。
 
@@ -192,7 +192,7 @@ uses
 
 ## 8. Demo 清单（445 台）
 
-**Render_Demo（S:\、Q:\）**：Delphi：101；Lazarus：112；渲染引擎全景：217–325 号，图元语言 / 排版 / 矢量路径 / 渲染纹理 / 相机 / 粒子 / 分形 / 光照 / 3D / 场景节点 / 运动估计 / 图像处理 / Chart 交叉实验 / UI 窗口与控件实验台（323、324）等；1260/1261 号（Fabric_Inspect_Demo、Doc_Import_Reconcile）位于原 ZDB2_Demo 目录，属 12xx 系列工具台。
+**Render_Demo（`<demos>`\、`<demos>`）**：Delphi：101；Lazarus：112；渲染引擎全景：217–325 号，图元语言 / 排版 / 矢量路径 / 渲染纹理 / 相机 / 粒子 / 分形 / 光照 / 3D / 场景节点 / 运动估计 / 图像处理 / Chart 交叉实验 / UI 窗口与控件实验台（323、324）等；1260/1261 号（Fabric_Inspect_Demo、Doc_Import_Reconcile）位于原 ZDB2_Demo 目录，属 12xx 系列工具台。
 
 **CVTool_Demo**：Delphi：78；Lazarus：78；601–678 号：CV 工具链 60+ 个实验台（阈值、滤波、边缘、形态学、连通域、几何、角点、匹配、SIFT/SURF、Hough、模板匹配、光流、相机模型、二维码等）。
 
@@ -219,30 +219,30 @@ uses
 **关于被删除的 60 个超范围 demo**（如实披露）：归集后首次基线编译中，下列 demo 因依赖引擎闭包之外的其他 Z 子库而失败，已从仓库删除并在 `demos/` 中不再出现：
 
 - **ZDB2 业务 DataSet 套件 21 台 × 2 端**（`_1250_ZDB2_Components_Demo`、`_1251_ZDB2_Scale_Probe`、`_1252_ZDB2_Crash_Test`、`_1262_Delete_Recovery_Demo` … `_1288_POS_Pro` 等）——依赖 `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI` 业务框架，不在引擎闭包内。
-- **Learn 机器学习实验台 6 台 × 2 端**（`_268_SpatialClusterLab`、`_269_SvmLab`、`_272_TspRouteLab`、`_273_PageRankLab`、`_274_DecisionTreeLab`、`_275_KMeansPaletteLab`）——依赖 `X:\Learn` 的 188 个文件 / 15MB ML 库，不在引擎闭包内。
-- **Delphi 版 MP3_Demo 6 台**（`_990_MP3_HelloWorld` … `_995_MP3_BitrateCurve`，S 盘源）——源码引用未定义的探测符号，基线即编译不过；Lazarus 版 6 台正常保留。
+- **Learn 机器学习实验台 6 台 × 2 端**（`_268_SpatialClusterLab`、`_269_SvmLab`、`_272_TspRouteLab`、`_273_PageRankLab`、`_274_DecisionTreeLab`、`_275_KMeansPaletteLab`）——依赖 `<core-lib>\Learn` 的 188 个文件 / 15MB ML 库，不在引擎闭包内。
+- **Delphi 版 MP3_Demo 6 台**（`_990_MP3_HelloWorld` … `_995_MP3_BitrateCurve`，Delphi Demo 目录源）——源码引用未定义的探测符号，基线即编译不过；Lazarus 版 6 台正常保留。
 
 ## 9. 构建验证记录（两次全量编译）
 
 **基线（CodeBuilder 导出原树 `Z.*`）**：编译器：Delphi 37.0（Win64，msbuild 17.14，`pmmake --build-tree --jobs=8`）；结果：首次 201 ok / 35 fail → 清理超范围 demo + 修复 3 台后 **203/203 通过**；母体修复：`Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt`。
 
-**基线（原树 `Z.*`）**：编译器：lazbuild 4.8 + FPC 3.2.2（`--jobs=8`）；结果：269/269 通过 → 发现本机 `C:\zlib` 符号链接副本掩盖缺单元 → 移走 `C:\zlib`、清空 Temp/Binary 后重编：**242/242 通过、27 失败全部是 ZDB2 21 + Learn 6 超范围项**；证明 `src/`+`dep/` 自足。
+**基线（原树 `Z.*`）**：编译器：lazbuild 4.8 + FPC 3.2.2（`--jobs=8`）；结果：269/269 通过 → 发现本机 `<zlib>` 符号链接副本掩盖缺单元 → 移走 `<zlib>`、清空 Temp/Binary 后重编：**242/242 通过、27 失败全部是 ZDB2 21 + Learn 6 超范围项**；证明 `src/`+`dep/` 自足。
 
-**PRP 改名后（`GW.*`）**：编译器：Delphi 37.0（`--jobs=6`）；结果：**203/203 通过，failed=0，elapsed 782.7 s**（日志 `D:\Temp\gw_logs\delphi_prp2`）；改名后全量从零编译。
+**PRP 改名后（`GW.*`）**：编译器：Delphi 37.0（`--jobs=6`）；结果：**203/203 通过，failed=0，elapsed 782.7 s**（日志 `<temp>\gw_logs\delphi_prp2`）；改名后全量从零编译。
 
-**PRP 改名后（`GW.*`）**：编译器：lazbuild 4.8 + FPC 3.2.2（`--jobs=8`）；结果：**242/242 通过，failed=0，elapsed 1111.8 s**（日志 `D:\Temp\gw_logs\lazarus_prp2`）；改名后全量从零编译。
+**PRP 改名后（`GW.*`）**：编译器：lazbuild 4.8 + FPC 3.2.2（`--jobs=8`）；结果：**242/242 通过，failed=0，elapsed 1111.8 s**（日志 `<temp>\gw_logs\lazarus_prp2`）；改名后全量从零编译。
 
 说明：
 
 - 两次验证都只做**编译**（`pmmake --build-tree --mode=Release`），没有逐台运行 demo；截图来自母体 Windows 环境下这些 demo 实际运行产生的输出。
-- **自足性复核**：改名后这一轮 Lazarus 编译时本机 `fpc.cfg` 末尾仍带有 `-FuC:\zlib\root\*` 路径（指向母体单元副本的符号链接），为排除"假绿"，对该轮两次编译产生的 132,847 个 `.ppu/.dcu/.o` 产物做了路径扫描，引用 `C:\zlib` 的为 **0** 个；Delphi 侧库搜索路径经注册表核对只有 IDE 自带目录。结论：两轮改名后全量编译均未借用 `src/`+`dep/` 之外的任何单元。
-- 改名后另做了一次静态悬空引用复查，发现并剔除了 2 个引用闭包外 `X:\Learn` 库的单元（`GW.DrawEngine.Chart.Learn.pas`、`GW.DrawEngine.Chart.ScriptBoard.pas`，见 §14）；二者不被任何其它单元或 demo 引用，445 台 demo 的编译从未编译到它们，删除后不影响上述编译结果。
-- 验证环境：Windows 11 x64 / 16 核 32GB；Delphi 37.0（`C:\Program Files (x86)\Embarcadero\Studio\37.0`）、Lazarus 4.8 + FPC 3.2.2（`C:\lazarus`）。Linux / macOS 未验证（FPC 后端与 `GW.MiniAudio.Backend.*` 含 ALSA/CoreAudio 代码，但本次未实测）。
+- **自足性复核**：改名后这一轮 Lazarus 编译时本机 `fpc.cfg` 末尾仍带有 `-FuC:\zlib\root\*` 路径（指向母体单元副本的符号链接），为排除"假绿"，对该轮两次编译产生的 132,847 个 `.ppu/.dcu/.o` 产物做了路径扫描，引用 `<zlib>` 的为 **0** 个；Delphi 侧库搜索路径经注册表核对只有 IDE 自带目录。结论：两轮改名后全量编译均未借用 `src/`+`dep/` 之外的任何单元。
+- 改名后另做了一次静态悬空引用复查，发现并剔除了 2 个引用闭包外 `<core-lib>\Learn` 库的单元（`GW.DrawEngine.Chart.Learn.pas`、`GW.DrawEngine.Chart.ScriptBoard.pas`，见 §14）；二者不被任何其它单元或 demo 引用，445 台 demo 的编译从未编译到它们，删除后不影响上述编译结果。
+- 验证环境：Windows 11 x64 / 16 核 32GB；Delphi 37.0（`<ProgramFiles>\Embarcadero\Studio\37.0`）、Lazarus 4.8 + FPC 3.2.2（`<Lazarus>`）。Linux / macOS 未验证（FPC 后端与 `GW.MiniAudio.Backend.*` 含 ALSA/CoreAudio 代码，但本次未实测）。
 - `demos/` 里不含任何 `.exe` / `.ppu` / `.o` / `.dcu` 构建产物（`.gitignore` 已排除 `Temp/`、`Binary/`）。
 
 ## 10. 命名空间与迁移说明（`Z.*` → `GW.*`）
 
-- **改名范围**：`src/` 中 524 个 `Z.*` 文件（442 `.pas` + 82 `.inc`）→ `GW.*`，由 `PRP.exe -M:zGameWare_Model.OX2` 完成（日志 524 个文件改名，`rewrite uses` / `rewrite include` 记录完整，结束时 `src` 中无 `Z.*` 残留）。改名后又做了静态悬空引用复查，剔除了 2 个引用了闭包外 `X:\Learn` 库的单元（`GW.DrawEngine.Chart.Learn.pas`、`GW.DrawEngine.Chart.ScriptBoard.pas`，详见 §14），故当前树 `src/` 为 522 个 `GW.*` 文件。`dep/` 的 47 个 `Z.*` 基础单元（`Z.Core`、`Z.UnicodeMixedLib`、`Z.ZDB2`、`Z.MD5`、`Z.Cipher` …）**有意保留原名**：它们是整个 Z 系共享的底座闭包，改名会破坏与 Z 系其它仓库的同源关系。
+- **改名范围**：`src/` 中 524 个 `Z.*` 文件（442 `.pas` + 82 `.inc`）→ `GW.*`，由 `PRP.exe -M:zGameWare_Model.OX2` 完成（日志 524 个文件改名，`rewrite uses` / `rewrite include` 记录完整，结束时 `src` 中无 `Z.*` 残留）。改名后又做了静态悬空引用复查，剔除了 2 个引用了闭包外 `<core-lib>\Learn` 库的单元（`GW.DrawEngine.Chart.Learn.pas`、`GW.DrawEngine.Chart.ScriptBoard.pas`，详见 §14），故当前树 `src/` 为 522 个 `GW.*` 文件。`dep/` 的 47 个 `Z.*` 基础单元（`Z.Core`、`Z.UnicodeMixedLib`、`Z.ZDB2`、`Z.MD5`、`Z.Cipher` …）**有意保留原名**：它们是整个 Z 系共享的底座闭包，改名会破坏与 Z 系其它仓库的同源关系。
 - **引用方式**：`uses GW.DrawEngine, GW.MemoryRaster, GW.MP3;`；`dep` 单元仍按 `uses Z.Core, Z.PascalStrings;` 引用。单元名大小写不敏感，与文件名一致。
 - **旧代码迁移**：把 `Z.DrawEngine` → `GW.DrawEngine`、`Z.MemoryRaster` → `GW.MemoryRaster`、`Z.h264.*` → `GW.h264.*`、`Z.h265.*` → `GW.h265.*`、`Z.MP3.*` → `GW.MP3.*`、`Z.AAC.*` → `GW.AAC.*`、`Z.FLAC.*` → `GW.FLAC.*`、`Z.Opus.*` → `GW.Opus.*`、`Z.MiniAudio.*` → `GW.MiniAudio.*`、`Z.Sound.*` → `GW.Sound.*`、`Z.Nav.*` → `GW.Nav.*`、`Z.RULE.*` → `GW.RULE.*`、`Z.Agg.*` → `GW.Agg.*`、`Z.JLS.*` → `GW.JLS.*` 即可（完整映射表见 `source-data/pascal-unit-rewriter/job.json`）。
 - **保留原名的 dep 单元**：`Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.UnicodeMixedLib`、`Z.Status`、`Z.Json`、`Z.ZDB2`、`Z.ZDB`、`Z.MemoryStream`、`Z.Geometry2D/3D/Low/Rotation`、`Z.Cadencer`、`Z.Expression`、`Z.Parsing`、`Z.OpCode`、`Z.Number`、`Z.Cipher`、`Z.Compress`、`Z.LZ4_Pas`、`Z.Snappy_Pas`、`Z.MD5`、`Z.AES`、`Z.Int128`、`Z.MediaCenter`、`Z.IOThread`、`Z.Notify`、`Z.ListEngine`、`Z.TextDataEngine`、`Z.MovementEngine`、`Z.BulletMovementEngine`、`Z.DFE`、`Z.FragmentBuffer`、`Z.Instance.Tool`、`Z.HashList.Templet`、`Z.Line2D.Templet`、`Z.FPC.GenericList`、`Z.Status.Exception_Helper`、`Z.UReplace`、`Z.ZDB2.FileEncoder`、`Z.ZDB2.Thread.Queue`、`Z.ZDB.*_LIB`、`Z.Delphi.JsonDataObjects` 等。
@@ -310,8 +310,8 @@ zGameWare 是 Z 系生态在**游戏与多媒体引擎**方向的集成仓库。
 - **BASS**：`GW.Sound.Bass.*` 需要 `bass*.dll`/`libbass.*` 在运行路径中，且受 un4seen 专有许可约束；不想用时改用 `GW.Sound.MiniAudio`。
 - **H.265**：仅帧内 IRAP 子集（8-bit 4:2:0），非完整 HEVC 编码器。
 - **未纳入的 demo / 单元**：ZDB2 业务 DataSet 演示 42 台、Learn 机器学习实验台 12 台、Delphi 版 MP3_Demo 6 台（原因见 §8）；`src/ZDrawEngineLCLOpenGL.pas` 包注册桩无引用已剔除；`demos/` 下 `*/media/*.png`（25 个）是 UI demo 的运行期素材，不是截图。
-- **改名后剔除的 2 个悬空单元**：`GW.DrawEngine.Chart.Learn.pas`（uses `Z.Learn`、`Z.Learn.KDTree`、`Z.Learn.KM`、`Z.Learn.Survival`、`Z.Learn.Type_LIB`、`Z.Industry.Common`、`Z.Industry.SPC`，即闭包外 `X:\Learn` 库）与 `GW.DrawEngine.Chart.ScriptBoard.pas`（uses Chart.Learn）。这两个单元不被任何其它 `src` 单元或 demo 引用，445 台 demo 的两次全量编译从未编译到它们；为避免用户直接 uses 时缺少 `Z.Learn` 单元，已从发布树删除（`source-data/pascal-unit-rewriter/job.json` 中仍保留它们的两条映射，属改名历史）。
-- **截图**：从 S:/Q: 两盘 suite 的 `Binary/` 目录共两千余张 demo 运行输出中，精选了 **91 张**代表性截图（q50 JPG，源 PNG 合计 20,518,964 B → JPG 合计 7,069,145 B）展示于文末；其余输出未随仓库分发。
+- **改名后剔除的 2 个悬空单元**：`GW.DrawEngine.Chart.Learn.pas`（uses `Z.Learn`、`Z.Learn.KDTree`、`Z.Learn.KM`、`Z.Learn.Survival`、`Z.Learn.Type_LIB`、`Z.Industry.Common`、`Z.Industry.SPC`，即闭包外 `<core-lib>\Learn` 库）与 `GW.DrawEngine.Chart.ScriptBoard.pas`（uses Chart.Learn）。这两个单元不被任何其它 `src` 单元或 demo 引用，445 台 demo 的两次全量编译从未编译到它们；为避免用户直接 uses 时缺少 `Z.Learn` 单元，已从发布树删除（`source-data/pascal-unit-rewriter/job.json` 中仍保留它们的两条映射，属改名历史）。
+- **截图**：从 `<demos>`/Q: 两盘 suite 的 `Binary/` 目录共两千余张 demo 运行输出中，精选了 **91 张**代表性截图（q50 JPG，源 PNG 合计 20,518,964 B → JPG 合计 7,069,145 B）展示于文末；其余输出未随仓库分发。
 - **内置字体**：见 §11 残余边界。
 
 ## 15. 作者
@@ -326,7 +326,7 @@ zGameWare 是 Z 系生态在**游戏与多媒体引擎**方向的集成仓库。
 
 ## 截图图库（91 张，Delphi / Lazarus 实拍）
 
-> 以下全部图片来自本仓库 demo 在 Windows 上实际运行的输出（原始 PNG 由 `X:\Z-KB\_tools\png2jpg` 的 MemoryRaster 版转换器转为 q50 JPG），按「Delphi 渲染 → Lazarus 渲染 → Chart → CVTool → Nav → 视频编解码 → 音频」顺序排列；每张图上方一行说明它来自哪个 demo、做什么用。
+> 以下全部图片来自本仓库 demo 在 Windows 上实际运行的输出（原始 PNG 由 `<docs-kb>\_tools\png2jpg` 的 MemoryRaster 版转换器转为 q50 JPG），按「Delphi 渲染 → Lazarus 渲染 → Chart → CVTool → Nav → 视频编解码 → 音频」顺序排列；每张图上方一行说明它来自哪个 demo、做什么用。
 
 ### 渲染引擎与 UI 体系（Render_Demo） — Delphi 实拍（19 张）
 

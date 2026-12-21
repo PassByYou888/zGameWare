@@ -6,7 +6,7 @@
 
 - **渲染引擎（`GW.DrawEngine.*`）**：纯 CPU 光栅化的 2D/3D 即时绘制管线，画面通过 FMX（Delphi `GW.DrawEngine.FMX` / `SlowFMX` / `ControlBoxForFMX`）、VCL（`GW.DrawEngine.VCL`）或 Lazarus 的 OpenGL 窗口（`GW.DrawEngine.LCL.OpenGL` + `LCL.Control` / `LCL.Image`）呈现；无 GPU 着色器依赖。
 - **UI 体系（`GW.DrawEngine.UI.*`）**：Core / Window / Widgets / App / Anim / Combo / Image / List / Popup / Text / Theme / Types。母体 LCL 包注册桩 `ZDrawEngineLCLOpenGL.pas` 无任何 demo 或代码引用，未纳入发布树。
-- **Chart**：`GW.DrawEngine.Chart.*` 共 31 个文件，覆盖折线、面积、柱/箱/蜡烛、饼、散点、直方图、热力、层次、ROC、误差棒、复合图、3D 实体/景深/曲面、3D 投影等。原树中的 `Chart.Learn`（及依赖它的 `Chart.ScriptBoard`）引用了闭包外的 `X:\Learn` / `Z.Industry` 单元（`Z.Learn`、`Z.Learn.KDTree`、`Z.Learn.KM`、`Z.Learn.Survival`、`Z.Industry.Common`、`Z.Industry.SPC`），且不被任何其它单元或 demo 引用，改名后已从发布树**剔除**，因此现树不含这两个单元。
+- **Chart**：`GW.DrawEngine.Chart.*` 共 31 个文件，覆盖折线、面积、柱/箱/蜡烛、饼、散点、直方图、热力、层次、ROC、误差棒、复合图、3D 实体/景深/曲面、3D 投影等。原树中的 `Chart.Learn`（及依赖它的 `Chart.ScriptBoard`）引用了闭包外的 `<core-lib>\Learn` / `Z.Industry` 单元（`Z.Learn`、`Z.Learn.KDTree`、`Z.Learn.KM`、`Z.Learn.Survival`、`Z.Industry.Common`、`Z.Industry.SPC`），且不被任何其它单元或 demo 引用，改名后已从发布树**剔除**，因此现树不含这两个单元。
 - **ScriptChart**：`GW.DrawEngine.ScriptChart.*` 共 13 个文件，把脚本声明的图表与流程图解析、布局、绘制。
 
 ## 光栅库与 CVTool
@@ -25,7 +25,7 @@
 - **`GW.MP3.*` / `GW.AAC.*` / `GW.FLAC.*` / `GW.Opus.*`**：四个纯 Pascal 编解码器（Opus 为 libopus 1.5.2 的 Pascal 移植，CELT + Ogg 封装）。只做编译验证。
 - **`GW.MiniAudio.*`**：miniaudio 0.11.26 的 Pascal 重写，36 个文件；含 Windows（WASAPI/DSound/WinMM）、ALSA、PulseAudio、CoreAudio 等后端代码，但**只在 Windows x64 上编译验证**，其它平台后端未实测。
 - **`GW.Sound.*`**：统一门面，`GW.Sound.MiniAudio` 纯 Pascal；`GW.Sound.Bass.*` 需要 un4seen 的 `bass64.dll` / `bass32.dll`（或 `libbass.*`），受其专有许可约束，可删。
-- **MP3_Demo 的 Delphi 端 6 台未纳入**：S 盘源引用未定义的探测符号，基线编译不过；Lazarus 端 6 台正常纳入并编译通过。
+- **MP3_Demo 的 Delphi 端 6 台未纳入**：Delphi Demo 目录源引用未定义的探测符号，基线编译不过；Lazarus 端 6 台正常纳入并编译通过。
 
 ## 寻路与规则引擎
 

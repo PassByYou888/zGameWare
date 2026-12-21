@@ -17,7 +17,7 @@ demo 目录名即 `_编号_短名`，编号保留母体 suite 的原始编号（
 
 | suite（母体来源） | Delphi | Lazarus | 编号段 | 内容 |
 | --- | --- | --- | --- | --- |
-| Render_Demo（`S:\`、`Q:\`） | 101 | 112 | `_217`–`_325` | 渲染引擎全景：图元语言、排版、矢量路径、纹理、相机、粒子、分形、光照、3D、场景节点、运动估计、图像处理、Chart 交叉实验、UI 窗口/控件实验台（`_323`、`_324`）等 |
+| Render_Demo（`<demos>`、`<demos>`） | 101 | 112 | `_217`–`_325` | 渲染引擎全景：图元语言、排版、矢量路径、纹理、相机、粒子、分形、光照、3D、场景节点、运动估计、图像处理、Chart 交叉实验、UI 窗口/控件实验台（`_323`、`_324`）等 |
 | ZDB2_Demo 工具台（并入 Render 编号段） | 2 | 2 | `_1260`、`_1261` | `_1260_Fabric_Inspect_Demo`、`_1261_Doc_Import_Reconcile`（排障/文档导入核对工具台） |
 | CVTool_Demo | 78 | 78 | `_601`–`_678` | CV 工具箱实验台：阈值、滤波、边缘、形态学、连通域、几何、角点、SIFT/SURF、Hough、模板匹配、光流、相机模型、二维码/条码等 |
 | Chart_Demo | 17 | 18 | `_280`–`_297` | 图表引擎：总览、趋势、分布、分类器、金融蜡烛、仪表盘、主题、压力测试、分析台、3D 实体、景深 3D、2D/3D 特效、ScriptChart、相机实验台 |
@@ -55,9 +55,9 @@ lazbuild demos\lazarus\_217_PrimitiveLanguage\_217_PrimitiveLanguage.lpi
 
 | 被剔除 | 台数 | 原因 |
 | --- | --- | --- |
-| ZDB2 业务 DataSet 套件（`_1250_ZDB2_Components_Demo`、`_1251_ZDB2_Scale_Probe`、`_1252_ZDB2_Crash_Test`、`_1262`–`_1288` 等） | 21 × 2 端 = 42 | 依赖 `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI` 业务框架（`X:\ObjectData\ZDB2`），不在引擎闭包 |
-| Learn 机器学习实验台（`_268_SpatialClusterLab`、`_269_SvmLab`、`_272_TspRouteLab`、`_273_PageRankLab`、`_274_DecisionTreeLab`、`_275_KMeansPaletteLab`） | 6 × 2 端 = 12 | 依赖 `X:\Learn` 库（188 文件 / 15 MB），不在引擎闭包 |
-| Delphi 版 MP3_Demo（`_990`–`_995`，S 盘源） | 6 | 源码引用未定义的探测符号，基线即编译不过；Lazarus 版 6 台正常保留 |
+| ZDB2 业务 DataSet 套件（`_1250_ZDB2_Components_Demo`、`_1251_ZDB2_Scale_Probe`、`_1252_ZDB2_Crash_Test`、`_1262`–`_1288` 等） | 21 × 2 端 = 42 | 依赖 `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI` 业务框架（`<core-lib>\ObjectData\ZDB2`），不在引擎闭包 |
+| Learn 机器学习实验台（`_268_SpatialClusterLab`、`_269_SvmLab`、`_272_TspRouteLab`、`_273_PageRankLab`、`_274_DecisionTreeLab`、`_275_KMeansPaletteLab`） | 6 × 2 端 = 12 | 依赖 `<core-lib>\Learn` 库（188 文件 / 15 MB），不在引擎闭包 |
+| Delphi 版 MP3_Demo（`_990`–`_995`，Delphi Demo 目录源） | 6 | 源码引用未定义的探测符号，基线即编译不过；Lazarus 版 6 台正常保留 |
 
 ## screenshots 与 media 的区分
 

@@ -200,7 +200,7 @@
 1. **内置默认位图字体资源**
    - 文件：`src/MemoryRaster_DefaultFont.RES`、`src/MemoryRaster_LargeFont.RES`、
      `src/GW.MemoryRaster.Font.Data.inc`（及 `GW.MemoryRaster.Font.inc` 的字体渲染数据路径）。
-   - 现状：由母体 `X:\zAI\FontBuild` 生成/整理，仓库内未记录原始字体名称与许可。
+   - 现状：由母体 `<core-lib>\zAI\FontBuild` 生成/整理，仓库内未记录原始字体名称与许可。
      商业发布前应补充原字体许可证明，或改用许可明确的开源字体重新生成替换。
 2. **Serpent / MARS / Twofish 等候选密码算法的参考实现提示**
    - `dep/Z.Cipher.imp_TSerpent.inc` 注释写明 S-box/数据路径取自 Anderson、Biham、Knudsen 的

@@ -11,7 +11,7 @@
 | 外部依赖 | 无（BASS 是可选的专有后端，删除 `src/bass*.dll`、`libbass.*` 不影响编译，除 `GW.Sound.Bass*` 外无代码依赖它） |
 | 内存/磁盘 | 建议 ≥ 16 GB 内存、≥ 15 GB 空闲磁盘用于整树构建产物（每台 demo 的 `Temp/`、`Binary/` 合计约 40 GB 峰值） |
 
-整树构建需要 `pmmake.exe`（[Z-PasMake](https://github.com/PassByYou888/Z-PasMake)，编译自 `X:\pascal_make_tool`）。`demos/pmmake.pms` 是工程脚本，`pmmake demos\pmmake.pms` 可按它重新生成全部 `.dproj` / `.lpi`。
+整树构建需要 `pmmake.exe`（[Z-PasMake](https://github.com/PassByYou888/Z-PasMake)，编译自 `<core-lib>\pascal_make_tool`）。`demos/pmmake.pms` 是工程脚本，`pmmake demos\pmmake.pms` 可按它重新生成全部 `.dproj` / `.lpi`。
 
 ## 命令
 
@@ -34,22 +34,22 @@ lazbuild demos\lazarus\_217_PrimitiveLanguage\_217_PrimitiveLanguage.lpi
 | 轮次 | 树 | 编译器 | 结果 |
 | --- | --- | --- | --- |
 | 基线 1 | CodeBuilder 导出原树（`Z.*`） | Delphi 37.0，`--jobs=8` | 236 台 → 201 ok / 35 fail；按失败清单剔除 33 个超范围目录并修复 3 台后 **203/203 ok** |
-| 基线 2 | CodeBuilder 导出原树（`Z.*`），第一次 | Lazarus 4.8 + FPC 3.2.2，`--jobs=8`，本机存在 `C:\zlib` 符号链接 | 269 台全部 ok —— 但这是**假绿**：`C:\zlib\root` 指向母体单元副本，掩盖了缺单元 |
-| 基线 3 | 同上，移走 `C:\zlib` 并清空 Temp/Binary 后 | 同上 | 269 → 242 ok / 27 fail（ZDB2 21 + Learn 6）→ 剔除 27 台后 **242/242 ok**，证明 `src/`+`dep/` 自足；随后还原 `C:\zlib` |
-| 改名后 1（作废） | PRP 改名后的树（`GW.*`） | Delphi + Lazarus 并行 | D 盘被构建产物写满（free=0），Delphi 144/203、Lazarus 122/242，59 个写盘错误，**本轮作废**（日志 `delphi_prp`、`lazarus_prp`） |
+| 基线 2 | CodeBuilder 导出原树（`Z.*`），第一次 | Lazarus 4.8 + FPC 3.2.2，`--jobs=8`，本机存在 `<zlib>` 符号链接 | 269 台全部 ok —— 但这是**假绿**：`<zlib>\root` 指向母体单元副本，掩盖了缺单元 |
+| 基线 3 | 同上，移走 `<zlib>` 并清空 Temp/Binary 后 | 同上 | 269 → 242 ok / 27 fail（ZDB2 21 + Learn 6）→ 剔除 27 台后 **242/242 ok**，证明 `src/`+`dep/` 自足；随后还原 `<zlib>` |
+| 改名后 1（作废） | PRP 改名后的树（`GW.*`） | Delphi + Lazarus 并行 | 磁盘被构建产物写满（free=0），Delphi 144/203、Lazarus 122/242，59 个写盘错误，**本轮作废**（日志 `delphi_prp`、`lazarus_prp`） |
 | 改名后 2（有效） | 改名后干净树，独立构建目录 | Delphi 37.0，`--jobs=6` | **203/203 ok，failed=0，elapsed 782.7 s**（日志 `delphi_prp2`，2026-12-21） |
 | 改名后 3（有效） | 同上 | lazbuild 4.8 + FPC 3.2.2，`--jobs=8` | **242/242 ok，failed=0，elapsed 1111.8 s**（日志 `lazarus_prp2`） |
-| 自足性扫描 | 改名后两次编译产物 | — | 共扫描 132,847 个 `.ppu/.dcu/.o`，引用 `C:\zlib` 路径的 **0** 个；Delphi 库搜索路径经注册表核对仅 IDE 自带目录 |
+| 自足性扫描 | 改名后两次编译产物 | — | 共扫描 132,847 个 `.ppu/.dcu/.o`，引用 `<zlib>` 路径的 **0** 个；Delphi 库搜索路径经注册表核对仅 IDE 自带目录 |
 
 > 说明：以上均为**编译**验证。没有逐台运行 demo；也没有在 Linux/macOS 上实测。
 >
-> 改名后静态悬空引用复查另发现 2 个引用闭包外 `X:\Learn` 库的单元（`GW.DrawEngine.Chart.Learn.pas`、`GW.DrawEngine.Chart.ScriptBoard.pas`），已从发布树剔除；二者不被任何 demo 或其它单元引用，从未参与上述编译。
+> 改名后静态悬空引用复查另发现 2 个引用闭包外 `<core-lib>\Learn` 库的单元（`GW.DrawEngine.Chart.Learn.pas`、`GW.DrawEngine.Chart.ScriptBoard.pas`），已从发布树剔除；二者不被任何 demo 或其它单元引用，从未参与上述编译。
 
 ## 被剔除的超范围 demo（60 台）
 
-- ZDB2 业务 DataSet 套件：21 台 × 2 端，依赖 `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI` 业务框架（`X:\ObjectData\ZDB2`），不在引擎闭包。
-- Learn 机器学习实验台：6 台 × 2 端（`_268_SpatialClusterLab`、`_269_SvmLab`、`_272_TspRouteLab`、`_273_PageRankLab`、`_274_DecisionTreeLab`、`_275_KMeansPaletteLab`），依赖 `X:\Learn`（188 个文件 / 15 MB），不在引擎闭包。
-- Delphi 版 MP3_Demo：6 台（`_990–_995`，S 盘源），源码引用未定义的探测符号，基线编译不过；Lazarus 版 6 台正常保留。
+- ZDB2 业务 DataSet 套件：21 台 × 2 端，依赖 `Z.ZDB2.DataSet.*` / `Z.ZDB2.Tool.CLI` 业务框架（`<core-lib>\ObjectData\ZDB2`），不在引擎闭包。
+- Learn 机器学习实验台：6 台 × 2 端（`_268_SpatialClusterLab`、`_269_SvmLab`、`_272_TspRouteLab`、`_273_PageRankLab`、`_274_DecisionTreeLab`、`_275_KMeansPaletteLab`），依赖 `<core-lib>\Learn`（188 个文件 / 15 MB），不在引擎闭包。
+- Delphi 版 MP3_Demo：6 台（`_990–_995`，Delphi Demo 目录源），源码引用未定义的探测符号，基线编译不过；Lazarus 版 6 台正常保留。
 
 被剔除的 demo 目录已从仓库移除，`demos/pmmake.pms` 与 `.lpi/.dproj` 不含它们。
 
