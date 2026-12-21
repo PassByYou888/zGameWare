@@ -9,7 +9,7 @@
 | FPC / Lazarus | FPC 3.2.2 + Lazarus 4.8（`lazbuild`）；打开 `demos/lazarus/*/*.lpi` 或命令行构建 |
 | 单元搜索路径 | 只需 `src/` 与 `dep/`（工程文件里已写成相对路径 `..\..\..\src;..\..\..\dep;..\Common`） |
 | 外部依赖 | 无（BASS 是可选的专有后端，删除 `src/bass*.dll`、`libbass.*` 不影响编译，除 `GW.Sound.Bass*` 外无代码依赖它） |
-| 内存/磁盘 | 建议 ≥ 16 GB 内存、≥ 15 GB 空闲磁盘用于整树构建产物（每台 demo 的 `Temp/`、`Binary/` 合计约 40 GB 峰值） |
+| 内存/磁盘 | 建议 ≥ 16 GB 级内存、≥ 15 GB 空闲磁盘用于整树构建产物（每台 demo 的 `Temp/`、`Binary/` 合计约 40 GB 峰值） |
 
 整树构建需要 `pmmake.exe`（[Z-PasMake](https://github.com/PassByYou888/Z-PasMake)，编译自 `<core-lib>\pascal_make_tool`）。`demos/pmmake.pms` 是工程脚本，`pmmake demos\pmmake.pms` 可按它重新生成全部 `.dproj` / `.lpi`。
 
