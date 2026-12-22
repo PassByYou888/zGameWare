@@ -704,3 +704,25 @@ zGameWare is the **game & multimedia engine** end of the Z ecosystem. The other 
 91. Opus Studio: CELT encode/decode and Ogg container demo
 
    ![lazarus_opus_990_Studio](demos/screenshots/lazarus_opus_990_Studio.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Game World & Runtime (S19)
+- Rendering & Graphics (S09)
+- Audio Codec & Speech (S16)
+- H.264 Video Codec (S13)
+- H.265 / HEVC Video Codec (S14)
+- Rule & Expert Systems (S12)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 727,727
+- Physical lines: 915,268
+- Code files: 1,750
+- Language breakdown: Pascal 724,097 (99.5%); ASM 3,458 (0.5%); Shell/Bat/PS 172 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
