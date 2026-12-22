@@ -33,6 +33,8 @@ zGameWare 是把母体 Z 系库中与「游戏 / 图形 / 多媒体」相关的�
 - 想要**做一款有规则的游戏**：`GW.RULE.*`（World / Battle / Bio / BioAction / BioDM / CampRelation / Props 体系 / Spell 体系 / TileTerrain）。
 - 想要**存数据**：`dep/Z.ZDB2.*`、`Z.ZDB.*`、`Z.Json`、`Z.Delphi.JsonDataObjects` 等 Z 底座。
 
+---
+
 ## 2. 模块矩阵
 
 **AGG 矢量光栅化**：单元前缀：`GW.Agg.*`；文件数（pas+inc）：158（134+24）；你能拿它做什么：抗锯齿矢量图形、路径布尔、渐变、图像滤镜、Affine 变换。
@@ -69,6 +71,8 @@ zGameWare 是把母体 Z 系库中与「游戏 / 图形 / 多媒体」相关的�
 
 `src/` 里另有 31 个非 Pascal 资产：H.264/H.265/MP3 的 Win64 COFF `.obj` 与 `.s/.asm` 汇编源码、`build_obj.ps1/.sh`、BASS 的 `bass32.dll`、`bass64.dll`、`libbass.a/.so/.dylib`，以及两个位图字体 `.RES`。
 
+---
+
 ## 3. 上游来源与整理工作量
 
 zGameWare 的源码来自作者（老张 / PassByYou888）长期维护的 Z 系母体库（`<core-lib>` 盘，本机 `<core-lib>`）。本仓库不是简单拷贝，而是一条可复现的八阶段流水线走出来的：
@@ -84,12 +88,16 @@ zGameWare 的源码来自作者（老张 / PassByYou888）长期维护的 Z 系�
 
 **规模感**：`src/` 303,902 行 + `dep/` 148,910 行 + `demos/` 代码 360,817 行 ≈ 81.4 万行 Object Pascal，全部由 Pascal 编写，不依赖任何 C/C++ 运行时或外部 DLL（BASS 为可选后端，可去掉）。
 
+---
+
 ## 4. 拿来就能用：应用级统一出口
 
 - **一套源码、两个编译器**：同一份 `GW.*` 源码同时被 Delphi 37（FMX/VCL 接口）和 FPC 3.2.2 / Lazarus 4.8（LCL + OpenGL 接口）编译通过，所有 demo 都有 Delphi 与 Lazarus 两个版本（或同一套 demo 的双工程）。
 - **源码自足**：`src/` + `dep/` 就是全部依赖。没有 NuGet / vcpkg / apt 式的外部包，也没有隐藏的 `<zlib>` 副本；把这两个目录加进编译器的搜索路径即可。
 - **上层直接可用的门面**：`GW.DrawEngine`（+`GW.DrawEngine.UI.Window/Widgets/App`）能直接搭出一个带窗口、列表、按钮、图表、图像显示的程序；`GW.Sound` 用一行切换 MiniAudio / BASS；`GW.Nav` 与 `GW.RULE` 直接给出寻路、队形与规则数据模型。
 - **445 台演示工程就是 445 份可运行示例**：从 217 号「图元语言」到 325 号「3D 场景舞台」覆盖渲染引擎每个特性；601–678 号覆盖 CV 工具链；280–297 号覆盖图表；401–406 号覆盖寻路；990+ 号覆盖音频与视频编解码。
+
+---
 
 ## 5. 仓库结构
 
@@ -119,6 +127,8 @@ zGameWare 的源码来自作者（老张 / PassByYou888）长期维护的 Z 系�
 - `zGameWare/THIRD_PARTY_NOTICES.md` — 第三方来源、版权、许可与残余风险
 - `zGameWare/llms.txt` — 面向大语言模型的项目摘要
 - `zGameWare/.gitignore / .scb_manifest`
+
+---
 
 ## 6. 快速开始
 
@@ -151,6 +161,8 @@ uses
 - 搜索路径只需 `src`、`dep` 两个目录（使用 `GW.DrawEngine.UI.*` / Chart 的 Form 时再加 `GW.DrawEngine.UI.Window` 等自身 uses 即可自动带上）。
 - `{$I ..\dep\Z.Define.inc}` 由每个单元自行引用，无需手工配置。
 - 重新生成工程文件：`pmmake demos\pmmake.pms`（规则见 `demos/pmmake.pms`）。
+
+---
 
 ## 7. 单元地图（按任务找单元）
 
@@ -192,6 +204,8 @@ uses
 
 **底座**：从这里开始：`dep/`：`Z.Core.pas`、`Z.PascalStrings.pas`、`Z.UnicodeMixedLib.pas`、`Z.Status.pas`、`Z.Json.pas`、`Z.ZDB2.pas`、`Z.ZDB.pas`、`Z.Geometry2D/3D/Low/Rotation`、`Z.Cadencer.pas`、`Z.Cipher.pas`、`Z.MD5.pas`、`Z.AES.pas`、`Z.Int128.pas` …。
 
+---
+
 ## 8. Demo 清单（445 台）
 
 **Render_Demo（`<demos>`\、`<demos>`）**：Delphi：101；Lazarus：112；渲染引擎全景：217–325 号，图元语言 / 排版 / 矢量路径 / 渲染纹理 / 相机 / 粒子 / 分形 / 光照 / 3D / 场景节点 / 运动估计 / 图像处理 / Chart 交叉实验 / UI 窗口与控件实验台（323、324）等；1260/1261 号（Fabric_Inspect_Demo、Doc_Import_Reconcile）位于原 ZDB2_Demo 目录，属 12xx 系列工具台。
@@ -224,6 +238,8 @@ uses
 - **Learn 机器学习实验台 6 台 × 2 端**（`_268_SpatialClusterLab`、`_269_SvmLab`、`_272_TspRouteLab`、`_273_PageRankLab`、`_274_DecisionTreeLab`、`_275_KMeansPaletteLab`）——依赖 `<core-lib>\Learn` 的 188 个文件 / 15MB ML 库，不在引擎闭包内。
 - **Delphi 版 MP3_Demo 6 台**（`_990_MP3_HelloWorld` … `_995_MP3_BitrateCurve`，Delphi Demo 目录源）——源码引用未定义的探测符号，基线即编译不过；Lazarus 版 6 台正常保留。
 
+---
+
 ## 9. 构建验证记录（两次全量编译）
 
 **基线（CodeBuilder 导出原树 `Z.*`）**：编译器：Delphi 37.0（Win64，msbuild 17.14，`pmmake --build-tree --jobs=8`）；结果：首次 201 ok / 35 fail → 清理超范围 demo + 修复 3 台后 **203/203 通过**；母体修复：`Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt`。
@@ -242,6 +258,8 @@ uses
 - 验证环境：Windows 11 x64 / 16 核 32GB；Delphi 37.0（`<ProgramFiles>\Embarcadero\Studio\37.0`）、Lazarus 4.8 + FPC 3.2.2（`<Lazarus>`）。Linux / macOS 未验证（FPC 后端与 `GW.MiniAudio.Backend.*` 含 ALSA/CoreAudio 代码，但本次未实测）。
 - `demos/` 里不含任何 `.exe` / `.ppu` / `.o` / `.dcu` 构建产物（`.gitignore` 已排除 `Temp/`、`Binary/`）。
 
+---
+
 ## 10. 命名空间与迁移说明（`Z.*` → `GW.*`）
 
 - **改名范围**：`src/` 中 524 个 `Z.*` 文件（442 `.pas` + 82 `.inc`）→ `GW.*`，由 `PRP.exe -M:zGameWare_Model.OX2` 完成（日志 524 个文件改名，`rewrite uses` / `rewrite include` 记录完整，结束时 `src` 中无 `Z.*` 残留）。改名后又做了静态悬空引用复查，剔除了 2 个引用了闭包外 `<core-lib>\Learn` 库的单元（`GW.DrawEngine.Chart.Learn.pas`、`GW.DrawEngine.Chart.ScriptBoard.pas`，详见 §14），故当前树 `src/` 为 522 个 `GW.*` 文件。`dep/` 的 47 个 `Z.*` 基础单元（`Z.Core`、`Z.UnicodeMixedLib`、`Z.ZDB2`、`Z.MD5`、`Z.Cipher` …）**有意保留原名**：它们是整个 Z 系共享的底座闭包，改名会破坏与 Z 系其它仓库的同源关系。
@@ -249,6 +267,8 @@ uses
 - **旧代码迁移**：把 `Z.DrawEngine` → `GW.DrawEngine`、`Z.MemoryRaster` → `GW.MemoryRaster`、`Z.h264.*` → `GW.h264.*`、`Z.h265.*` → `GW.h265.*`、`Z.MP3.*` → `GW.MP3.*`、`Z.AAC.*` → `GW.AAC.*`、`Z.FLAC.*` → `GW.FLAC.*`、`Z.Opus.*` → `GW.Opus.*`、`Z.MiniAudio.*` → `GW.MiniAudio.*`、`Z.Sound.*` → `GW.Sound.*`、`Z.Nav.*` → `GW.Nav.*`、`Z.RULE.*` → `GW.RULE.*`、`Z.Agg.*` → `GW.Agg.*`、`Z.JLS.*` → `GW.JLS.*` 即可（完整映射表见 `source-data/pascal-unit-rewriter/job.json`）。
 - **保留原名的 dep 单元**：`Z.Core`、`Z.PascalStrings`、`Z.UPascalStrings`、`Z.UnicodeMixedLib`、`Z.Status`、`Z.Json`、`Z.ZDB2`、`Z.ZDB`、`Z.MemoryStream`、`Z.Geometry2D/3D/Low/Rotation`、`Z.Cadencer`、`Z.Expression`、`Z.Parsing`、`Z.OpCode`、`Z.Number`、`Z.Cipher`、`Z.Compress`、`Z.LZ4_Pas`、`Z.Snappy_Pas`、`Z.MD5`、`Z.AES`、`Z.Int128`、`Z.MediaCenter`、`Z.IOThread`、`Z.Notify`、`Z.ListEngine`、`Z.TextDataEngine`、`Z.MovementEngine`、`Z.BulletMovementEngine`、`Z.DFE`、`Z.FragmentBuffer`、`Z.Instance.Tool`、`Z.HashList.Templet`、`Z.Line2D.Templet`、`Z.FPC.GenericList`、`Z.Status.Exception_Helper`、`Z.UReplace`、`Z.ZDB2.FileEncoder`、`Z.ZDB2.Thread.Queue`、`Z.ZDB.*_LIB`、`Z.Delphi.JsonDataObjects` 等。
 - **代码语义**：除统一改名与上述 1 处 `PtrUInt→NativeUInt` 外，PRP 不改变任何逻辑；demo 中引用旧单元名的界面文案与注释也已同步改为 `GW.*`。
+
+---
 
 ## 11. 授权与法律风险自评清单（使用前必读）
 
@@ -282,12 +302,28 @@ uses
 3. 你要**分发 H.264/H.265/AAC/MP3 编解码**吗？→ 另行评估相应专利池许可。
 4. 你删掉 BASS 二进制、替换内置字体、避开 Serpent 等存疑算法了吗？→ 如果做了，残余风险显著降低；没做，请保留上述披露并自行评估。
 
+---
+
 ## 12. 算法、著作权、专利与许可说明
 
 - **算法**：渲染引擎为作者自研的 2D/3D 即时绘制管线（无 GPU 着色器依赖，纯 CPU 光栅化 + FMX/LCL 位图呈现，可选 OpenGL 接口）；图表、UI、CV 工具箱、寻路（A*/流场/队形/转向）、规则引擎均为作者编写或按公开论文/规范实现。H.264、H.265、MP3、AAC、FLAC、Opus 为公开标准，本仓库为独立纯 Pascal 实现（其中 H.265 部分表与参考行为派生自 FFmpeg LGPL 代码，H.264 含 Fev GPL 代码，Opus 为 libopus 1.5.2 的 Pascal 移植）。
 - **著作权**：Copyright (C) 2026 老张 (PassByYou888) 及各自第三方版权人（见 `THIRD_PARTY_NOTICES.md`）。
 - **专利**：见 §11「编解码专利」；本仓库不提供任何专利授权或 FTO 分析。
 - **许可**：GPL-3.0-or-later（根 `LICENSE`，带项目归属头）+ 第三方许可全文（`LICENSES/`）。
+
+---
+
+## 14. 已知限制与未纳入项
+
+- **验证范围**：仅 Windows x64 编译验证（Delphi 37 + FPC 3.2.2/Lazarus 4.8），未逐台运行 demo，Linux/macOS 未实测；`GW.MiniAudio.Backend.ALSA/CoreAudio` 等跨平台后端代码已随源码提供但未验证。
+- **BASS**：`GW.Sound.Bass.*` 需要 `bass*.dll`/`libbass.*` 在运行路径中，且受 un4seen 专有许可约束；不想用时改用 `GW.Sound.MiniAudio`。
+- **H.265**：仅帧内 IRAP 子集（8-bit 4:2:0），非完整 HEVC 编码器。
+- **未纳入的 demo / 单元**：ZDB2 业务 DataSet 演示 42 台、Learn 机器学习实验台 12 台、Delphi 版 MP3_Demo 6 台（原因见 §8）；`src/ZDrawEngineLCLOpenGL.pas` 包注册桩无引用已剔除；`demos/` 下 `*/media/*.png`（25 个）是 UI demo 的运行期素材，不是截图。
+- **改名后剔除的 2 个悬空单元**：`GW.DrawEngine.Chart.Learn.pas`（uses `Z.Learn`、`Z.Learn.KDTree`、`Z.Learn.KM`、`Z.Learn.Survival`、`Z.Learn.Type_LIB`、`Z.Industry.Common`、`Z.Industry.SPC`，即闭包外 `<core-lib>\Learn` 库）与 `GW.DrawEngine.Chart.ScriptBoard.pas`（uses Chart.Learn）。这两个单元不被任何其它 `src` 单元或 demo 引用，445 台 demo 的两次全量编译从未编译到它们；为避免用户直接 uses 时缺少 `Z.Learn` 单元，已从发布树删除（`source-data/pascal-unit-rewriter/job.json` 中仍保留它们的两条映射，属改名历史）。
+- **截图**：从 `<demos>`/Q: 两盘 suite 的 `Binary/` 目录共两千余张 demo 运行输出中，精选了 **91 张**代表性截图（q50 JPG，源 PNG 合计 20,518,964 B → JPG 合计 7,069,145 B）展示于文末；其余输出未随仓库分发。
+- **内置字体**：见 §11 残余边界。
+
+---
 
 ## 13. 相关项目：Z 系技术体系
 
@@ -306,23 +342,43 @@ zGameWare 是 Z 系生态在**游戏与多媒体引擎**方向的集成仓库。
 
 **本仓库在体系中的位置**：zGameWare 是**游戏 / 图形 / 多媒体的应用级统一出口**。它把 [Z-H264](https://github.com/PassByYou888/Z-H264)（`GW.h264.*`）、[Z-H265](https://github.com/PassByYou888/Z-H265)（`GW.h265.*`）与 [Z-MP3](https://github.com/PassByYou888/Z-MP3)（`GW.MP3.*`）、[Z-AAC](https://github.com/PassByYou888/Z-AAC)（`GW.AAC.*`）、[Z-Flac](https://github.com/PassByYou888/Z-Flac)（`GW.FLAC.*`）、[Z-Opus](https://github.com/PassByYou888/Z-Opus)（`GW.Opus.*`）以及 [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal) 的引擎层（`GW.MiniAudio.*`）集结到 `src/`，再叠加自研的渲染引擎、UI、Chart、CVTool、寻路与游戏规则引擎，并通过 `GW.Sound` 统一发声；`dep/` 则保留整套 Z 底座。音视频方向如需容器/推流/播放器可配合 [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)；纯音频应用可配合 [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)。
 
-## 14. 已知限制与未纳入项
+---
 
-- **验证范围**：仅 Windows x64 编译验证（Delphi 37 + FPC 3.2.2/Lazarus 4.8），未逐台运行 demo，Linux/macOS 未实测；`GW.MiniAudio.Backend.ALSA/CoreAudio` 等跨平台后端代码已随源码提供但未验证。
-- **BASS**：`GW.Sound.Bass.*` 需要 `bass*.dll`/`libbass.*` 在运行路径中，且受 un4seen 专有许可约束；不想用时改用 `GW.Sound.MiniAudio`。
-- **H.265**：仅帧内 IRAP 子集（8-bit 4:2:0），非完整 HEVC 编码器。
-- **未纳入的 demo / 单元**：ZDB2 业务 DataSet 演示 42 台、Learn 机器学习实验台 12 台、Delphi 版 MP3_Demo 6 台（原因见 §8）；`src/ZDrawEngineLCLOpenGL.pas` 包注册桩无引用已剔除；`demos/` 下 `*/media/*.png`（25 个）是 UI demo 的运行期素材，不是截图。
-- **改名后剔除的 2 个悬空单元**：`GW.DrawEngine.Chart.Learn.pas`（uses `Z.Learn`、`Z.Learn.KDTree`、`Z.Learn.KM`、`Z.Learn.Survival`、`Z.Learn.Type_LIB`、`Z.Industry.Common`、`Z.Industry.SPC`，即闭包外 `<core-lib>\Learn` 库）与 `GW.DrawEngine.Chart.ScriptBoard.pas`（uses Chart.Learn）。这两个单元不被任何其它 `src` 单元或 demo 引用，445 台 demo 的两次全量编译从未编译到它们；为避免用户直接 uses 时缺少 `Z.Learn` 单元，已从发布树删除（`source-data/pascal-unit-rewriter/job.json` 中仍保留它们的两条映射，属改名历史）。
-- **截图**：从 `<demos>`/Q: 两盘 suite 的 `Binary/` 目录共两千余张 demo 运行输出中，精选了 **91 张**代表性截图（q50 JPG，源 PNG 合计 20,518,964 B → JPG 合计 7,069,145 B）展示于文末；其余输出未随仓库分发。
-- **内置字体**：见 §11 残余边界。
+## 技术体系构成
 
-## 15. 作者
+按项目源码文件归类：
 
-**老张（PassByYou888）** —— 纯 Pascal 的长期实践者，Z 系开源技术栈（Z-MediaKit、Z-H264、Z-H265、Z-MP3、Z-AAC、Z-Flac、Z-Opus、MiniAudioPortPascal、Z-PasMake、zGameWare）作者。
+- 游戏世界与运行时体系（S19）
+- 渲染与图形体系（S09）
+- 音频编解码与语音体系（S16）
+- H.264 视频编解码体系（S13）
+- H.265 / HEVC 视频编解码体系（S14）
+- 规则与专家系统体系（S12）
+- 基础库体系（S01）
 
-- GitHub: <https://github.com/PassByYou888>
-- 问题与建议：欢迎在 GitHub Issues 反馈；Pull Request 请保持 GPL-3.0-or-later 兼容。
-- 致谢：AGG / AggPasMod（Maxim Shemanarev、Milan Marusinec、Christian-W. Budde）、pascal_jls（zekiguven）、CharLS、IJG（Thomas G. Lane）、libwebp（Google）、FFmpeg、Fev H.264（David Pethes）、libopus（Xiph.Org 等）、miniaudio（mackron）、JsonDataObjects（Andreas Hausladen）、mbed TLS（ARM）、FastMD5（Peter Sawatzki / Ritlabs / Maxim Masiutin）。
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：727,727 行
+- 物理行：915,268 行
+- 代码文件：1,750 个
+- 语言构成：Pascal 724,097 行（99.5%）；ASM 3,458 行（0.5%）；Shell/Bat/PS 172 行（0.0%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 8,995,089 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 179,901,780 tokens、输出约 71,960,712 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥3,562（$502）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥7,664（$1,079）
+- GPT（GPT-6.2 Sol）：约 ¥7,664（$1,079）
 
 ---
 
@@ -724,36 +780,10 @@ zGameWare 是 Z 系生态在**游戏与多媒体引擎**方向的集成仓库。
 
 ---
 
-## 技术体系构成
+## 15. 作者
 
-按项目源码文件归类：
+**老张（PassByYou888）** —— 纯 Pascal 的长期实践者，Z 系开源技术栈（Z-MediaKit、Z-H264、Z-H265、Z-MP3、Z-AAC、Z-Flac、Z-Opus、MiniAudioPortPascal、Z-PasMake、zGameWare）作者。
 
-- 游戏世界与运行时体系（S19）
-- 渲染与图形体系（S09）
-- 音频编解码与语音体系（S16）
-- H.264 视频编解码体系（S13）
-- H.265 / HEVC 视频编解码体系（S14）
-- 规则与专家系统体系（S12）
-- 基础库体系（S01）
-
-## 代码量统计
-
-- 代码行（非空、非注释）：727,727 行
-- 物理行：915,268 行
-- 代码文件：1,750 个
-- 语言构成：Pascal 724,097 行（99.5%）；ASM 3,458 行（0.5%）；Shell/Bat/PS 172 行（0.0%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 8,995,089 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 179,901,780 tokens、输出约 71,960,712 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥3,562（$502）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥7,664（$1,079）
-- GPT（GPT-6.2 Sol）：约 ¥7,664（$1,079）
+- GitHub: <https://github.com/PassByYou888>
+- 问题与建议：欢迎在 GitHub Issues 反馈；Pull Request 请保持 GPL-3.0-or-later 兼容。
+- 致谢：AGG / AggPasMod（Maxim Shemanarev、Milan Marusinec、Christian-W. Budde）、pascal_jls（zekiguven）、CharLS、IJG（Thomas G. Lane）、libwebp（Google）、FFmpeg、Fev H.264（David Pethes）、libopus（Xiph.Org 等）、miniaudio（mackron）、JsonDataObjects（Andreas Hausladen）、mbed TLS（ARM）、FastMD5（Peter Sawatzki / Ritlabs / Maxim Masiutin）。

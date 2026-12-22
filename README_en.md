@@ -31,6 +31,8 @@ zGameWare extracts every game / graphics / multimedia capability from the author
 - **Run a game with rules**: `GW.RULE.*` (World / Battle / Bio / BioAction / BioDM / CampRelation / Props / Spell / TileTerrain).
 - **Store data**: `dep/Z.ZDB2.*`, `Z.ZDB.*`, `Z.Json`, `Z.Delphi.JsonDataObjects` and the rest of the Z foundation.
 
+---
+
 ## 2. Module matrix
 
 **AGG vector rasterizer**: Unit prefix: `GW.Agg.*`; Files (pas+inc): 158 (134+24); What you can build with it: Anti-aliased vector graphics, path boolean ops, gradients, filters, affine transforms.
@@ -67,6 +69,8 @@ zGameWare extracts every game / graphics / multimedia capability from the author
 
 `src/` also holds 31 non-Pascal assets: Win64 COFF `.obj` and `.s/.asm` sources for H.264/H.265/MP3, `build_obj.ps1/.sh`, BASS binaries (`bass32.dll`, `bass64.dll`, `libbass.a/.so/.dylib`) and two bitmap-font `.RES` files.
 
+---
+
 ## 3. Provenance and the pipeline
 
 zGameWare comes from the author's long-lived Z-family library (`<core-lib>`, i.e. `<core-lib>` on the author's machine). This repository is not a plain copy — it is the output of a reproducible eight-stage pipeline:
@@ -82,12 +86,16 @@ zGameWare comes from the author's long-lived Z-family library (`<core-lib>`, i.e
 
 **Scale**: `src/` 303,902 lines + `dep/` 148,910 lines + `demos/` 360,817 lines of code ≈ **814k lines of Object Pascal**, no C/C++ runtime or external DLLs required (BASS is an optional backend that can be dropped).
 
+---
+
 ## 4. Why it is directly usable
 
 - **One source, two compilers**: the same `GW.*` sources compile under Delphi 37 (FMX/VCL) and FPC 3.2.2 / Lazarus 4.8 (LCL + OpenGL); every demo has `.dproj` and `.lpi` projects committed (same-name demos ship in both ends).
 - **Self-contained**: `src/` + `dep/` is the whole dependency set — no package manager, no hidden `<zlib>` copy; add the two folders to the compiler search path and go.
 - **Application-level facades**: `GW.DrawEngine` (+ `UI.Window/Widgets/App`) assembles a windowed app with lists, buttons, charts and image views; `GW.Sound` switches MiniAudio / BASS; `GW.Nav` and `GW.RULE` give ready navigation and rule data models.
 - **445 runnable examples**: from _217 PrimitiveLanguage to _325 Scene3DStage covering every render-engine feature, _601–_678 covering the CV toolbox, _280–_297 charts, _401–_406 navigation, _990+ audio/video codecs.
+
+---
 
 ## 5. Repository layout
 
@@ -106,6 +114,8 @@ zGameWare comes from the author's long-lived Z-family library (`<core-lib>`, i.e
 - `zGameWare/THIRD_PARTY_NOTICES.md` — third-party origins, copyright, licenses and residual risks
 - `zGameWare/llms.txt` — LLM-oriented project summary
 - `zGameWare/.gitignore / .scb_manifest`
+
+---
 
 ## 6. Quick start
 
@@ -136,6 +146,8 @@ uses
 ```
 
 Add `src` and `dep` to the search path. Each unit includes `{$I ..\dep\Z.Define.inc}` itself. Regenerate project files with `pmmake demos\pmmake.pms`.
+
+---
 
 ## 7. Unit map (find a unit by task)
 
@@ -177,6 +189,8 @@ Add `src` and `dep` to the search path. Each unit includes `{$I ..\dep\Z.Define.
 
 **Foundation**: Start here: `dep/`: `Z.Core.pas`, `Z.PascalStrings.pas`, `Z.UnicodeMixedLib.pas`, `Z.Status.pas`, `Z.Json.pas`, `Z.ZDB2.pas`, `Z.ZDB.pas`, `Z.Geometry2D/3D/Low/Rotation`, `Z.Cadencer.pas`, `Z.Cipher.pas`, `Z.MD5.pas`, `Z.AES.pas`, `Z.Int128.pas` ….
 
+---
+
 ## 8. Demo inventory (445 projects)
 
 **Render_Demo (`<demos>`, `<demos>`)**: Delphi: 101; Lazarus: 112; Content: The render engine panorama: _217–_325 primitive language, typography, vector paths, raster textures, camera, particles, fractals, lighting, 3D, scene nodes, motion estimation, image processing, chart cross-experiments, UI window/widget labs (_323, _324); _1260 Fabric_Inspect_Demo and _1261 Doc_Import_Reconcile came from the ZDB2_Demo folder and are tool benches of the 12xx series.
@@ -209,6 +223,8 @@ Add `src` and `dep` to the search path. Each unit includes `{$I ..\dep\Z.Define.
 - **Learn ML labs: 6 × 2 ends** (`_268_SpatialClusterLab`, `_269_SvmLab`, `_272_TspRouteLab`, `_273_PageRankLab`, `_274_DecisionTreeLab`, `_275_KMeansPaletteLab`) — depend on the `<core-lib>\Learn` ML library (188 files / 15 MB), outside the engine closure.
 - **6 Delphi MP3_Demo projects** (`_990_MP3_HelloWorld` … `_995_MP3_BitrateCurve`, S: source) — the sources reference undefined probe symbols and do not compile at baseline; the 6 Lazarus versions build fine and are kept.
 
+---
+
 ## 9. Build verification record (two full compiles)
 
 **Baseline (CodeBuilder export, original `Z.*` names)**: Compiler: Delphi 37.0 (Win64, msbuild 17.14, `pmmake --build-tree --jobs=8`); Result: first 201 ok / 35 fail → prune out-of-scope demos + fix 3 → **203/203**; upstream fix: `Z.DrawEngine.UI.Window.pas` `PtrUInt`→`NativeUInt`.
@@ -227,12 +243,16 @@ Notes:
 - Verification host: Windows 11 x64, 16 cores / 32 GB; Delphi 37.0 (`<ProgramFiles>\Embarcadero\Studio\37.0`), Lazarus 4.8 + FPC 3.2.2 (`<Lazarus>`). Linux / macOS were not verified (the FPC backends and `GW.MiniAudio.Backend.*` include ALSA/CoreAudio code, but were not exercised here).
 - No build artifacts (`.exe`, `.ppu`, `.o`, `.dcu`) are committed; `.gitignore` excludes `Temp/` and `Binary/`.
 
+---
+
 ## 10. Namespace and migration (`Z.*` → `GW.*`)
 
 - **Scope**: the 524 `Z.*` files in `src/` (442 `.pas` + 82 `.inc`) became `GW.*` via `PRP.exe -M:zGameWare_Model.OX2` (524 renames, every uses/include rewritten; no `Z.*` left in `src/`). A static dangling-reference sweep afterwards dropped 2 units that referenced the out-of-closure `<core-lib>\Learn` library (`GW.DrawEngine.Chart.Learn.pas`, `GW.DrawEngine.Chart.ScriptBoard.pas`, see §14), so `src/` now holds 522 `GW.*` files. The 47 `Z.*` units in `dep/` **intentionally keep their names** — they are the shared foundation of the whole Z family.
 - **Usage**: `uses GW.DrawEngine, GW.MemoryRaster, GW.MP3;` and `uses Z.Core, Z.PascalStrings;` for `dep/`.
 - **Migration**: replace `Z.DrawEngine`→`GW.DrawEngine`, `Z.MemoryRaster`→`GW.MemoryRaster`, `Z.h264.*`→`GW.h264.*`, `Z.h265.*`→`GW.h265.*`, `Z.MP3.*`→`GW.MP3.*`, `Z.AAC.*`→`GW.AAC.*`, `Z.FLAC.*`→`GW.FLAC.*`, `Z.Opus.*`→`GW.Opus.*`, `Z.MiniAudio.*`→`GW.MiniAudio.*`, `Z.Sound.*`→`GW.Sound.*`, `Z.Nav.*`→`GW.Nav.*`, `Z.RULE.*`→`GW.RULE.*`, `Z.Agg.*`→`GW.Agg.*`, `Z.JLS.*`→`GW.JLS.*` (full table in `source-data/pascal-unit-rewriter/job.json`).
 - **Semantics**: apart from the uniform rename and the single `PtrUInt→NativeUInt` fix, PRP changes no logic; demo UI strings and comments referencing old unit names were updated too.
+
+---
 
 ## 11. Licensing & legal risk self-assessment checklist (read before use)
 
@@ -265,6 +285,8 @@ Notes:
 3. Distributing H.264/H.265/AAC/MP3 codecs? → assess the relevant patent pool licenses separately.
 4. Removed BASS binaries, replaced the fonts, avoided the Serpent etc. references? → residual risk drops markedly; if not, keep the disclosures above and assess for yourself.
 
+---
+
 ## 12. Algorithm, copyright, patent and license statement
 
 - **Algorithms**: the render engine is the author's own 2D/3D immediate pipeline (pure CPU rasterization presented through FMX / LCL bitmaps, optional OpenGL interface, no GPU shader dependency); charts, UI, navigation (A* / flow field / formations / steering) and the rule engine are written by the author or implement public papers/specs. H.264, H.265, MP3, AAC, FLAC and Opus are public standards with independent pure-Pascal implementations here (the H.265 part derives some tables and reference behaviour from FFmpeg LGPL code, H.264 includes Fev GPL code, Opus is a Pascal port of libopus 1.5.2). Of the 60 `GW.MemoryRaster.CVTOOL.*` units, 57 headers cite OpenCV `modules/...` paths or say `Ported from`; those parts are subject to OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) attribution and are not claimed as wholly independent rewrites.
@@ -273,6 +295,20 @@ Notes:
 - **Historical AES / Int128 residual**: `dep/Z.AES.pas` and `dep/Z.Int128.pas` still retain historical attribution notes to EldoS / Alexander Ionov and eStreamSoftware/delphi-int128 respectively and have not yet been replaced with clean-room rewrites; treat this as a residual compliance risk.
 - **Patents**: see §11; H.264/AVC, H.265/HEVC, AAC and MP3 involve independent patent pools/owners, and GPL grants no patent license. No patent license or FTO analysis is provided.
 - **License**: GPL-3.0-or-later (root `LICENSE`) plus third-party license texts (`LICENSES/`). This section is not legal advice; verify residual items before commercial distribution.
+
+---
+
+## 14. Known limitations and exclusions
+
+- **Verification scope**: Windows x64 compile-only (Delphi 37 + FPC 3.2.2/Lazarus 4.8); demos not executed one by one; Linux/macOS untested (cross-platform backends such as `GW.MiniAudio.Backend.ALSA/CoreAudio` are shipped as source but unverified).
+- **BASS**: `GW.Sound.Bass.*` needs `bass*.dll` / `libbass.*` at runtime and is bound by un4seen's proprietary license; use `GW.Sound.MiniAudio` if you prefer not to.
+- **H.265**: intra IRAP subset only (8-bit 4:2:0), not a full HEVC encoder.
+- **Excluded demos/units**: ZDB2 business DataSet demos (42), Learn ML labs (12), Delphi MP3_Demo (6) — reasons in §8; `src/ZDrawEngineLCLOpenGL.pas` was an unreferenced package-registration stub and is not shipped; the 25 `demos/*/media/*.png` files are runtime UI assets, not screenshots.
+- **2 dangling units dropped after the rename**: `GW.DrawEngine.Chart.Learn.pas` (uses `Z.Learn`, `Z.Learn.KDTree`, `Z.Learn.KM`, `Z.Learn.Survival`, `Z.Learn.Type_LIB`, `Z.Industry.Common`, `Z.Industry.SPC` from the out-of-closure `<core-lib>\Learn` library) and `GW.DrawEngine.Chart.ScriptBoard.pas` (uses Chart.Learn). Neither is referenced by any other `src` unit or demo — the 445-demo builds never compiled them. To avoid users hitting missing `Z.Learn` when they `uses` these units directly, both were removed from the release tree (the two mappings remain in `source-data/pascal-unit-rewriter/job.json` as rename history).
+- **Screenshots**: 91 representative screenshots were curated from 2,000+ PNG run outputs in the `Binary/` folders of the `<demos>`/Q: suites (q50 JPG; source PNG 20,518,964 B → JPG 7,069,145 B); the rest are not distributed.
+- **Bundled fonts**: see §11 residual boundaries.
+
+---
 
 ## 13. Related projects: the Z family
 
@@ -291,23 +327,43 @@ zGameWare is the **game & multimedia engine** end of the Z ecosystem. The other 
 
 **Position of this repository**: zGameWare is the **application-level unified outlet for games / graphics / multimedia**. It gathers [Z-H264](https://github.com/PassByYou888/Z-H264) (`GW.h264.*`), [Z-H265](https://github.com/PassByYou888/Z-H265) (`GW.h265.*`), [Z-MP3](https://github.com/PassByYou888/Z-MP3) (`GW.MP3.*`), [Z-AAC](https://github.com/PassByYou888/Z-AAC) (`GW.AAC.*`), [Z-Flac](https://github.com/PassByYou888/Z-Flac) (`GW.FLAC.*`), [Z-Opus](https://github.com/PassByYou888/Z-Opus) (`GW.Opus.*`) and the engine layer of [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal) (`GW.MiniAudio.*`) into `src/`, adds its own render engine, UI, Chart, CVTool, navigation and game-rule engine on top, and unifies audio output through `GW.Sound`; `dep/` keeps the Z foundation. For containers/streaming/player pair it with [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit); for pure audio apps with [MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal).
 
-## 14. Known limitations and exclusions
+---
 
-- **Verification scope**: Windows x64 compile-only (Delphi 37 + FPC 3.2.2/Lazarus 4.8); demos not executed one by one; Linux/macOS untested (cross-platform backends such as `GW.MiniAudio.Backend.ALSA/CoreAudio` are shipped as source but unverified).
-- **BASS**: `GW.Sound.Bass.*` needs `bass*.dll` / `libbass.*` at runtime and is bound by un4seen's proprietary license; use `GW.Sound.MiniAudio` if you prefer not to.
-- **H.265**: intra IRAP subset only (8-bit 4:2:0), not a full HEVC encoder.
-- **Excluded demos/units**: ZDB2 business DataSet demos (42), Learn ML labs (12), Delphi MP3_Demo (6) — reasons in §8; `src/ZDrawEngineLCLOpenGL.pas` was an unreferenced package-registration stub and is not shipped; the 25 `demos/*/media/*.png` files are runtime UI assets, not screenshots.
-- **2 dangling units dropped after the rename**: `GW.DrawEngine.Chart.Learn.pas` (uses `Z.Learn`, `Z.Learn.KDTree`, `Z.Learn.KM`, `Z.Learn.Survival`, `Z.Learn.Type_LIB`, `Z.Industry.Common`, `Z.Industry.SPC` from the out-of-closure `<core-lib>\Learn` library) and `GW.DrawEngine.Chart.ScriptBoard.pas` (uses Chart.Learn). Neither is referenced by any other `src` unit or demo — the 445-demo builds never compiled them. To avoid users hitting missing `Z.Learn` when they `uses` these units directly, both were removed from the release tree (the two mappings remain in `source-data/pascal-unit-rewriter/job.json` as rename history).
-- **Screenshots**: 91 representative screenshots were curated from 2,000+ PNG run outputs in the `Binary/` folders of the `<demos>`/Q: suites (q50 JPG; source PNG 20,518,964 B → JPG 7,069,145 B); the rest are not distributed.
-- **Bundled fonts**: see §11 residual boundaries.
+## Technology Systems
 
-## 15. Author
+Classified by source files:
 
-**老张 (PassByYou888)** — long-time pure-Pascal practitioner, author of the Z open-source stack (Z-MediaKit, Z-H264, Z-H265, Z-MP3, Z-AAC, Z-Flac, Z-Opus, MiniAudioPortPascal, Z-PasMake, zGameWare).
+- Game World & Runtime (S19)
+- Rendering & Graphics (S09)
+- Audio Codec & Speech (S16)
+- H.264 Video Codec (S13)
+- H.265 / HEVC Video Codec (S14)
+- Rule & Expert Systems (S12)
+- Core Library (S01)
 
-- GitHub: <https://github.com/PassByYou888>
-- Issues and suggestions are welcome on GitHub; PRs must stay GPL-3.0-or-later compatible.
-- Acknowledgements: AGG / AggPasMod (Maxim Shemanarev, Milan Marusinec, Christian-W. Budde), pascal_jls (zekiguven), CharLS, IJG (Thomas G. Lane), libwebp (Google), FFmpeg, Fev H.264 (David Pethes), libopus (Xiph.Org et al.), miniaudio (mackron), JsonDataObjects (Andreas Hausladen), mbed TLS (ARM), FastMD5 (Peter Sawatzki / Ritlabs / Maxim Masiutin).
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 727,727
+- Physical lines: 915,268
+- Code files: 1,750
+- Language breakdown: Pascal 724,097 (99.5%); ASM 3,458 (0.5%); Shell/Bat/PS 172 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 8,995,089 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 179,901,780 input tokens, about 71,960,712 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥3,562 ($502)
+- Claude (Claude Sonnet 5.5/5.6): about ¥7,664 ($1,079)
+- GPT (GPT-6.2 Sol): about ¥7,664 ($1,079)
 
 ---
 
@@ -709,36 +765,10 @@ zGameWare is the **game & multimedia engine** end of the Z ecosystem. The other 
 
 ---
 
-## Technology Systems
+## 15. Author
 
-Classified by source files:
+**老张 (PassByYou888)** — long-time pure-Pascal practitioner, author of the Z open-source stack (Z-MediaKit, Z-H264, Z-H265, Z-MP3, Z-AAC, Z-Flac, Z-Opus, MiniAudioPortPascal, Z-PasMake, zGameWare).
 
-- Game World & Runtime (S19)
-- Rendering & Graphics (S09)
-- Audio Codec & Speech (S16)
-- H.264 Video Codec (S13)
-- H.265 / HEVC Video Codec (S14)
-- Rule & Expert Systems (S12)
-- Core Library (S01)
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 727,727
-- Physical lines: 915,268
-- Code files: 1,750
-- Language breakdown: Pascal 724,097 (99.5%); ASM 3,458 (0.5%); Shell/Bat/PS 172 (0.0%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 8,995,089 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 179,901,780 input tokens, about 71,960,712 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥3,562 ($502)
-- Claude (Claude Sonnet 5.5/5.6): about ¥7,664 ($1,079)
-- GPT (GPT-6.2 Sol): about ¥7,664 ($1,079)
+- GitHub: <https://github.com/PassByYou888>
+- Issues and suggestions are welcome on GitHub; PRs must stay GPL-3.0-or-later compatible.
+- Acknowledgements: AGG / AggPasMod (Maxim Shemanarev, Milan Marusinec, Christian-W. Budde), pascal_jls (zekiguven), CharLS, IJG (Thomas G. Lane), libwebp (Google), FFmpeg, Fev H.264 (David Pethes), libopus (Xiph.Org et al.), miniaudio (mackron), JsonDataObjects (Andreas Hausladen), mbed TLS (ARM), FastMD5 (Peter Sawatzki / Ritlabs / Maxim Masiutin).
