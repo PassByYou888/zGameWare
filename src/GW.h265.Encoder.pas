@@ -39,7 +39,10 @@ unit GW.h265.Encoder;
 interface
 
 uses
-  SysUtils, Classes, SyncObjs, Windows, Z.Core, GW.h265.Types, GW.h265.Tables, GW.h265.BitStream,
+  SysUtils, Classes, SyncObjs,
+  {$IFDEF MSWINDOWS}Windows,{$ENDIF}
+  {$IFDEF LINUX}Linux, UnixType,{$ENDIF}
+  Z.Core, GW.h265.Types, GW.h265.Tables, GW.h265.BitStream,
   GW.h265.Params, GW.h265.CABAC, GW.h265.Transform, GW.h265.Residual,
   GW.h265.IntraPred, GW.h265.Deblock;
 
@@ -174,6 +177,7 @@ type
 
 implementation
 
+{$IFDEF MSWINDOWS}
 function H265_GetLogicalProcessorInformationEx(RelationshipType: DWORD; Buffer: Pointer;
   var ReturnedLength: DWORD): BOOL; stdcall; external 'kernel32.dll' name 'GetLogicalProcessorInformationEx';
 
@@ -241,6 +245,137 @@ begin
     FreeMemory(buf);
   end;
 end;
+{$ELSE}
+
+{ Linux / other POSIX targets: NowTicks is clock_gettime(CLOCK_MONOTONIC)
+  nanoseconds (QPCFreq = 1e9), and the CPU topology comes from /proc/cpuinfo
+  because FPC's RTL CPUCount stays 1 on Linux. }
+
+function QPCFreq: Int64;
+begin
+  Result := 1000000000;
+end;
+
+function NowTicks: Int64;
+var
+  ts: TTimeSpec;
+begin
+  if clock_gettime(CLOCK_MONOTONIC, @ts) = 0 then
+      Result := Int64(ts.tv_sec) * 1000000000 + ts.tv_nsec
+  else
+      Result := 0;
+end;
+
+function H265_ReadProcCpuInfo: string;
+var
+  fs: TFileStream;
+  buf: array[0..4095] of Byte;
+  n: Integer;
+begin
+  { /proc/cpuinfo reports st_size = 0, so read until EOF instead of using Size. }
+  Result := '';
+  try
+    fs := TFileStream.Create('/proc/cpuinfo', fmOpenRead or fmShareDenyNone);
+    try
+      repeat
+        n := fs.Read(buf, SizeOf(buf));
+        if n > 0 then
+          begin
+            SetLength(Result, Length(Result) + n);
+            Move(buf[0], Result[Length(Result) - n + 1], n);
+          end;
+      until n <= 0;
+    finally
+      fs.Free;
+    end;
+  except
+    Result := '';
+  end;
+end;
+
+function H265_CpuInfoFieldValue(const L, Name: string): string;
+var
+  p: Integer;
+begin
+  Result := '';
+  if Copy(L, 1, Length(Name)) <> Name then
+      Exit;
+  p := Pos(':', L);
+  if p <= 0 then
+      Exit;
+  Result := Trim(Copy(L, p + 1, Length(L)));
+end;
+
+function GetCPUCount: Integer;
+var
+  S, line: string;
+  i, e, n: Integer;
+begin
+  Result := 0;
+  S := H265_ReadProcCpuInfo;
+  n := Length(S);
+  i := 1;
+  while i <= n do
+    begin
+      e := i;
+      while (e <= n) and (S[e] <> #10) do
+          Inc(e);
+      line := Copy(S, i, e - i);
+      if (Length(line) > 0) and (line[Length(line)] = #13) then
+          SetLength(line, Length(line) - 1);
+      if (Length(line) >= 9) and (Copy(line, 1, 9) = 'processor') then
+          Inc(Result);
+      i := e + 1;
+    end;
+  if Result < 1 then
+      Result := 1;
+end;
+
+function GetPhysicalCoreCount: Integer;
+var
+  S, line, lc, phys: string;
+  i, e, n: Integer;
+  seen: TStringList;
+begin
+  Result := 0;
+  phys := '';
+  seen := TStringList.Create;
+  try
+    seen.Sorted := True;
+    seen.Duplicates := dupIgnore;
+    S := H265_ReadProcCpuInfo;
+    n := Length(S);
+    i := 1;
+    while i <= n do
+      begin
+        e := i;
+        while (e <= n) and (S[e] <> #10) do
+            Inc(e);
+        line := Copy(S, i, e - i);
+        if (Length(line) > 0) and (line[Length(line)] = #13) then
+            SetLength(line, Length(line) - 1);
+        if line = '' then
+            phys := ''
+        else
+          begin
+            lc := LowerCase(line);
+            if Copy(lc, 1, 11) = 'physical id' then
+                phys := H265_CpuInfoFieldValue(lc, 'physical id')
+            else if Copy(lc, 1, 7) = 'core id' then
+              begin
+                lc := H265_CpuInfoFieldValue(lc, 'core id');
+                if lc <> '' then
+                    seen.Add(phys + ':' + lc);
+              end;
+          end;
+        i := e + 1;
+      end;
+    Result := seen.Count;
+  finally
+    seen.Free;
+  end;
+end;
+{$ENDIF}
 
 { ---------- slice worker ---------- }
 

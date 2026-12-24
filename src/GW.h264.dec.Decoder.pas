@@ -202,9 +202,14 @@ type
 implementation
 
 uses
-  Windows, SyncObjs;
+  {$IFDEF MSWINDOWS}Windows,{$ENDIF}
+  {$IFDEF LINUX}Linux, UnixType,{$ENDIF}
+  SyncObjs;
 
+{ Wall-clock seconds from a monotonic high-resolution counter. Windows uses the
+  performance counter; Linux uses clock_gettime(CLOCK_MONOTONIC). }
 function DecNowQPC: Double;
+{$IFDEF MSWINDOWS}
 var
   f, c: Int64;
 begin
@@ -215,6 +220,16 @@ begin
   else
       Result := 0;
 end;
+{$ELSE}
+var
+  ts: TTimeSpec;
+begin
+  if clock_gettime(CLOCK_MONOTONIC, @ts) = 0 then
+      Result := ts.tv_sec + ts.tv_nsec / 1.0E9
+  else
+      Result := 0;
+end;
+{$ENDIF}
 
 type
   TH264DecodeWorker = class(TCore_Thread)
