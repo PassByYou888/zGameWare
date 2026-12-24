@@ -1,0 +1,37 @@
+zGameWare
+Copyright (C) 2026 老张 (PassByYou888)
+
+The original zGameWare source code under src\, demos\, docs\, source-data\, the
+documentation and the author-written parts of dep\ are licensed under the GNU
+General Public License, version 3 or later (GPL-3.0-or-later), except for
+third-party portions identified in THIRD_PARTY_NOTICES.md and LICENSES\. Those
+third-party portions retain their upstream copyrights and licenses; the
+documented upstream licenses are compatible with GPL-3.0-or-later.
+
+src\ carries the game engine namespace (GW.*, renamed from the Z.* mother
+units by PascalUnitRewriteTool):
+  - GW.Agg.* and GW.MemoryRaster.*: AGG 2.4 / AggPasMod (AGG 2.4 Public
+    License), pascal_jls (MIT), CharLS-derived arithmetic (BSD-3-Clause),
+    IJG JPEG, libwebp-derived code (BSD-3-Clause), plus author-written raster
+    code;
+  - GW.h264.*: H.264/AVC codec from the Z-H264 project, which includes Fev
+    H.264 code by David Pethes (GPL-3.0-or-later);
+  - GW.h265.*: HEVC subset derived in part from FFmpeg's HEVC implementation
+    (LGPL-2.1-or-later), published in Z-H265;
+  - GW.Opus.*: Pascal ports of libopus 1.5.2 (BSD-3-Clause);
+  - GW.MP3.*, GW.AAC.*, GW.FLAC.*, GW.MiniAudio.*: author-written / ported
+    codec and audio engine units (published separately under MIT; bundled here
+    as part of the GPL-3.0-or-later combined work, original MIT terms kept);
+  - GW.DrawEngine.*, GW.Nav.*, GW.RULE.*, GW.Sound.*, GW.MemoryRaster.CVTOOL.*
+    and GW.ZDB2.Raster.*: author-written rendering engine, FMX/VCL/LCL/OpenGL
+    interfaces, chart engine, UI system, CV toolkit, path finding and
+    game-rule engine;
+  - bass32.dll, bass64.dll and libbass.a / .dylib / .so under src\: the
+    proprietary BASS audio library by un4seen developments. They are NOT
+    covered by the GPL; see THIRD_PARTY_NOTICES.md before redistributing.
+
+dep\ bundles the shared Z dependency closure needed to build the library and
+the demos (Z.Core, Z.ZDB2, Z.Cipher with the mbed TLS Blowfish port, Z.MD5,
+Z.Delphi.JsonDataObjects, the rewritten Z.AES / Z.Int128 units, ...).
+
+See THIRD_PARTY_NOTICES.md and LICENSES\ for per-component details.
