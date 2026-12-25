@@ -1,5 +1,9 @@
 # zGameWare
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/](https://zpascal.net/) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/zGameWare/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 **A pure Object Pascal game engine and multimedia stack** — a render engine (AGG rasterizer + in-house DrawEngine + built-in UI system), Chart and ScriptChart, the CVTool computer-vision toolbox, H.264 / H.265 video codecs, MP3 / AAC / FLAC / Opus audio codecs, the MiniAudio engine, the BASS audio backend, OpenGL / FMX / VCL / LCL render interfaces, Nav path finding & formations and the RULE game-rule engine — all in one source tree that compiles with both Delphi 37 and Free Pascal 3.2.2 / Lazarus 4.8, with **445 demo projects** building cleanly.
