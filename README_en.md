@@ -1,5 +1,9 @@
 # zGameWare
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/](https://zpascal.net/) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/zGameWare/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 **A pure Object Pascal game engine and multimedia stack** — a render engine (AGG rasterizer + in-house DrawEngine + built-in UI system), Chart and ScriptChart, the CVTool computer-vision toolbox, H.264 / H.265 video codecs, MP3 / AAC / FLAC / Opus audio codecs, the MiniAudio engine, the BASS audio backend, OpenGL / FMX / VCL / LCL render interfaces, Nav path finding & formations and the RULE game-rule engine — all in one source tree that compiles with both Delphi 37 and Free Pascal 3.2.2 / Lazarus 4.8, with **445 demo projects** building cleanly.
@@ -260,7 +264,7 @@ Notes:
 
 **Algorithms & copyright**
 
-- [x] `src/` (`GW.DrawEngine.*`, `GW.MemoryRaster.CVTOOL.*`, `GW.Nav.*`, `GW.RULE.*`, `GW.Sound.*`, `GW.ZDB2.Raster.*`), `demos/`, `docs/`, `source-data/` and the documentation are original work or compilation by 老张 (PassByYou888), root license **GPL-3.0-or-later**.
+- [x] `src/` (`GW.DrawEngine.*`, `GW.MemoryRaster.CVTOOL.*`, `GW.Nav.*`, `GW.RULE.*`, `GW.Sound.*`, `GW.ZDB2.Raster.*`), `demos/`, `docs/`, `source-data/` and the documentation are original work or compilation by Lao Zhang (PassByYou888), root license **GPL-3.0-or-later**.
 - [x] Every non-original part of `src/` is disclosed item by item in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md): AGG 2.4 / AggPasMod, pascal_jls (MIT), CharLS reference (BSD-3-Clause), IJG, libwebp derivative (BSD-3-Clause), FFmpeg HEVC derivative (LGPL-2.1-or-later), Fev H.264 (GPL-3.0-or-later), libopus 1.5.2 (BSD-3-Clause), miniaudio upstream (Unlicense/MIT-0), JsonDataObjects (MIT), mbed TLS Blowfish (Apache-2.0), FastMD5 (MPL-2.0 or LGPL-3.0-or-later), etc. Full texts in [`LICENSES/`](LICENSES/).
 - [x] `dep/Z.AES.pas` and `dep/Z.Int128.pas` use the clean-room implementations produced by the Z-H265 compliance remediation (no third-party AES / Int128 code).
 - [x] **Residual boundaries not fully cleared** (`THIRD_PARTY_NOTICES.md` §2): (1) the original license of the bundled bitmap fonts (`MemoryRaster_*Font.RES` / `GW.MemoryRaster.Font*.inc`) has no archived record; (2) references to Serpent/Twofish/MARS implementations in `dep/Z.Cipher.imp_TSerpent.inc` etc.; (3) standard codec patents (below).
@@ -290,7 +294,7 @@ Notes:
 ## 12. Algorithm, copyright, patent and license statement
 
 - **Algorithms**: the render engine is the author's own 2D/3D immediate pipeline (pure CPU rasterization presented through FMX / LCL bitmaps, optional OpenGL interface, no GPU shader dependency); charts, UI, navigation (A* / flow field / formations / steering) and the rule engine are written by the author or implement public papers/specs. H.264, H.265, MP3, AAC, FLAC and Opus are public standards with independent pure-Pascal implementations here (the H.265 part derives some tables and reference behaviour from FFmpeg LGPL code, H.264 includes Fev GPL code, Opus is a Pascal port of libopus 1.5.2). Of the 60 `GW.MemoryRaster.CVTOOL.*` units, 57 headers cite OpenCV `modules/...` paths or say `Ported from`; those parts are subject to OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) attribution and are not claimed as wholly independent rewrites.
-- **Copyright**: Copyright (C) 2026 老张 (PassByYou888) and the respective third-party copyright holders. Third-party components include AGG 2.4 / AggPasMod, IJG JPEG, pascal_jls (MIT), CharLS (BSD-3-Clause), libwebp (BSD-3-Clause), OpenCV 4.x (Apache-2.0; earlier BSD-3-Clause), JsonDataObjects (MIT), mbed TLS Blowfish (Apache-2.0), FastMD5/MD5 assembly (MPL-2.0 or LGPL-3.0-or-later), libopus 1.5.2 (BSD-3-Clause), miniaudio (Unlicense/MIT-0), FFmpeg-derived HEVC parts (LGPL-2.1-or-later) and Fev H.264 (GPL-3.0-or-later). See `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
+- **Copyright**: Copyright (C) 2026 Lao Zhang (PassByYou888) and the respective third-party copyright holders. Third-party components include AGG 2.4 / AggPasMod, IJG JPEG, pascal_jls (MIT), CharLS (BSD-3-Clause), libwebp (BSD-3-Clause), OpenCV 4.x (Apache-2.0; earlier BSD-3-Clause), JsonDataObjects (MIT), mbed TLS Blowfish (Apache-2.0), FastMD5/MD5 assembly (MPL-2.0 or LGPL-3.0-or-later), libopus 1.5.2 (BSD-3-Clause), miniaudio (Unlicense/MIT-0), FFmpeg-derived HEVC parts (LGPL-2.1-or-later) and Fev H.264 (GPL-3.0-or-later). See `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
 - **BASS**: `src/bass*.dll` and `src/libbass.*` are proprietary un4seen BASS binaries and are not covered by GPL; they are optional and can be deleted if you do not accept their license.
 - **Historical AES / Int128 residual**: `dep/Z.AES.pas` and `dep/Z.Int128.pas` still retain historical attribution notes to EldoS / Alexander Ionov and eStreamSoftware/delphi-int128 respectively and have not yet been replaced with clean-room rewrites; treat this as a residual compliance risk.
 - **Patents**: see §11; H.264/AVC, H.265/HEVC, AAC and MP3 involve independent patent pools/owners, and GPL grants no patent license. No patent license or FTO analysis is provided.
@@ -767,7 +771,7 @@ Classified by source files:
 
 ## 15. Author
 
-**老张 (PassByYou888)** — long-time pure-Pascal practitioner, author of the Z open-source stack (Z-MediaKit, Z-H264, Z-H265, Z-MP3, Z-AAC, Z-Flac, Z-Opus, MiniAudioPortPascal, Z-PasMake, zGameWare).
+**Lao Zhang (PassByYou888)** — long-time pure-Pascal practitioner, author of the Z open-source stack (Z-MediaKit, Z-H264, Z-H265, Z-MP3, Z-AAC, Z-Flac, Z-Opus, MiniAudioPortPascal, Z-PasMake, zGameWare).
 
 - GitHub: <https://github.com/PassByYou888>
 - Issues and suggestions are welcome on GitHub; PRs must stay GPL-3.0-or-later compatible.
